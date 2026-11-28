@@ -27,15 +27,11 @@ const ICONS: Record<string, string> = {
   messages: '<path d="M4 5h16v11H8l-4 4V5Z"/><path d="M8 9h8M8 12.5h5"/>',
   hsDocs: '<path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6l8-3Z"/><path d="M8.5 12l2.5 2.5 4.5-5"/>',
   labourCost: '<circle cx="12" cy="12" r="9"/><path d="M14.5 8.5A3 3 0 0 0 9.5 10v4.5M8 12.5h5M8.5 16h7"/>',
+  quickQuote: '<path d="M3 8h4l2-3h6l2 3h4v11H3z"/><circle cx="12" cy="13" r="3.5"/>',
+  payRuns: '<rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 9v.01M18 15v.01"/>',
   push: '<path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4l2-2Z"/><path d="M10 20a2 2 0 0 0 4 0"/>',
   signIn: '<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM18 18h3v3M21 14v1"/>',
 };
-const headline: FeatureId[] = ['tasks', 'timesheets', 'photos', 'labourCost', 'csv', 'push'];
-// Homepage-only wording for site sign-in (the shared text in features.ts is used on the trade pages).
-const homeText: Partial<Record<FeatureId, { name: string; summary: string }>> = {
-  signIn: { name: 'Site sign-in with a location radius', summary: 'Scan the QR poster to sign in and out. Set a radius for each site and sign-ins from further away get flagged, so no latecomers pulling the wool over your eyes. Location is checked at sign-in only, never tracked.' },
-};
-const featText = (id: FeatureId) => homeText[id] ?? FEATURES[id];
 // "Every plan includes" tiles, in the same style as "What's inside".
 const included: { icon: string; name: string }[] = [
   { icon: 'dashboard', name: 'Manager & worker dashboards' },
@@ -50,6 +46,10 @@ const included: { icon: string; name: string }[] = [
   { icon: 'signIn', name: 'QR site sign-in & fire roll call' },
   { icon: 'accidents', name: 'Accident & near-miss reports' },
   { icon: 'csv', name: 'CSV exports' },
+  { icon: 'labourCost', name: 'Labour cost per job' },
+  { icon: 'push', name: 'Push notifications' },
+  { icon: 'quickQuote', name: 'Banksman QS Quick quote' },
+  { icon: 'payRuns', name: 'Pay runs' },
 ];
 
 
@@ -128,13 +128,7 @@ const schema = [{
 <!-- ================= FEATURE SCROLL: text scrolls, the screenshot stays put and swaps ================= -->
   <!-- Screenshots: live demo (app.banksman.app/?demo=manager), public/assets/app/demo-*.webp.
        Quick quote photo: Unsplash (free Unsplash licence), public/assets/app/qq-photo-knock-through.webp -->
-  <section class="fx-intro" id="how-it-works">
-    <div class="wrap">
-      <h2>Everything a building firm needs, in one place.</h2>
-      <p>No more hours by text, drawings on the dashboard of the van or orders nobody remembers placing. Here's how each part works.</p>
-    </div>
-  </section>
-  <section class="fx-features">
+  <section class="fx-features" id="how-it-works">
     <div class="wrap fx-f-grid">
       <div>
         <article class="fx-step" id="f-today" data-step="0">
@@ -240,22 +234,6 @@ const schema = [{
   </script>
 
 <!-- ================= FEATURES ================= -->
-  <section id="features">
-    <div class="wrap">
-      <h2 class="big">And everything else, included with every plan</h2>
-      <div class="feat-grid">
-        {headline.map((id) => (
-          <div class="feat">
-            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" set:html={ICONS[id]} />
-            <h3>{featText(id).name}</h3>
-            <p>{featText(id).summary}</p>
-          </div>
-        ))}
-        <a class="feat feat-cta" href="#demo"><span>See it all for yourself</span><b>Try the live demo →</b></a>
-      </div>
-    </div>
-  </section>
-
   <!-- ================= COMING SOON ================= -->
   <ComingSoonSection />
 
@@ -268,35 +246,17 @@ const schema = [{
         <p class="demo-lede">Four fields and your logins are on the next page. No card, no waiting for us to approve anything.</p>
       </div>
 
-      <!-- Decorative: what's waiting in the demo -->
-      <div class="demo-visual" aria-hidden="true">
-        <div class="dv-head">
-          <img class="dv-person" src="/assets/illustrations/worker-phone.svg" alt="" width="400" height="400" loading="lazy">
-          <div class="dv-stats">
-            <div class="dv-stat"><b>3</b><span>live jobs</span></div>
-            <div class="dv-stat"><b>6</b><span>on the team</span></div>
-            <div class="dv-stat"><b>2</b><span>logins</span></div>
-          </div>
-        </div>
-        <div class="dv-card">
-          <div class="dv-top"><img src="/assets/banksman-logo.png" alt="" width="216" height="35"><span class="dv-live"><i></i>Live demo</span></div>
-          <div class="dv-label">Log in as</div>
-          <div class="dv-roles">
-            <div class="dv-role on">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="8" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="15" width="7" height="6" rx="1"/></svg>
-              <b>Manager</b><small>Dashboard, approvals, orders</small>
-            </div>
-            <div class="dv-role">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 16a8 8 0 0 1 16 0"/><path d="M2.5 16h19v2.5h-19z"/><path d="M10 8.3V5.5h4v2.8"/></svg>
-              <b>Worker</b><small>Tasks, hours, site sign-in</small>
-            </div>
-          </div>
-          <div class="dv-label">Sample sites</div>
-          <ul class="dv-sites">
-            <li><div><b>Plot 4, Marsden Road</b><small>Slaithwaite</small></div><em>100%</em><span class="dv-bar"><i style="width:100%"></i></span></li>
-            <li><div><b>Mill Lane Barn</b><small>Honley</small></div><em>20%</em><span class="dv-bar"><i style="width:20%"></i></span></li>
-            <li><div><b>Station Road</b><small>Holmfirth</small></div><em>10%</em><span class="dv-bar"><i style="width:10%"></i></span></li>
-          </ul>
+      <!-- Decorative: real screenshots from the live demo, tilted like the hero and FAQ phones.
+           Desktop: a drawing open on site. Phone: the Quick quote camera from the feature slides. -->
+      <div class="demo-visual dv2" aria-hidden="true">
+        <div class="fx-frame dv2-desk"><div class="fx-bar"><i></i><i></i><i></i><span>Ground floor plan, Rev C</span></div><img src="/assets/app/demo-drawing-plan.webp" alt="" width="800" height="500" loading="lazy" decoding="async"></div>
+        <div class="fx-phone fx-cam dv2-phone">
+          <img src="/assets/app/qq-photo-knock-through.webp" alt="" width="575" height="1244" loading="lazy" decoding="async">
+          <span class="cam-top"><b>Banksman QS</b> Photo 1 of 10</span>
+          <span class="cam-focus"></span>
+          <span class="cam-say"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span>"Knock through, about 3 metres, steel in, skip"</span></span>
+          <span class="cam-bar"><i class="cam-thumb"></i><i class="cam-shutter"></i><i class="cam-flip"></i></span>
+          <span class="cam-flash"></span>
         </div>
         <div class="dv-tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>No card. No sales call.</div>
       </div>
@@ -392,7 +352,7 @@ const schema = [{
         </div>
       </div>
 
-      <div class="plan-includes">
+      <div class="plan-includes" id="features">
         <div class="mono">Every plan includes</div>
         <ul class="inc-grid">
           {included.map((f) => (

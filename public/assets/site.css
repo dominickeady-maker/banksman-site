@@ -986,3 +986,15 @@ html[data-theme="light"] .bl-topic.on{color:#fff !important;}
 html[data-theme="light"] .bl-topic{background:var(--surface) !important;}
 html[data-theme="light"] .bl-topic.on{background:var(--c) !important;}
 html[data-theme="light"] .bl-tag{color:#fff !important;}
+
+/* ---------- demo section: real screenshots, tilted ---------- */
+.dv2{min-height:520px; padding:40px 0 30px;}
+.dv2 .fx-frame.dv2-desk{position:relative; width:100%; transform:rotate(-3deg); animation:fxTiltA 8s ease-in-out infinite;}
+.dv2 .fx-frame.dv2-desk img{width:100%; height:auto;}
+.dv2 .fx-phone.dv2-phone{position:absolute; width:190px; right:-10px; top:150px; transform:rotate(5deg); animation:fxTiltB 7s ease-in-out -2s infinite;}
+.dv2 .dv-tag{right:auto; left:10px; bottom:0; z-index:4;}
+@media (max-width:960px){ .dv2{min-height:0; padding-bottom:60px;} .dv2 .fx-phone.dv2-phone{width:150px; top:auto; bottom:10px; right:0;} .dv2 .dv-tag{position:absolute; bottom:0;} }
+@media (max-width:520px){ .dv2 .fx-phone.dv2-phone{width:120px;} .dv2 .cam-say{display:none;} }
+@media (prefers-reduced-motion:reduce){ .dv2 .fx-frame.dv2-desk, .dv2 .fx-phone.dv2-phone{animation:none;} }
+.demo-layout > *{min-width:0;} .dv2{max-width:100%;} .dv2 .fx-frame.dv2-desk img{max-width:100%;}
+@media (max-width:960px){ .dv2 .cam-top{font-size:7px; padding:5px 6px;} .dv2 .cam-top b{display:none;} .dv2 .cam-shutter{width:28px; height:28px;} .dv2 .cam-thumb, .dv2 .cam-flip{width:16px; height:16px;} }
