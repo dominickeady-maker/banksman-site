@@ -3,7 +3,6 @@ import CustomerQuotes from '../components/CustomerQuotes.astro';
 import EmailCheck from '../components/EmailCheck.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import SpamGuard from '../components/SpamGuard.astro';
-import HeroDevices from '../components/HeroDevices.astro';
 import FaqPhones from '../components/FaqPhones.astro';
 import ComingSoon from '../components/ComingSoon.astro';
 import ComingSoonSection from '../components/ComingSoonSection.astro';
@@ -104,28 +103,32 @@ const schema = [{
   schema={schema}
 >
 <!-- ================= HERO ================= -->
-  <section class="hero">
-    <div class="wrap hero-grid">
+  <section class="fx-hero">
+    <div class="wrap fx-hero-grid">
       <div>
-        <h1>KILL THE PAPERWORK.<br><span>AND THE WHATSAPP.</span></h1>
-        <p class="lede">Banksman is construction site management software that keeps tasks, drawings, timesheets, materials and site photos in one app your whole team will <span class="hl-sky">actually use</span>. Built in the UK by a working builder, not a software company that's never set foot on site.</p>
-        <div class="hero-ctas">
+        <h1>Run every site from one app. <span>Built by a builder.</span></h1>
+        <p class="lede">Banksman is construction site management software for UK building firms. Hours, tasks, drawings, materials, quotes and pay runs in one place: professional in the office, simple on site, with big buttons your whole team will <span class="hl-sky">actually use</span>.</p>
+        <div class="fx-ctas">
           <a class="btn btn-primary" href="#demo">Try the live demo →</a>
           <a class="btn btn-ghost" href="#pricing">See pricing</a>
         </div>
-        <ul class="reassure">
-          <li>Four fields and you're straight into the real app, no card, ever</li>
-          <li>The working app on real site data, not a video tour</li>
-          <li>Speak to Dom or Matt: real people, no call centres</li>
+        <ul class="fx-ticks">
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Four fields and you're straight into the real app, no card, ever</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Light and dark mode, on any phone or computer</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Speak to Dom or Matt: real people, no bots or call centres</li>
         </ul>
       </div>
-
-      <!-- Real screenshots from the app (manager dashboard). Files live in public/assets/app/. -->
-      <HeroDevices />
+      <!-- Screenshots from the live demo (app.banksman.app/?demo=manager). Files in public/assets/app/demo-*.webp -->
+      <div class="fx-shots">
+        <div class="fx-frame"><div class="fx-bar"><i></i><i></i><i></i><span>app.banksman.app</span></div><img class="lt" src="/assets/app/demo-today-light.webp" alt="Banksman Today screen: who's on site, timesheets to approve, deliveries and quotes" width="800" height="500" fetchpriority="high" decoding="async"><img class="dk" src="/assets/app/demo-today-dark.webp" alt="Banksman Today screen in dark mode" width="800" height="500" fetchpriority="high" decoding="async"></div>
+        <div class="fx-phone"><img src="/assets/app/demo-m-today.webp" alt="Banksman on a phone: the Today screen with Approve and Review buttons" width="575" height="1174" decoding="async"></div>
+        <div class="fx-chip" style="--c:var(--green); left:-20px; top:12px" aria-hidden="true"><i></i><span>5 of 6 on site<small>Signed in from 07:02</small></span></div>
+        <div class="fx-chip" style="--c:var(--accent); left:28px; bottom:6%; animation-delay:-3s" aria-hidden="true"><i></i><span>Quick quote: £5,521.64<small>Subject to survey</small></span></div>
+      </div>
     </div>
   </section>
 
-  <!-- ================= COMPARISON ================= -->
+<!-- ================= COMPARISON ================= -->
   <section id="why">
     <div class="wrap">
       <h2 class="big">If your site runs on paper and group chats, this is for you.</h2>
@@ -154,10 +157,82 @@ const schema = [{
     </div>
   </section>
 
-  <!-- ================= FEATURES ================= -->
+  <!-- ================= FEATURE SCROLL: text scrolls, the screenshot stays put and swaps ================= -->
+  <section class="fx-intro" id="how-it-works">
+    <div class="wrap">
+      <h2>Everything a building firm needs, in one place.</h2>
+      <p>No more hours by text, drawings on the dashboard of the van or orders nobody remembers placing. Here's how each part works.</p>
+    </div>
+  </section>
+  <section class="fx-features">
+    <div class="wrap fx-f-grid">
+      <div>
+        <article class="fx-step" id="f-today" data-step="0">
+          <span class="fx-num">01 · Today</span>
+          <h3>Know what needs doing the minute you open it.</h3>
+          <p>Managers see who's on site, timesheets to approve, deliveries due and quotes waiting, with an Approve button right on each item. Your team gets one big Sign in button, their jobs and their hours.</p>
+          <ul><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Live headcount across every site</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Approve hours without opening another screen</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>"Needs your attention" puts the urgent stuff first</span></li></ul>
+          <a class="fx-link" href="#demo">See the Today screens in the demo →</a>
+          <div class="fx-mob" aria-hidden="true"><div class="fx-frame"><div class="fx-bar"><i></i><i></i><i></i><span>Today</span></div><img class="lt" src="/assets/app/demo-today-light.webp" alt="Banksman Today screen: who's on site, timesheets to approve, deliveries and quotes" width="800" height="500" loading="lazy" decoding="async"><img class="dk" src="/assets/app/demo-today-dark.webp" alt="Banksman Today screen in dark mode" width="800" height="500" loading="lazy" decoding="async"></div><div class="fx-phone"><img src="/assets/app/demo-m-today.webp" alt="The Today screen on a phone" width="575" height="1174" loading="lazy" decoding="async"></div></div>
+        </article>
+        <article class="fx-step" id="f-qs" data-step="1">
+          <span class="fx-num">02 · Banksman QS Quick quote</span>
+          <h3>Snap a photo, say the job, send a priced quote.</h3>
+          <p>Say it like you would to a mate: "knock through, about 3 metres, steel in, skip". Quick quote picks out each part, shows you where it got it from, asks one question if it needs to, and prices it from your own rates.</p>
+          <ul><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>"From what you said" on every line, so you can check it</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Unknowns like a steel go in as provisional sums</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>A starting price in under 5 minutes, subject to survey</span></li></ul>
+          <a class="fx-link" href="#demo">Try it in the live demo →</a>
+          <div class="fx-mob" aria-hidden="true"><div class="fx-frame"><div class="fx-bar"><i></i><i></i><i></i><span>Quick quote</span></div><img src="/assets/app/demo-qq-reading.webp" alt="Quick quote reading the job: load bearing wall, 3 m opening, provisional sum for the steel, make good both sides, 1 skip" width="800" height="500" loading="lazy" decoding="async"></div><div class="fx-card"><img src="/assets/app/demo-qq-pricecard.webp" alt="Quick quote price: £5,521.64, subject to survey, valid 14 days" width="1112" height="340" loading="lazy" decoding="async"></div></div>
+        </article>
+        <article class="fx-step" id="f-signin" data-step="2">
+          <span class="fx-num">03 · Site sign in</span>
+          <h3>Know who's on site, and get everyone out safely.</h3>
+          <p>Your team signs in with a QR poster at the gate or a tap on their phone, with the location checked only at that moment. You see who's on every site, and the fire roll call is one red button.</p>
+          <ul><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Sign in times for everyone, subbies included</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Sign ins from away from site get flagged for you</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Roll call per site or across all of them</span></li></ul>
+          <a class="fx-link" href="#demo">See site sign in in the demo →</a>
+          <div class="fx-mob" aria-hidden="true"><div class="fx-frame"><div class="fx-bar"><i></i><i></i><i></i><span>Who's on site</span></div><img src="/assets/app/demo-signin-dark.webp" alt="Who's on site, with the Fire roll call button and sign in times per site" width="800" height="500" loading="lazy" decoding="async"></div><div class="fx-phone"><img src="/assets/app/demo-m-signin.webp" alt="Who's on site and Fire roll call on a phone" width="575" height="1174" loading="lazy" decoding="async"></div></div>
+        </article>
+        <article class="fx-step" id="f-materials" data-step="3">
+          <span class="fx-num">04 · Material orders</span>
+          <h3>No more "did anyone order the blocks?"</h3>
+          <p>Your team requests what they need from site. You approve it and order it, and everyone can follow it from requested to approved, ordered, dispatched and delivered.</p>
+          <ul><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Nothing ordered without a manager's yes</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Needed by dates, quantities and notes on every request</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Filter by site, export to CSV</span></li></ul>
+          <a class="fx-link" href="#demo">See material orders in the demo →</a>
+          <div class="fx-mob" aria-hidden="true"><div class="fx-frame"><div class="fx-bar"><i></i><i></i><i></i><span>Materials and orders</span></div><img src="/assets/app/demo-materials-light.webp" alt="Materials and orders: 2 requested, 6 approved, 3 ordered, 2 dispatched" width="800" height="500" loading="lazy" decoding="async"></div><div class="fx-phone"><img src="/assets/app/demo-m-materials.webp" alt="Materials and orders on a phone" width="575" height="1174" loading="lazy" decoding="async"></div></div>
+        </article>
+      </div>
+      <div class="fx-sticky" aria-hidden="true">
+        <div class="fx-stage">
+          <div class="fx-dots"><span></span><span></span><span></span><span></span></div>
+          <div class="fx-frame" data-i="0"><div class="fx-bar"><i></i><i></i><i></i><span>Today</span></div><img class="lt" src="/assets/app/demo-today-light.webp" alt="Banksman Today screen: who's on site, timesheets to approve, deliveries and quotes" width="800" height="500" loading="lazy" decoding="async"><img class="dk" src="/assets/app/demo-today-dark.webp" alt="Banksman Today screen in dark mode" width="800" height="500" loading="lazy" decoding="async"></div>
+          <div class="fx-phone" data-i="0"><img src="/assets/app/demo-m-today.webp" alt="The Today screen on a phone" width="575" height="1174" loading="lazy" decoding="async"></div>
+          <div class="fx-frame" data-i="1"><div class="fx-bar"><i></i><i></i><i></i><span>Quick quote</span></div><img src="/assets/app/demo-qq-reading.webp" alt="Quick quote reading the job: load bearing wall, 3 m opening, provisional sum for the steel, make good both sides, 1 skip" width="800" height="500" loading="lazy" decoding="async"></div>
+          <div class="fx-card" data-i="1"><img src="/assets/app/demo-qq-pricecard.webp" alt="Quick quote price: £5,521.64, subject to survey, valid 14 days" width="1112" height="340" loading="lazy" decoding="async"></div>
+          <div class="fx-frame" data-i="2"><div class="fx-bar"><i></i><i></i><i></i><span>Who's on site</span></div><img src="/assets/app/demo-signin-dark.webp" alt="Who's on site, with the Fire roll call button and sign in times per site" width="800" height="500" loading="lazy" decoding="async"></div>
+          <div class="fx-phone" data-i="2"><img src="/assets/app/demo-m-signin.webp" alt="Who's on site and Fire roll call on a phone" width="575" height="1174" loading="lazy" decoding="async"></div>
+          <div class="fx-frame" data-i="3"><div class="fx-bar"><i></i><i></i><i></i><span>Materials and orders</span></div><img src="/assets/app/demo-materials-light.webp" alt="Materials and orders: 2 requested, 6 approved, 3 ordered, 2 dispatched" width="800" height="500" loading="lazy" decoding="async"></div>
+          <div class="fx-phone" data-i="3"><img src="/assets/app/demo-m-materials.webp" alt="Materials and orders on a phone" width="575" height="1174" loading="lazy" decoding="async"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <script>
+    const steps = document.querySelectorAll<HTMLElement>('.fx-step');
+    const shots = document.querySelectorAll<HTMLElement>('.fx-stage [data-i]');
+    const dots = document.querySelectorAll('.fx-dots span');
+    const show = (i: string) => {
+      steps.forEach((s) => s.classList.toggle('active', s.dataset.step === i));
+      shots.forEach((s) => s.classList.toggle('show', s.dataset.i === i));
+      dots.forEach((d, n) => d.classList.toggle('on', String(n) === i));
+    };
+    show('0');
+    const io = new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting && show((e.target as HTMLElement).dataset.step!)), { rootMargin: '-45% 0px -45% 0px' });
+    steps.forEach((s) => io.observe(s));
+  </script>
+
+<!-- ================= FEATURES ================= -->
   <section id="features">
     <div class="wrap">
-      <h2 class="big">Included with every plan</h2>
+      <h2 class="big">And everything else, included with every plan</h2>
       <div class="feat-grid">
         {headline.map((id) => (
           <div class="feat">
@@ -224,8 +299,9 @@ const schema = [{
 
       <div class="demo-form">
         <div class="lead" id="lead">
-          <form name="demo-access" method="POST" data-netlify="true" netlify-honeypot="company_website" action="/thanks.html" data-email-check>
+          <form name="demo-access" method="POST" data-netlify="true" netlify-honeypot="company_website" action="/thanks.html" data-email-check data-email-verify>
             <input type="hidden" name="form-name" value="demo-access">
+            <input type="hidden" name="email_token" value="">
             <SpamGuard />
             <div class="lead-grid">
               <div class="field">
@@ -247,7 +323,7 @@ const schema = [{
             </div>
             <label class="check"><input type="checkbox" name="marketing_opt_in" value="yes"> Send me occasional Banksman news, tips and offers by email. Unsubscribe any time.</label>
             <button class="btn btn-primary btn-block" type="submit">Unlock the live demo →</button>
-            <p class="small-print" style="margin-top:14px;">Four fields. We only send marketing emails if you tick the box, and we never pass your details on, they come to us and nobody else. <a href="/privacy/">How we use your details</a>. Rather just talk? <a href="/contact/" style="color:var(--accent);">Request a call</a> and Dom or Matt will ring you back.</p>
+            <p class="small-print" style="margin-top:14px;">Four fields. We only send marketing emails if you tick the box, and we never pass your details on, they come to us and nobody else. <a href="/privacy/">How we use your details</a>. Rather just talk? <a href="/contact/" style="color:var(--accent-text);">Request a call</a> and Dom or Matt will ring you back.</p>
           </form>
         </div>
       </div>

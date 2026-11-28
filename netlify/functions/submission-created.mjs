@@ -10,6 +10,9 @@
 // 5. The demo form (demo-access) and the Request a call form: the email address is checked
 //    (netlify/lib/email-check.mjs: throwaway inboxes, made up addresses, domains that can't receive
 //    mail). The pages check it before sending; this catches anything sent without the page's script.
+// 6. Email verification (netlify/lib/email-code.mjs): once RESEND_API_KEY and EMAIL_CODE_SECRET are
+//    set, the demo, Request a call, support and chat-lead forms only count if they carry a valid
+//    email_token proving the visitor typed in the code we emailed them. Anything without one is binned.
 // Email notifications to Dom and Matt are sent by Netlify Forms itself (set up in the Netlify UI).
 //
 // Environment variables in Netlify (Site configuration → Environment variables, scope: Functions):
@@ -19,6 +22,7 @@
 // See supabase/SUPPORT_SETUP.md.
 
 import { checkEmail } from '../lib/email-check.mjs';
+import { isConfigured as verificationOn, VERIFIED_FORMS, proofMatches } from '../lib/email-code.mjs';
 
 const EMAIL_CHECKED_FORMS = new Set(['demo-access', 'contact-request']);
 
@@ -164,6 +168,11 @@ export const handler = async (event) => {
   if (looksLikeSpam(payload.data, payload.created_at)) {
     await binSpam(payload.id);
     return reply(200, 'Spam removed');
+  }
+  if (verificationOn() && VERIFIED_FORMS.has(payload.form_name) && !proofMatches(payload.data?.email_token, payload.data?.email)) {
+    console.log(`${payload.form_name}: no valid email confirmation, removed.`);
+    await binSpam(payload.id);
+    return reply(200, 'Email not confirmed, removed');
   }
   if (EMAIL_CHECKED_FORMS.has(payload.form_name)) {
     const check = await checkEmail(payload.data?.email).catch(() => ({ ok: true }));

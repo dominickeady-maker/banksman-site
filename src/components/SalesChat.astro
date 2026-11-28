@@ -37,6 +37,7 @@ const SUGGESTIONS = ['How much is it?', 'Which plan do I need?', 'Can I try it f
       <input type="hidden" name="form-name" value="chat-lead">
       <input type="hidden" name="transcript" value="">
       <input type="hidden" name="page" value="">
+      <input type="hidden" name="email_token" value="">
       <SpamGuard />
       <button type="button" class="bmc-link bmc-back" data-bmc-lead-cancel>← Back to chat</button>
       <p class="bmc-lead-title">Pass your details to Dom and Matt</p>
@@ -64,9 +65,9 @@ const SUGGESTIONS = ['How much is it?', 'Which plan do I need?', 'Can I try it f
 
 <style is:global>
   .bmc[hidden], .bmc [hidden]{display:none !important;}
-  .bmc{position:fixed; right:16px; bottom:16px; z-index:90; font-family:'IBM Plex Sans', system-ui, sans-serif;}
+  .bmc{position:fixed; right:16px; bottom:16px; z-index:90; font-family:'Inter', system-ui, sans-serif;}
   .bmc-open{display:inline-flex; align-items:center; gap:8px; min-height:48px; padding:12px 18px; border:0; border-radius:999px;
-    background:var(--accent, #ff7a2e); color:var(--accent-ink, #180d04); font:600 15px/1 'IBM Plex Sans', system-ui, sans-serif;
+    background:var(--accent, #ff7a2e); color:var(--accent-ink, #180d04); font:600 15px/1 'Inter', system-ui, sans-serif;
     box-shadow:0 8px 28px rgba(0,0,0,.45); cursor:pointer;}
   .bmc-open svg{width:20px; height:20px;}
   .bmc-open:focus-visible, .bmc-panel :focus-visible{outline:2px solid var(--sky, #4cc3ff); outline-offset:2px;}
@@ -88,10 +89,10 @@ const SUGGESTIONS = ['How much is it?', 'Which plan do I need?', 'Can I try it f
   .bmc-typing::after{content:'…'; animation:bmc-blink 1s infinite;}
   @keyframes bmc-blink{50%{opacity:.3;}}
   .bmc-chips{display:flex; flex-wrap:wrap; gap:6px; padding:0 14px 10px;}
-  .bmc-chip{min-height:36px; padding:6px 12px; border-radius:999px; border:1px solid var(--line-strong); background:none; color:var(--ink); font:500 13.5px 'IBM Plex Sans', system-ui, sans-serif; cursor:pointer;}
+  .bmc-chip{min-height:36px; padding:6px 12px; border-radius:999px; border:1px solid var(--line-strong); background:none; color:var(--ink); font:500 13.5px 'Inter', system-ui, sans-serif; cursor:pointer;}
   .bmc-input{display:flex; gap:8px; align-items:flex-end; padding:10px 14px; border-top:1px solid var(--line);}
   .bmc-input textarea{flex:1; resize:none; max-height:120px; min-height:44px; padding:11px 12px; border-radius:8px; border:1px solid var(--line-strong);
-    background:var(--bg, #0d1120); color:var(--ink); font:15px/1.4 'IBM Plex Sans', system-ui, sans-serif;}
+    background:var(--bg, #0d1120); color:var(--ink); font:15px/1.4 'Inter', system-ui, sans-serif;}
   .bmc-send{flex:none; width:44px; height:44px; display:grid; place-items:center; border:0; border-radius:8px; background:var(--accent); color:var(--accent-ink); cursor:pointer;}
   .bmc-send:disabled{opacity:.5; cursor:default;}
   .bmc-send svg{width:20px; height:20px;}
@@ -105,7 +106,7 @@ const SUGGESTIONS = ['How much is it?', 'Which plan do I need?', 'Can I try it f
   .bmc-field{display:grid; gap:3px;}
   .bmc-field label{font-size:13px; color:var(--ink-soft);}
   .bmc-field-error{margin:2px 0 0; color:#ff9a9a; font-size:13px; line-height:1.4;}
-  .bmc-lead input:not([type=hidden]){min-height:44px; padding:9px 10px; border-radius:6px; border:1px solid var(--line-strong); background:var(--bg); color:var(--ink); font:15px 'IBM Plex Sans', system-ui, sans-serif;}
+  .bmc-lead input:not([type=hidden]){min-height:44px; padding:9px 10px; border-radius:6px; border:1px solid var(--line-strong); background:var(--bg); color:var(--ink); font:15px 'Inter', system-ui, sans-serif;}
   .bmc-lead input[aria-invalid=true]{border-color:#ff6b6b; outline:1px solid #ff6b6b;}
   .bmc-lead .hp{position:absolute; left:-9999px; width:1px; height:1px; overflow:hidden;}
   .bmc-small{margin:0; font-size:12px; color:var(--muted);}
@@ -121,6 +122,7 @@ const SUGGESTIONS = ['How much is it?', 'Which plan do I need?', 'Can I try it f
 </style>
 
 <script>
+  import { confirmEmail } from '../scripts/email-verify';
   type Msg = { role: 'user' | 'assistant'; content: string };
   const LEAD_MARKER = '[[lead_form]]';
   const STORE = 'bmc-chat';
@@ -303,6 +305,13 @@ const SUGGESTIONS = ['How much is it?', 'Which plan do I need?', 'Can I try it f
         .map((m) => `${m.role === 'user' ? 'Visitor' : 'Assistant'}: ${clean(m.content)}`).join('\n\n').slice(0, 20000);
       (lead.elements.namedItem('page') as HTMLInputElement).value = location.pathname;
       const button = lead.querySelector<HTMLButtonElement>('button[type=submit]')!;
+      // Confirm the email with a 6 digit code first (src/scripts/email-verify.ts).
+      const emailInput = lead.elements.namedItem('email') as HTMLInputElement;
+      button.disabled = true;
+      const token = await confirmEmail(emailInput, emailInput.closest('.bmc-field') as HTMLElement, (text) => showProblem(emailInput, text));
+      button.disabled = false;
+      if (token === null) return;
+      (lead.elements.namedItem('email_token') as HTMLInputElement).value = token;
       button.disabled = true;
       try {
         const body = new URLSearchParams(new FormData(lead) as unknown as Record<string, string>).toString();

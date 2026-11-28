@@ -15,12 +15,13 @@ const slugify = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-');
 
 // Each topic gets its own colour. Add a line here when a new category appears.
 const TOPIC_COLOURS: Record<string, string> = {
-  'Site management': '#ff7a2e',
-  'Choosing software': '#4cc3ff',
-  'Health and safety': '#3ccf6e',
-  'Money and hours': '#ffd23f',
+  'Site management': 'var(--accent-text)',
+  'Choosing software': 'var(--sky)',
+  'Health and safety': 'var(--green)',
+  'Money and hours': 'var(--amber)',
 };
-const SPARE = ['#3ccf6e', '#ffd23f', '#c6f432', '#a78bfa'];
+// Theme aware: these change between light and dark mode (tokens in public/assets/site.css).
+const SPARE = ['var(--green)', 'var(--amber)', 'var(--violet)', 'var(--sky)'];
 const colour = (c: string) => TOPIC_COLOURS[c] ?? SPARE[Math.max(0, categories.indexOf(c)) % SPARE.length];
 // Post labels alternate sky blue and orange down the page, whatever the topic.
 const ALTERNATE = ['var(--sky)', 'var(--accent)'];
@@ -120,10 +121,10 @@ const schema = [
   .bl-head{padding:70px 0 40px;}
   .bl-head-grid{display:grid; grid-template-columns:1.1fr .9fr; gap:40px; align-items:center;}
   .bl-head h1{font-size:clamp(40px,6vw,72px); line-height:.98; margin:14px 0 16px;}
-  .bl-head h1 span{color:var(--accent);}
+  .bl-head h1 span{color:var(--accent-text);}
   .bl-head p{color:var(--ink-soft); font-size:18px; max-width:52ch;}
   .bl-topics{display:flex; flex-wrap:wrap; gap:8px; margin-top:22px;}
-  .bl-topic{font:600 12px/1 'IBM Plex Mono',monospace; letter-spacing:.06em; text-transform:uppercase; padding:9px 13px; border-radius:999px; cursor:pointer; color:var(--c); border:1px solid color-mix(in srgb, var(--c) 55%, transparent); background:color-mix(in srgb, var(--c) 10%, transparent); transition:background .2s, color .2s;}
+  .bl-topic{font:600 12px/1 'Inter',monospace; letter-spacing:.06em; text-transform:uppercase; padding:9px 13px; border-radius:999px; cursor:pointer; color:var(--c); border:1px solid color-mix(in srgb, var(--c) 55%, transparent); background:color-mix(in srgb, var(--c) 10%, transparent); transition:background .2s, color .2s;}
   .bl-topic:hover{background:color-mix(in srgb, var(--c) 22%, transparent);}
   .bl-topic.on{background:var(--c); color:#0b0e19; border-color:var(--c);}
   .bl-art{position:relative; height:400px;}
@@ -143,7 +144,7 @@ const schema = [
   .bl-feat-top{display:flex; gap:10px; align-items:center; flex-wrap:wrap;}
   .bl-feat h2{font-size:clamp(28px,3vw,40px); line-height:1.02; margin:14px 0 12px;}
   .bl-feat p, .bl-card p{color:var(--ink-soft);}
-  .bl-tag{align-self:flex-start; font:600 11px/1 'IBM Plex Mono',monospace; letter-spacing:.1em; text-transform:uppercase; color:#0b0e19; background:var(--c); padding:6px 9px; border-radius:999px;}
+  .bl-tag{align-self:flex-start; font:600 11px/1 'Inter',monospace; letter-spacing:.1em; text-transform:uppercase; color:#0b0e19; background:var(--c); padding:6px 9px; border-radius:999px;}
   .bl-meta{font-size:13px; color:var(--muted); margin-top:8px;}
   .bl-read{margin-top:18px; color:var(--c); font-weight:700;}
   .bl-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:22px; margin:34px 0 40px;}

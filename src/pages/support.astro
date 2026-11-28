@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import SpamGuard from '../components/SpamGuard.astro';
+import EmailCheck from '../components/EmailCheck.astro';
 import { SITE } from '../site';
 import { breadcrumbSchema } from '../lib/schema';
 import '../styles/pages.css';
@@ -48,8 +49,9 @@ const schema = [
   <section class="support-section">
     <div class="wrap support-layout">
       <div class="lead support-form">
-        <form name="support" method="POST" data-netlify="true" netlify-honeypot="company_website" action="/support/sent/">
+        <form name="support" method="POST" data-netlify="true" netlify-honeypot="company_website" action="/support/sent/" data-email-check data-email-verify>
           <input type="hidden" name="form-name" value="support">
+          <input type="hidden" name="email_token" value="">
           <SpamGuard />
           <div class="lead-grid">
             <div class="field">
@@ -130,4 +132,5 @@ const schema = [
       </aside>
     </div>
   </section>
+  <EmailCheck />
 </BaseLayout>

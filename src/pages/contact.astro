@@ -45,8 +45,9 @@ const schema = [
   <section class="support-section">
     <div class="wrap support-layout">
       <div class="lead support-form">
-        <form name="contact-request" method="POST" data-netlify="true" netlify-honeypot="company_website" action="/contact/sent/" data-email-check>
+        <form name="contact-request" method="POST" data-netlify="true" netlify-honeypot="company_website" action="/contact/sent/" data-email-check data-email-verify>
           <input type="hidden" name="form-name" value="contact-request">
+          <input type="hidden" name="email_token" value="">
           <input type="hidden" name="page" value="" data-came-from>
           <SpamGuard />
           <div class="lead-grid">

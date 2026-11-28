@@ -54,7 +54,7 @@ export const FEATURES = {
   },
   whitelabel: {
     name: 'Your logo and colours',
-    summary: 'Upload your logo and app icon and pick your colours from the settings, with a readability check as you go. The lads see your name, not ours.',
+    summary: 'Upload your logo and app icon and pick your colours from the settings, with a readability check as you go. Your team see your name, not ours.',
     status: 'live',
   },
   tour: {

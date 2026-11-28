@@ -40,7 +40,7 @@ const quotes = Array.from({ length: Math.max(0, ...perStudy.map((l) => l.length)
 <style>
   .cq{padding:70px 0 60px; overflow:hidden;}
   .cq-title{font-size:clamp(32px,4.6vw,54px); line-height:1.02; margin:0 0 28px; max-width:30ch;}
-  .cq-title span{color:var(--accent);}
+  .cq-title span{color:var(--accent-text);}
   .cq-viewport{position:relative; overflow:hidden; -webkit-mask-image:linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); mask-image:linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);}
   .cq-track{display:flex; width:max-content; animation:cqScroll 70s linear infinite;}
   .cq-viewport:hover .cq-track, .cq-viewport:focus-within .cq-track{animation-play-state:paused;}
@@ -49,12 +49,12 @@ const quotes = Array.from({ length: Math.max(0, ...perStudy.map((l) => l.length)
   .cq-card:hover, .cq-card:focus-visible{transform:translateY(-3px); border-color:var(--accent);}
   .cq-featured{width:460px; border-top-color:var(--accent); background:radial-gradient(420px 200px at 100% 0%, rgba(255,122,46,.16), transparent 70%), var(--surface);}
   .cq-mark{width:30px; height:22px; color:var(--sky); opacity:.8;}
-  .cq-featured .cq-mark{color:var(--accent);}
-  .cq-card blockquote{margin:14px 0 18px; font:700 23px/1.22 'Big Shoulders Display',sans-serif; color:var(--ink); flex:1;}
+  .cq-featured .cq-mark{color:var(--accent-text);}
+  .cq-card blockquote{margin:14px 0 18px; font:700 23px/1.22 'Space Grotesk',sans-serif; color:var(--ink); flex:1;}
   .cq-featured blockquote{font-size:28px;}
   .cq-who{font-size:13.5px; color:var(--muted);}
   .cq-who b{display:block; color:var(--ink); font-size:15px;}
-  .cq-more{margin-top:12px; color:var(--accent); font-weight:600; font-size:14.5px;}
+  .cq-more{margin-top:12px; color:var(--accent-text); font-weight:600; font-size:14.5px;}
   @keyframes cqScroll{from{transform:translateX(0);} to{transform:translateX(-50%);}}
   @media (max-width:600px){ .cq-card{width:290px;} .cq-featured{width:320px;} .cq-featured blockquote{font-size:24px;} .cq-card blockquote{font-size:21px;} }
   @media (prefers-reduced-motion: reduce){

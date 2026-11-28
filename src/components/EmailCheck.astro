@@ -4,8 +4,11 @@
 // enough to reply to (no throwaway inboxes, made up addresses or domains that can't get email).
 // If not, it shows why under the email field and keeps the form open. If the check itself can't
 // be reached, the form sends anyway: submission-created.mjs runs the same check on the server.
+// Forms that also have data-email-verify then ask for the 6 digit code we email them
+// (src/scripts/email-verify.ts) and carry the proof in a hidden email_token field.
 ---
 <script>
+  import { confirmEmail } from '../scripts/email-verify';
   const ENDPOINT = '/.netlify/functions/check-email';
 
   function showError(input: HTMLInputElement, text: string, suggestion?: string) {
@@ -65,8 +68,18 @@
         input.focus();
         return;
       }
-      passed = email;
       clearError(input);
+      if (form.hasAttribute('data-email-verify')) {
+        if (button) { button.disabled = true; button.textContent = 'Confirm your email above'; }
+        const field = (input.closest('.field') ?? input) as HTMLElement;
+        const token = await confirmEmail(input, field, (text, suggestion) => showError(input, text, suggestion));
+        if (button) { button.disabled = false; button.textContent = label ?? ''; }
+        if (token === null) return;
+        const hidden = form.querySelector<HTMLInputElement>('input[name="email_token"]');
+        if (hidden) hidden.value = token;
+        if (button) button.textContent = 'Sending…';
+      }
+      passed = email;
       if (typeof form.requestSubmit === 'function') form.requestSubmit(button ?? undefined);
       else form.submit();
     });
@@ -75,5 +88,5 @@
 
 <style is:global>
   .email-error{margin:6px 0 0; font-size:13.5px; color:#ff9b8a;}
-  .email-fix{margin-left:4px; background:none; border:0; padding:0; font:inherit; font-weight:600; color:var(--accent); text-decoration:underline; cursor:pointer;}
+  .email-fix{margin-left:4px; background:none; border:0; padding:0; font:inherit; font-weight:600; color:var(--accent-text); text-decoration:underline; cursor:pointer;}
 </style>

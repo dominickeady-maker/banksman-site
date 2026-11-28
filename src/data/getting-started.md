@@ -7,7 +7,7 @@
 2. **Add your sites.** **Sites → New Site**: one for each job or plot you're running.
 3. **Invite your team.** **Workers → Invite Worker**: their name and email. Each person gets an email to set their own password.
 4. **Put people on sites.** **Workers → Assign to sites**. That also puts them in each site's group chat.
-5. **Install it on your phone.** **Get the App** shows how. Put its QR code up in the cabin so the lads can install it too.
+5. **Install it on your phone.** **Get the App** shows how. Put its QR code up in the cabin so your team can install it too.
 
 ### This week
 - **Set a few tasks** (**Tasks → New Task**). Ask for a photo when each one's done.
