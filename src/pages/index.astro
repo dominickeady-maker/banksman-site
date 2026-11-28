@@ -26,11 +26,15 @@ const ICONS: Record<string, string> = {
   photos: '<rect x="3" y="6" width="18" height="14" rx="2"/><circle cx="12" cy="13" r="3.5"/><path d="M8 6l1.5-2.5h5L16 6"/>',
   messages: '<path d="M4 5h16v11H8l-4 4V5Z"/><path d="M8 9h8M8 12.5h5"/>',
   hsDocs: '<path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6l8-3Z"/><path d="M8.5 12l2.5 2.5 4.5-5"/>',
+  labourCost: '<circle cx="12" cy="12" r="9"/><path d="M14.5 8.5A3 3 0 0 0 9.5 10v4.5M8 12.5h5M8.5 16h7"/>',
+  push: '<path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4l2-2Z"/><path d="M10 20a2 2 0 0 0 4 0"/>',
   signIn: '<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM18 18h3v3M21 14v1"/>',
 };
-const headline: FeatureId[] = ['dashboard', 'workerDashboard', 'timesheets', 'materials', 'drawings', 'photos', 'messages', 'hsDocs', 'signIn', 'accidents', 'csv'];
+const headline: FeatureId[] = ['tasks', 'timesheets', 'photos', 'labourCost', 'csv', 'push'];
+// Shown in the feature scroll above, so left out of the grid and the list below it.
+const inScroll: FeatureId[] = ['dashboard', 'workerDashboard', 'materials', 'drawings', 'messages', 'hsDocs', 'signIn', 'accidents'];
 // Live features left out of "The personal touch" list (covered above, or not worth a tile on the homepage).
-const notInExtras: FeatureId[] = ['tasks', 'workers', 'pwa'];
+const notInExtras: FeatureId[] = ['workers', 'pwa', ...inScroll];
 const extras = (Object.keys(FEATURES) as FeatureId[]).filter((id) => FEATURES[id].status === 'live' && !headline.includes(id) && !notInExtras.includes(id));
 // Homepage-only wording for site sign-in (the shared text in features.ts is used on the trade pages).
 const homeText: Partial<Record<FeatureId, { name: string; summary: string }>> = {
@@ -106,10 +110,10 @@ const schema = [{
   <section class="fx-hero">
     <div class="wrap fx-hero-grid">
       <div>
-        <h1>Run every site from one app. <span>Built by a builder.</span></h1>
+        <h1>Built on West Yorkshire sites, not in a tech office. <span>One app for hours, tasks, quotes and sign ins.</span></h1>
         <p class="lede">Banksman is construction site management software for UK building firms. Hours, tasks, drawings, materials, quotes and pay runs in one place: professional in the office, simple on site, with big buttons your whole team will <span class="hl-sky">actually use</span>.</p>
         <div class="fx-ctas">
-          <a class="btn btn-primary" href="#demo">Try the live demo →</a>
+          <a class="btn btn-primary" href="#demo">Test the live demo (no card)</a>
           <a class="btn btn-ghost" href="#pricing">See pricing</a>
         </div>
         <ul class="fx-ticks">
@@ -131,7 +135,7 @@ const schema = [{
 <!-- ================= COMPARISON ================= -->
   <section id="why">
     <div class="wrap">
-      <h2 class="big">If your site runs on paper and group chats, this is for you.</h2>
+      <h2 class="big">Every missed delivery, disputed hour and out-of-date drawing chips away at margin.</h2>
       <div class="compare">
         <div class="compare-head">
           <div class="old">The old way</div>
@@ -154,10 +158,13 @@ const schema = [{
           <div class="new">From £89 a month</div>
         </div>
       </div>
+      <div class="compare-cta"><a class="btn btn-ghost" href="#how-it-works">Check out the features →</a></div>
     </div>
   </section>
 
   <!-- ================= FEATURE SCROLL: text scrolls, the screenshot stays put and swaps ================= -->
+  <!-- Screenshots: live demo (app.banksman.app/?demo=manager), public/assets/app/demo-*.webp.
+       Quick quote photo: Unsplash (free Unsplash licence), public/assets/app/qq-photo-knock-through.webp -->
   <section class="fx-intro" id="how-it-works">
     <div class="wrap">
       <h2>Everything a building firm needs, in one place.</h2>
@@ -168,49 +175,89 @@ const schema = [{
     <div class="wrap fx-f-grid">
       <div>
         <article class="fx-step" id="f-today" data-step="0">
-          <span class="fx-num">01 · Today</span>
-          <h3>Know what needs doing the minute you open it.</h3>
+          <span class="fx-num">Today</span>
+          <h3>Open the app and see who's on site, what needs signing off, and what's due next.</h3>
           <p>Managers see who's on site, timesheets to approve, deliveries due and quotes waiting, with an Approve button right on each item. Your team gets one big Sign in button, their jobs and their hours.</p>
           <ul><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Live headcount across every site</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Approve hours without opening another screen</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>"Needs your attention" puts the urgent stuff first</span></li></ul>
-          <a class="fx-link" href="#demo">See the Today screens in the demo →</a>
+          <a class="fx-link" href="#demo">See the Today view live →</a>
           <div class="fx-mob" aria-hidden="true"><div class="fx-frame"><div class="fx-bar"><i></i><i></i><i></i><span>Today</span></div><img class="lt" src="/assets/app/demo-today-light.webp" alt="Banksman Today screen: who's on site, timesheets to approve, deliveries and quotes" width="800" height="500" loading="lazy" decoding="async"><img class="dk" src="/assets/app/demo-today-dark.webp" alt="Banksman Today screen in dark mode" width="800" height="500" loading="lazy" decoding="async"></div><div class="fx-phone"><img src="/assets/app/demo-m-today.webp" alt="The Today screen on a phone" width="575" height="1174" loading="lazy" decoding="async"></div></div>
         </article>
         <article class="fx-step" id="f-qs" data-step="1">
-          <span class="fx-num">02 · Banksman QS Quick quote</span>
-          <h3>Snap a photo, say the job, send a priced quote.</h3>
-          <p>Say it like you would to a mate: "knock through, about 3 metres, steel in, skip". Quick quote picks out each part, shows you where it got it from, asks one question if it needs to, and prices it from your own rates.</p>
-          <ul><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>"From what you said" on every line, so you can check it</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Unknowns like a steel go in as provisional sums</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>A starting price in under 5 minutes, subject to survey</span></li></ul>
-          <a class="fx-link" href="#demo">Try it in the live demo →</a>
-          <div class="fx-mob" aria-hidden="true"><div class="fx-frame"><div class="fx-bar"><i></i><i></i><i></i><span>Quick quote</span></div><img src="/assets/app/demo-qq-reading.webp" alt="Quick quote reading the job: load bearing wall, 3 m opening, provisional sum for the steel, make good both sides, 1 skip" width="800" height="500" loading="lazy" decoding="async"></div><div class="fx-card"><img src="/assets/app/demo-qq-pricecard.webp" alt="Quick quote price: £5,521.64, subject to survey, valid 14 days" width="1112" height="340" loading="lazy" decoding="async"></div></div>
+          <span class="fx-num">Banksman QS Quick quote</span>
+          <h3>Talk through the job like you would on site. Get a priced starting quote in minutes.</h3>
+          <p>Take a photo on site and say it like you would to a mate: "knock through, about 3 metres, steel in, skip". Quick quote picks out each part, shows you where it got it from, asks one question if it needs to, and prices it from your own rates.</p>
+          <ul><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Up to 10 photos for context, straight from your phone camera</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>"From what you said" on every line, so you can check it</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>A starting price in under 5 minutes, subject to survey</span></li></ul>
+          <a class="fx-link" href="#demo">Try Quick Quote in the demo →</a>
+          <div class="fx-mob" aria-hidden="true"><div class="fx-frame"><div class="fx-bar"><i></i><i></i><i></i><span>Quick quote</span></div><img src="/assets/app/demo-qq-reading.webp" alt="Quick quote reading the job: load bearing wall, 3 m opening, provisional sum for the steel, make good both sides, 1 skip" width="800" height="500" loading="lazy" decoding="async"></div><div class="fx-phone fx-cam"><img src="/assets/app/qq-photo-knock-through.webp" alt="Taking a photo of a knock through job with props in, for a Banksman QS quick quote" width="575" height="1244" loading="lazy" decoding="async"><span class="cam-top"><b>Banksman QS</b> Photo 1 of 10</span><span class="cam-focus" aria-hidden="true"></span><span class="cam-say"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span>"Knock through, about 3 metres, steel in, skip"</span></span><span class="cam-bar"><i class="cam-thumb"></i><i class="cam-shutter"></i><i class="cam-flip"></i></span><span class="cam-flash" aria-hidden="true"></span></div><div class="fx-card fx-card-left"><img src="/assets/app/demo-qq-pricecard.webp" alt="Quick quote price: £5,521.64, subject to survey, valid 14 days" width="1112" height="340" loading="lazy" decoding="async"></div></div>
         </article>
         <article class="fx-step" id="f-signin" data-step="2">
-          <span class="fx-num">03 · Site sign in</span>
-          <h3>Know who's on site, and get everyone out safely.</h3>
+          <span class="fx-num">Site sign in</span>
+          <h3>Know who's on every site, and run a one tap fire roll call without a clipboard.</h3>
           <p>Your team signs in with a QR poster at the gate or a tap on their phone, with the location checked only at that moment. You see who's on every site, and the fire roll call is one red button.</p>
           <ul><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Sign in times for everyone, subbies included</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Sign ins from away from site get flagged for you</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Roll call per site or across all of them</span></li></ul>
-          <a class="fx-link" href="#demo">See site sign in in the demo →</a>
-          <div class="fx-mob" aria-hidden="true"><div class="fx-frame"><div class="fx-bar"><i></i><i></i><i></i><span>Who's on site</span></div><img src="/assets/app/demo-signin-dark.webp" alt="Who's on site, with the Fire roll call button and sign in times per site" width="800" height="500" loading="lazy" decoding="async"></div><div class="fx-phone"><img src="/assets/app/demo-m-signin.webp" alt="Who's on site and Fire roll call on a phone" width="575" height="1174" loading="lazy" decoding="async"></div></div>
+          <a class="fx-link" href="#demo">Test site sign in →</a>
+          <div class="fx-mob" aria-hidden="true"><div class="fx-frame"><div class="fx-bar"><i></i><i></i><i></i><span>Who's on site</span></div><img src="/assets/app/demo-signin-light.webp" alt="Who's on site, with the Fire roll call button and sign in times per site" width="800" height="500" loading="lazy" decoding="async"></div><div class="fx-phone"><img src="/assets/app/demo-m-signin-light.webp" alt="Who's on site and Fire roll call on a phone" width="575" height="1244" loading="lazy" decoding="async"></div></div>
         </article>
         <article class="fx-step" id="f-materials" data-step="3">
-          <span class="fx-num">04 · Material orders</span>
-          <h3>No more "did anyone order the blocks?"</h3>
+          <span class="fx-num">Material orders</span>
+          <h3>Cut out "did anyone order the blocks?" with tracked requests and delivery photos.</h3>
           <p>Your team requests what they need from site. You approve it and order it, and everyone can follow it from requested to approved, ordered, dispatched and delivered.</p>
-          <ul><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Nothing ordered without a manager's yes</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Needed by dates, quantities and notes on every request</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Filter by site, export to CSV</span></li></ul>
-          <a class="fx-link" href="#demo">See material orders in the demo →</a>
+          <ul><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Request, Approve, Track</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Needed by dates, quantities and notes on every request</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Filter by site, export to CSV</span></li></ul>
+          <a class="fx-link" href="#demo">See material tracking live →</a>
           <div class="fx-mob" aria-hidden="true"><div class="fx-frame"><div class="fx-bar"><i></i><i></i><i></i><span>Materials and orders</span></div><img src="/assets/app/demo-materials-light.webp" alt="Materials and orders: 2 requested, 6 approved, 3 ordered, 2 dispatched" width="800" height="500" loading="lazy" decoding="async"></div><div class="fx-phone"><img src="/assets/app/demo-m-materials.webp" alt="Materials and orders on a phone" width="575" height="1174" loading="lazy" decoding="async"></div></div>
+        </article>
+        <article class="fx-step" id="f-hs" data-step="4">
+          <span class="fx-num">Health and safety</span>
+          <h3>RAMS signed on the phone, with proof of who signed what.</h3>
+          <p>Put your RAMS, COSHH sheets and inductions on each site. Your team reads and signs them on their phone, and you see who's signed, who hasn't and who's on an out of date revision.</p>
+          <ul><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>A sign off grid for every document and every person</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Remind everyone outstanding in one tap</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Accidents and near misses logged with photos</span></li></ul>
+          <a class="fx-link" href="#demo">See health and safety in the demo →</a>
+          <div class="fx-mob" aria-hidden="true"><div class="fx-frame"><div class="fx-bar"><i></i><i></i><i></i><span>Health and safety</span></div><img src="/assets/app/demo-hs-signoffs.webp" alt="Health and safety sign offs: a grid of workers and documents showing who has signed and when" width="800" height="500" loading="lazy" decoding="async"></div><div class="fx-phone"><img src="/assets/app/demo-m-hs.webp" alt="Health and safety sign offs on a phone" width="575" height="1244" loading="lazy" decoding="async"></div></div>
+        </article>
+        <article class="fx-step" id="f-drawings" data-step="5">
+          <span class="fx-num">Drawings</span>
+          <h3>The right drawing on every phone, every time.</h3>
+          <p>Upload a drawing once and it's on every phone on that site, labelled by revision. When a new revision goes up, the old one drops out of the way, so nobody sets out from Rev A when you're on Rev C.</p>
+          <ul><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Always the current revision, sorted by site</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Open it on site or download it</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Architectural, structural and services in one place</span></li></ul>
+          <a class="fx-link" href="#demo">See drawings in the demo →</a>
+          <div class="fx-mob" aria-hidden="true"><div class="fx-frame"><div class="fx-bar"><i></i><i></i><i></i><span>Ground floor plan, Rev C</span></div><img src="/assets/app/demo-drawing-plan.webp" alt="A ground floor plan drawing open in Banksman, revision C" width="800" height="500" loading="lazy" decoding="async"></div><div class="fx-phone"><img src="/assets/app/demo-m-drawings.webp" alt="The drawings list on a phone, with revision letters" width="575" height="1244" loading="lazy" decoding="async"></div></div>
+        </article>
+        <article class="fx-step" id="f-messages" data-step="6">
+          <span class="fx-num">Messaging</span>
+          <h3>Site chat that stays about the site.</h3>
+          <p>Every site gets its own group chat, plus direct messages, so the job talk comes off personal WhatsApp. New starters see the history, and nobody is scrolling past family photos to find the delivery time.</p>
+          <ul><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>A group chat for every site, set up for you</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Direct messages to anyone in your team</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Send photos straight from site</span></li></ul>
+          <a class="fx-link" href="#demo">See messaging in the demo →</a>
+          <div class="fx-mob" aria-hidden="true"><div class="fx-frame"><div class="fx-bar"><i></i><i></i><i></i><span>Messages</span></div><img src="/assets/app/demo-messages.webp" alt="A site group chat in Banksman Messages" width="800" height="500" loading="lazy" decoding="async"></div><div class="fx-phone"><img src="/assets/app/demo-m-messages.webp" alt="A site group chat on a phone" width="575" height="1244" loading="lazy" decoding="async"></div></div>
+        </article>
+        <article class="fx-step" id="f-payments" data-step="7">
+          <span class="fx-num">Payments</span>
+          <h3>Pay runs that add themselves up.</h3>
+          <p>Approved day work and price work come together per person, per week. You see what you owe everyone before Friday, with day rates applied, and export it for payroll or your accountant.</p>
+          <ul><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Day work and price work added up per person</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Ready to pay status for every week</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Export to CSV in one click</span></li></ul>
+          <a class="fx-link" href="#demo">See pay runs in the demo →</a>
+          <div class="fx-mob" aria-hidden="true"><div class="fx-frame"><div class="fx-bar"><i></i><i></i><i></i><span>Pay runs</span></div><img src="/assets/app/demo-payruns.webp" alt="Pay runs: gross this week, day work, price work and a ready to pay line for each person" width="800" height="500" loading="lazy" decoding="async"></div><div class="fx-phone"><img src="/assets/app/demo-m-payruns.webp" alt="Pay runs on a phone" width="575" height="1244" loading="lazy" decoding="async"></div></div>
         </article>
       </div>
       <div class="fx-sticky" aria-hidden="true">
         <div class="fx-stage">
-          <div class="fx-dots"><span></span><span></span><span></span><span></span></div>
+          <div class="fx-dots"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
           <div class="fx-frame" data-i="0"><div class="fx-bar"><i></i><i></i><i></i><span>Today</span></div><img class="lt" src="/assets/app/demo-today-light.webp" alt="Banksman Today screen: who's on site, timesheets to approve, deliveries and quotes" width="800" height="500" loading="lazy" decoding="async"><img class="dk" src="/assets/app/demo-today-dark.webp" alt="Banksman Today screen in dark mode" width="800" height="500" loading="lazy" decoding="async"></div>
-          <div class="fx-phone" data-i="0"><img src="/assets/app/demo-m-today.webp" alt="The Today screen on a phone" width="575" height="1174" loading="lazy" decoding="async"></div>
+          <div data-i="0" class="fx-phone"><img src="/assets/app/demo-m-today.webp" alt="The Today screen on a phone" width="575" height="1174" loading="lazy" decoding="async"></div>
           <div class="fx-frame" data-i="1"><div class="fx-bar"><i></i><i></i><i></i><span>Quick quote</span></div><img src="/assets/app/demo-qq-reading.webp" alt="Quick quote reading the job: load bearing wall, 3 m opening, provisional sum for the steel, make good both sides, 1 skip" width="800" height="500" loading="lazy" decoding="async"></div>
-          <div class="fx-card" data-i="1"><img src="/assets/app/demo-qq-pricecard.webp" alt="Quick quote price: £5,521.64, subject to survey, valid 14 days" width="1112" height="340" loading="lazy" decoding="async"></div>
-          <div class="fx-frame" data-i="2"><div class="fx-bar"><i></i><i></i><i></i><span>Who's on site</span></div><img src="/assets/app/demo-signin-dark.webp" alt="Who's on site, with the Fire roll call button and sign in times per site" width="800" height="500" loading="lazy" decoding="async"></div>
-          <div class="fx-phone" data-i="2"><img src="/assets/app/demo-m-signin.webp" alt="Who's on site and Fire roll call on a phone" width="575" height="1174" loading="lazy" decoding="async"></div>
+          <div data-i="1" class="fx-phone fx-cam"><img src="/assets/app/qq-photo-knock-through.webp" alt="Taking a photo of a knock through job with props in, for a Banksman QS quick quote" width="575" height="1244" loading="lazy" decoding="async"><span class="cam-top"><b>Banksman QS</b> Photo 1 of 10</span><span class="cam-focus" aria-hidden="true"></span><span class="cam-say"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span>"Knock through, about 3 metres, steel in, skip"</span></span><span class="cam-bar"><i class="cam-thumb"></i><i class="cam-shutter"></i><i class="cam-flip"></i></span><span class="cam-flash" aria-hidden="true"></span></div><div data-i="1" class="fx-card fx-card-left"><img src="/assets/app/demo-qq-pricecard.webp" alt="Quick quote price: £5,521.64, subject to survey, valid 14 days" width="1112" height="340" loading="lazy" decoding="async"></div>
+          <div class="fx-frame" data-i="2"><div class="fx-bar"><i></i><i></i><i></i><span>Who's on site</span></div><img src="/assets/app/demo-signin-light.webp" alt="Who's on site, with the Fire roll call button and sign in times per site" width="800" height="500" loading="lazy" decoding="async"></div>
+          <div data-i="2" class="fx-phone"><img src="/assets/app/demo-m-signin-light.webp" alt="Who's on site and Fire roll call on a phone" width="575" height="1244" loading="lazy" decoding="async"></div>
           <div class="fx-frame" data-i="3"><div class="fx-bar"><i></i><i></i><i></i><span>Materials and orders</span></div><img src="/assets/app/demo-materials-light.webp" alt="Materials and orders: 2 requested, 6 approved, 3 ordered, 2 dispatched" width="800" height="500" loading="lazy" decoding="async"></div>
-          <div class="fx-phone" data-i="3"><img src="/assets/app/demo-m-materials.webp" alt="Materials and orders on a phone" width="575" height="1174" loading="lazy" decoding="async"></div>
+          <div data-i="3" class="fx-phone"><img src="/assets/app/demo-m-materials.webp" alt="Materials and orders on a phone" width="575" height="1174" loading="lazy" decoding="async"></div>
+          <div class="fx-frame" data-i="4"><div class="fx-bar"><i></i><i></i><i></i><span>Health and safety</span></div><img src="/assets/app/demo-hs-signoffs.webp" alt="Health and safety sign offs: a grid of workers and documents showing who has signed and when" width="800" height="500" loading="lazy" decoding="async"></div>
+          <div data-i="4" class="fx-phone"><img src="/assets/app/demo-m-hs.webp" alt="Health and safety sign offs on a phone" width="575" height="1244" loading="lazy" decoding="async"></div>
+          <div class="fx-frame" data-i="5"><div class="fx-bar"><i></i><i></i><i></i><span>Ground floor plan, Rev C</span></div><img src="/assets/app/demo-drawing-plan.webp" alt="A ground floor plan drawing open in Banksman, revision C" width="800" height="500" loading="lazy" decoding="async"></div>
+          <div data-i="5" class="fx-phone"><img src="/assets/app/demo-m-drawings.webp" alt="The drawings list on a phone, with revision letters" width="575" height="1244" loading="lazy" decoding="async"></div>
+          <div class="fx-frame" data-i="6"><div class="fx-bar"><i></i><i></i><i></i><span>Messages</span></div><img src="/assets/app/demo-messages.webp" alt="A site group chat in Banksman Messages" width="800" height="500" loading="lazy" decoding="async"></div>
+          <div data-i="6" class="fx-phone"><img src="/assets/app/demo-m-messages.webp" alt="A site group chat on a phone" width="575" height="1244" loading="lazy" decoding="async"></div>
+          <div class="fx-frame" data-i="7"><div class="fx-bar"><i></i><i></i><i></i><span>Pay runs</span></div><img src="/assets/app/demo-payruns.webp" alt="Pay runs: gross this week, day work, price work and a ready to pay line for each person" width="800" height="500" loading="lazy" decoding="async"></div>
+          <div data-i="7" class="fx-phone"><img src="/assets/app/demo-m-payruns.webp" alt="Pay runs on a phone" width="575" height="1244" loading="lazy" decoding="async"></div>
         </div>
       </div>
     </div>
@@ -322,7 +369,7 @@ const schema = [{
               </div>
             </div>
             <label class="check"><input type="checkbox" name="marketing_opt_in" value="yes"> Send me occasional Banksman news, tips and offers by email. Unsubscribe any time.</label>
-            <button class="btn btn-primary btn-block" type="submit">Unlock the live demo →</button>
+            <button class="btn btn-primary btn-block" type="submit">Open the live demo (Manager &amp; Worker logins) →</button>
             <p class="small-print" style="margin-top:14px;">Four fields. We only send marketing emails if you tick the box, and we never pass your details on, they come to us and nobody else. <a href="/privacy/">How we use your details</a>. Rather just talk? <a href="/contact/" style="color:var(--accent-text);">Request a call</a> and Dom or Matt will ring you back.</p>
           </form>
         </div>
@@ -335,7 +382,7 @@ const schema = [{
   <!-- ================= PRICING ================= -->
   <section id="pricing">
     <div class="wrap">
-      <h2 class="big">No contracts, no nonsense.</h2>
+      <h2 class="big">Straight monthly pricing: no contracts, no VAT, and every feature on every plan.</h2>
       <div class="price-grid price-grid-3">
         <div class="quote">
           <div class="quote-head">
@@ -351,7 +398,7 @@ const schema = [{
             <li>Support from Dom or Matt</li>
           </ul>
           <!-- STRIPE: Payment Link for the £89 monthly plan (14-day free trial). After payment, redirect to /purchase-complete/?plan=starter&trial=1 -->
-          <div class="foot"><a class="btn btn-ghost btn-block" href="https://buy.stripe.com/fZu5kw3oE2I3fw4a5N5sA0b">Start Starter: £89/mo</a></div>
+          <div class="foot"><a class="btn btn-ghost btn-block" href="https://buy.stripe.com/fZu5kw3oE2I3fw4a5N5sA0b">Start 14-day free trial: Starter</a></div>
         </div>
         <div class="quote featured">
           <div class="quote-head">
@@ -367,7 +414,7 @@ const schema = [{
             <li>Priority support, straight to Dom or Matt</li>
           </ul>
           <!-- STRIPE: Payment Link for the £149 monthly plan. After payment, redirect to /purchase-complete/?plan=growth&trial=1 -->
-          <div class="foot"><a class="btn btn-primary btn-block" href="https://buy.stripe.com/aFa28k8IYgyT5Vu6TB5sA05">Start Growth: £149/mo</a></div>
+          <div class="foot"><a class="btn btn-primary btn-block" href="https://buy.stripe.com/aFa28k8IYgyT5Vu6TB5sA05">Start 14-day free trial: Growth</a></div>
         </div>
         <div class="quote">
           <div class="quote-head">
@@ -384,7 +431,7 @@ const schema = [{
             <li>Priority support, straight to Dom or Matt</li>
           </ul>
           <!-- Stripe Payment Link (£299 monthly). After payment it should redirect to /purchase-complete/?plan=enterprise&trial=1 -->
-          <div class="foot"><a class="btn btn-ghost btn-block" href="https://buy.stripe.com/eVqdR2cZedmH2Ji91J5sA09">Start Enterprise: £299/mo</a></div>
+          <div class="foot"><a class="btn btn-ghost btn-block" href="https://buy.stripe.com/eVqdR2cZedmH2Ji91J5sA09">Start 14-day free trial: Enterprise</a></div>
         </div>
       </div>
 
@@ -398,6 +445,7 @@ const schema = [{
         <p><strong>Onboarding call:</strong> once you've signed up, we'll email you a link to book a call with us at a time that suits you. It's optional, and it's free on every plan.</p>
       </div>
 
+      <div class="price-demo"><a class="btn btn-ghost" href="#demo">Try the demo first</a></div>
       <p class="price-note">Not sure which? <a href="/contact/">Request a call</a> and we'll tell you straight. It's usually Starter.</p>
       <p class="small-print">No VAT is charged. Cancel any time. Want a proper look before you pay? The live demo above takes four fields and no card.</p>
     </div>
@@ -425,29 +473,11 @@ const schema = [{
           </div>
         </div>
 
-        <!-- Illustration: the app wearing a customer's brand. Decorative. -->
+        <!-- The real app wearing a made up customer's brand (Hargreaves Build Co): live demo screenshots with
+             their colours and logo applied. Decorative. Files: public/assets/app/wl-hargreaves-*.webp -->
         <div class="wl-visual" aria-hidden="true">
-          <div class="wl-phone wl-real">
-            <div class="phone-island"></div>
-            <div class="phone-status"><span>9:41</span><span class="phone-status-icons"><i></i><i></i><i></i></span></div>
-            <div class="shot-phone-top"><svg class="hb-logo" viewBox="0 0 120 24"><rect x="0" y="2" width="20" height="20" rx="5" fill="#2f6fdb"/><path d="M5 7v10M15 7v10M5 12h10" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><text x="26" y="17" font-family="IBM Plex Sans, sans-serif" font-size="12.5" font-weight="700" fill="#f5f3ec" letter-spacing=".5">HARGREAVES</text></svg><span class="phone-icons"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg></span></div>
-            <div class="st-body">
-              <div class="st-crumb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 6l-6 6 6 6"/></svg>Settings</div>
-              <div class="st-title">Your branding</div>
-              <div class="st-label">Company logo</div>
-              <div class="st-upload"><svg class="hb-logo" viewBox="0 0 120 24"><rect x="0" y="2" width="20" height="20" rx="5" fill="#2f6fdb"/><path d="M5 7v10M15 7v10M5 12h10" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><text x="26" y="17" font-family="IBM Plex Sans, sans-serif" font-size="12.5" font-weight="700" fill="#f5f3ec" letter-spacing=".5">HARGREAVES</text></svg><span>Replace</span></div>
-              <div class="st-label">App icon</div>
-              <div class="st-icons">
-                <span class="st-icon"><svg viewBox="0 0 40 40"><rect width="40" height="40" rx="9" fill="#2f6fdb"/><path d="M13 12v16M27 12v16M13 20h14" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/></svg></span>
-                <div><b>Hargreaves Site</b><small>On every home screen</small></div>
-              </div>
-              <div class="st-label">Brand colour</div>
-              <div class="st-swatches"><i style="background:#2f6fdb" class="on"></i><i style="background:#1f8a70"></i><i style="background:#c0392b"></i><i style="background:#f5c518"></i><i style="background:#6c5ce7"></i></div>
-              <div class="st-hex"><span>#2F6FDB</span><em><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Easy to read</em></div>
-              <div class="st-save">Save branding</div>
-            </div>
-            <div class="phone-home"></div>
-          </div>
+          <div class="wl-phone wl-shot wl-back"><div class="phone-island"></div><img src="/assets/app/wl-hargreaves-light.webp" alt="" width="575" height="1244" loading="lazy" decoding="async"></div>
+          <div class="wl-phone wl-shot"><div class="phone-island"></div><img src="/assets/app/wl-hargreaves-dark.webp" alt="" width="575" height="1244" loading="lazy" decoding="async"></div>
           <div class="wl-float wl-float-a"><span class="wl-swatch"></span><span class="wl-swatch s2"></span><span class="wl-swatch s3"></span><em>Your colours</em></div>
           <div class="wl-float wl-float-b"><b>yourcompany</b>.app</div>
         </div>
@@ -550,10 +580,10 @@ const schema = [{
   <!-- ================= FINAL ================= -->
   <section class="final">
     <div class="wrap">
-      <h2>You made it this far, give it a go. What's the harm?</h2>
+      <h2>Have a proper look around the real app, or ring Dom or Matt and talk shop.</h2>
       <div class="hero-ctas">
-        <a class="btn btn-primary" href="#demo">Try the live demo →</a>
-        <a class="btn btn-ghost" href="/contact/">Request a call</a>
+        <a class="btn btn-primary" href="#demo">Open the live demo →</a>
+        <a class="btn btn-ghost" href="/contact/">Book a call with Dom or Matt</a>
       </div>
       <p class="small-print">Speak to Dom or Matt: real people, no call centres.</p>
     </div>

@@ -915,3 +915,60 @@ html .big-head h1, html .trade-hero h1, html .wl-title{text-transform:none; font
 html[data-theme="dark"] .email-error{color:#ff9b8a;}
 @media (max-width:980px){ .fx-hero .fx-chip{display:none;} }
 .fx-mob .fx-card{position:absolute; width:62%; right:-8px; bottom:-24px;}
+
+/* ---------- facelift: feature slide labels, quick quote camera ---------- */
+.fx-num{color:var(--sky); letter-spacing:.08em;}
+.fx-stage .fx-card.fx-card-left{right:auto; left:-30px; bottom:-30px; width:300px; z-index:4;}
+.fx-mob .fx-card.fx-card-left{right:auto; left:-8px; width:56%;}
+.fx-cam{overflow:hidden;}
+.fx-cam > img{border-radius:6px 6px 22px 22px;}
+.fx-cam > span{position:absolute; left:9px; right:9px;}
+.cam-top{top:30px; display:flex; justify-content:space-between; align-items:center; padding:8px 10px; font-size:9.5px; color:#fff; background:linear-gradient(rgba(0,0,0,.55),transparent); border-radius:6px 6px 0 0;}
+.cam-top b{color:#ffb27f; font-weight:700;}
+.cam-focus{top:34%; height:26%; left:22% !important; right:22% !important; border-radius:6px; background:
+  linear-gradient(#fff,#fff) 0 0/16px 2px, linear-gradient(#fff,#fff) 0 0/2px 16px,
+  linear-gradient(#fff,#fff) 100% 0/16px 2px, linear-gradient(#fff,#fff) 100% 0/2px 16px,
+  linear-gradient(#fff,#fff) 0 100%/16px 2px, linear-gradient(#fff,#fff) 0 100%/2px 16px,
+  linear-gradient(#fff,#fff) 100% 100%/16px 2px, linear-gradient(#fff,#fff) 100% 100%/2px 16px;
+  background-repeat:no-repeat; animation:camFocus 4s ease-in-out infinite;}
+.cam-say{bottom:74px; left:16px !important; right:16px !important; display:flex; gap:7px; align-items:flex-start; padding:8px 10px; border-radius:12px; background:rgba(255,255,255,.94); color:#121726; font-size:10px; line-height:1.35; font-weight:600; box-shadow:0 6px 18px rgba(0,0,0,.25);}
+.cam-say svg{width:14px; height:14px; flex:none; fill:none; stroke:#ff7a2e; stroke-width:2.2; stroke-linecap:round;}
+.cam-bar{bottom:12px; height:56px; display:flex; justify-content:space-around; align-items:center; background:linear-gradient(transparent,rgba(0,0,0,.6)); border-radius:0 0 22px 22px;}
+.cam-bar i{display:block;}
+.cam-thumb{width:24px; height:24px; border-radius:6px; border:1.5px solid #fff; background:#8a8f99;}
+.cam-shutter{width:38px; height:38px; border-radius:50%; background:#fff; box-shadow:0 0 0 3px rgba(0,0,0,.35), 0 0 0 5px #fff; animation:camPress 4s ease-in-out infinite;}
+.cam-flip{width:24px; height:24px; border-radius:50%; background:rgba(255,255,255,.25);}
+.cam-flash{top:30px; bottom:12px; background:#fff; opacity:0; border-radius:6px 6px 22px 22px; animation:camFlash 4s ease-in-out infinite;}
+@keyframes camFocus{0%,100%{transform:scale(1.06); opacity:.6;} 30%,70%{transform:scale(1); opacity:1;}}
+@keyframes camPress{0%,62%,72%,100%{transform:scale(1);} 66%{transform:scale(.86);}}
+@keyframes camFlash{0%,64%,100%{opacity:0;} 66%{opacity:.75;} 74%{opacity:0;}}
+@media (prefers-reduced-motion:reduce){ .cam-focus, .cam-shutter, .cam-flash{animation:none;} }
+.fx-stage .fx-phone.fx-cam{width:205px; bottom:-44px;}
+.fx-mob .cam-say{display:none;} .fx-mob .cam-top{font-size:7px; padding:5px 6px;} .fx-mob .cam-top b{display:none;} .fx-mob .cam-shutter{width:26px; height:26px;} .fx-mob .cam-thumb, .fx-mob .cam-flip{width:16px; height:16px;}
+
+/* ---------- facelift: white label phones (real screenshots) and title ---------- */
+html .wl-title{font-size:clamp(40px,5.2vw,68px); line-height:1.02;}
+.wl-title span{white-space:nowrap;}
+.wl-visual{min-height:560px; align-items:center;}
+.wl-phone.wl-shot{width:250px; padding:0; transform:rotate(3deg); z-index:2;}
+.wl-phone.wl-shot img{display:block; width:100%; height:auto; margin-top:24px;}
+.wl-phone.wl-shot .phone-island{z-index:3;}
+.wl-phone.wl-back{position:absolute; width:220px; left:6%; top:40px; transform:rotate(-7deg); z-index:1; opacity:.96;}
+.wl-swatch{background:#2f6fdb !important;} .wl-swatch.s2{background:#14213d !important;} .wl-swatch.s3{background:#e8effc !important; border:1px solid var(--line-strong);}
+.wl-float{z-index:4;}
+@media (max-width:900px){ .wl-phone.wl-back{left:4%;} }
+@media (max-width:520px){ .wl-visual{min-height:470px;} .wl-phone.wl-shot{width:200px;} .wl-phone.wl-back{width:170px; left:0;} }
+
+/* ---------- facelift: FAQ phones (real screenshots) ---------- */
+.faq-real .radius-phone img, .faq-real .photo-phone img{display:block; width:100%; height:auto; margin-top:22px;}
+.faq-real .photo-phone{height:auto !important; display:block !important; width:220px;}
+.faq-real .phone-island{z-index:3;}
+
+/* ---------- copy brief (Nov 2026): longer outcome headlines and buttons ---------- */
+.fx-hero h1{font-size:clamp(34px,4.1vw,56px); line-height:1.05;}
+.fx-step h3{font-size:clamp(25px,2.5vw,34px); line-height:1.12;}
+.compare-cta{margin-top:26px; text-align:center;}
+.price-demo{text-align:center; margin:26px 0 4px;}
+.final h2{max-width:22ch; margin-left:auto; margin-right:auto;}
+@media (max-width:480px){ .fx-ctas .btn, .final .hero-ctas .btn{width:100%; justify-content:center; white-space:normal; text-align:center;} }
+.fx-hero h1 span{display:block;}
