@@ -31,11 +31,6 @@ const ICONS: Record<string, string> = {
   signIn: '<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM18 18h3v3M21 14v1"/>',
 };
 const headline: FeatureId[] = ['tasks', 'timesheets', 'photos', 'labourCost', 'csv', 'push'];
-// Shown in the feature scroll above, so left out of the grid and the list below it.
-const inScroll: FeatureId[] = ['dashboard', 'workerDashboard', 'materials', 'drawings', 'messages', 'hsDocs', 'signIn', 'accidents'];
-// Live features left out of "The personal touch" list (covered above, or not worth a tile on the homepage).
-const notInExtras: FeatureId[] = ['workers', 'pwa', ...inScroll];
-const extras = (Object.keys(FEATURES) as FeatureId[]).filter((id) => FEATURES[id].status === 'live' && !headline.includes(id) && !notInExtras.includes(id));
 // Homepage-only wording for site sign-in (the shared text in features.ts is used on the trade pages).
 const homeText: Partial<Record<FeatureId, { name: string; summary: string }>> = {
   signIn: { name: 'Site sign-in with a location radius', summary: 'Scan the QR poster to sign in and out. Set a radius for each site and sign-ins from further away get flagged, so no latecomers pulling the wool over your eyes. Location is checked at sign-in only, never tracked.' },
@@ -290,12 +285,6 @@ const schema = [{
         ))}
         <a class="feat feat-cta" href="#demo"><span>See it all for yourself</span><b>Try the live demo →</b></a>
       </div>
-      <h3 class="feat-sub">The personal touch</h3>
-      <ul class="feature-list">
-        {extras.map((id) => (
-          <li class="feature-item"><h3>{FEATURES[id].name}</h3><p>{FEATURES[id].summary}</p></li>
-        ))}
-      </ul>
     </div>
   </section>
 
