@@ -42,7 +42,7 @@ const toolLinks = TOOLS.filter((t) => tools.includes(t.href) && t.href !== exclu
       {posts.length > 0 && (
         <ul class="ex-posts">
           {posts.map((p, i) => (
-            <li><a href={postUrl(p)} style={`--c:${i % 2 ? 'var(--accent)' : 'var(--sky)'}`}>
+            <li><a href={postUrl(p)} style={`--c:${i % 2 ? 'var(--accent-text)' : 'var(--sky)'}`}>
               <span class="ex-cat">{p.data.category} · {readingMinutes(p.body)} min read</span>
               <b>{p.data.title}</b>
               <span class="ex-desc">{p.data.description}</span>

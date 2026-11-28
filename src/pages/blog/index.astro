@@ -24,7 +24,7 @@ const TOPIC_COLOURS: Record<string, string> = {
 const SPARE = ['var(--green)', 'var(--amber)', 'var(--violet)', 'var(--sky)'];
 const colour = (c: string) => TOPIC_COLOURS[c] ?? SPARE[Math.max(0, categories.indexOf(c)) % SPARE.length];
 // Post labels alternate sky blue and orange down the page, whatever the topic.
-const ALTERNATE = ['var(--sky)', 'var(--accent)'];
+const ALTERNATE = ['var(--sky)', 'var(--accent-text)'];
 const tone = (i: number) => ALTERNATE[i % 2];
 
 const description = 'Practical articles for UK builders and contractors on running sites, managing teams, timesheets, materials and site paperwork.';
@@ -54,7 +54,7 @@ const schema = [
       <p>Straight-talking guides on running building sites, teams, timesheets and paperwork, written by a builder who's been there.</p>
       {categories.length > 1 && (
         <div class="bl-topics" role="group" aria-label="Filter by topic">
-          <button type="button" class="bl-topic on" data-filter="all" aria-pressed="true" style="--c:#4cc3ff">All</button>
+          <button type="button" class="bl-topic on" data-filter="all" aria-pressed="true" style="--c:var(--sky)">All</button>
           {categories.map((c) => <button type="button" class="bl-topic" data-filter={slugify(c)} aria-pressed="false" style={`--c:${colour(c)}`}>{c}</button>)}
         </div>
       )}

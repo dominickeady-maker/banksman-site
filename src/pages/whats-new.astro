@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../site';
 import CtaBand from '../components/CtaBand.astro';
 import ExploreLinks from '../components/ExploreLinks.astro';
 import '../styles/pages.css';
@@ -65,8 +66,16 @@ const UPDATE = {
 
 // The video's structured data lives on its watch page (/whats-new/video/), so Google treats that page as the video's home.
 
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'WebPage', name: 'What\'s new', description: 'The latest updates to the Banksman app.', url: `${SITE.url}/whats-new/`, inLanguage: 'en-GB', isPartOf: { '@id': `${SITE.url}/#website` } },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE.url}/` },
+    { '@type': 'ListItem', position: 2, name: 'What\'s new', item: `${SITE.url}/whats-new/` },
+  ] },
+];
 ---
 <BaseLayout
+  schema={schema}
   title="What's new in Banksman | Health & safety, built in"
   description="New in Banksman: QR site sign-in with a fire roll call, H&S documents signed on the phone, and an accident book with RIDDOR flags. Watch the walkthrough."
   current="whats-new"

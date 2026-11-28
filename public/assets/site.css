@@ -723,8 +723,8 @@ html[data-theme="light"]{
   color-scheme:light;
   --bg:#e7eaf0; --surface:#ffffff; --surface-2:#f4f6f9;
   --ink:#121726; --ink-soft:#3a4256; --muted:#5f6679;
-  --accent:#ff7a2e; --accent-text:#c2500b; --accent-soft:#fff1e8; --accent-ink:#1a0d04;
-  --sky:#0a7db8; --sky-soft:rgba(10,125,184,.10); --green:#15803d;
+  --accent:#ff7a2e; --accent-text:#a8440a; --accent-soft:#fff1e8; --accent-ink:#1a0d04;
+  --sky:#086a9e; --sky-soft:rgba(8,106,158,.10); --green:#15803d;
   --line:#dfe3ea; --line-strong:#cfd5df;
   --shadow:0 1px 2px rgba(18,23,38,.05), 0 12px 32px rgba(18,23,38,.08);
   --glow:0 6px 20px rgba(255,122,46,.30);
@@ -981,3 +981,8 @@ html .wl-title{font-size:clamp(40px,5.2vw,68px); line-height:1.02;}
 @keyframes fxTiltB{50%{transform:rotate(5deg) translateY(-8px);}}
 @media (max-width:980px){ .fx-hero .fx-shots{margin-top:0;} }
 @media (prefers-reduced-motion:reduce){ .fx-hero .fx-frame, .fx-hero .fx-phone{animation:none;} }
+.wl-pill{color:#fff !important;}
+html[data-theme="light"] .bl-topic.on{color:#fff !important;}
+html[data-theme="light"] .bl-topic{background:var(--surface) !important;}
+html[data-theme="light"] .bl-topic.on{background:var(--c) !important;}
+html[data-theme="light"] .bl-tag{color:#fff !important;}
