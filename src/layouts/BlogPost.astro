@@ -7,6 +7,7 @@ import { type Post, getPosts, formatDate, readingMinutes, shareImageUrl, postUrl
 import { blogPostingSchema, breadcrumbSchema, faqSchema } from '../lib/schema';
 import { competitorsIn, toolsIn, listNames } from '../data/competitors';
 import ExploreLinks from '../components/ExploreLinks.astro';
+import { CASE_STUDIES } from '../data/case-studies';
 import CaseStudyCallout from '../components/CaseStudyCallout.astro';
 import { POST_TRADES, POST_TOOLS } from '../data/links';
 
@@ -37,9 +38,24 @@ const allText = `${title} ${description} ${post.body ?? ''} ${faq.map((f) => `${
 const rivals = competitorsIn(allText);
 const tools = toolsIn(allText);
 
-// Up to three more posts: same category first, then the newest.
-const others = (await getPosts()).filter((p) => p.id !== post.id && !p.data.draft);
-const related = [...others.filter((p) => p.data.category === category), ...others.filter((p) => p.data.category !== category)].slice(0, 3);
+// Up to three more posts: the ones published either side of this one in the same category, then the
+// nearest in date from other categories. Picking neighbours (not always the newest three) means every
+// post gets linked from a few others, so older guides don't drop out of reach for readers or Google.
+const all = (await getPosts()).filter((p) => !p.data.draft);
+const near = (list: typeof all) => {
+  const i = list.findIndex((p) => p.id === post.id);
+  const at = i < 0 ? 0 : i;
+  return list
+    .map((p, n) => ({ p, d: Math.abs(n - at) + (n > at ? 0.1 : 0) }))
+    .filter(({ p }) => p.id !== post.id)
+    .sort((a, b) => a.d - b.d)
+    .map(({ p }) => p);
+};
+const sameCat = near(all.filter((p) => p.data.category === category || p.id === post.id));
+const otherCat = near(all).filter((p) => p.data.category !== category);
+// Alternate the case study shown under each post, so both get linked from the blog.
+const studySlug = CASE_STUDIES.length ? CASE_STUDIES[Math.max(0, all.findIndex((p) => p.id === post.id)) % CASE_STUDIES.length].slug : undefined;
+const related = [...sameCat.slice(0, 2), ...otherCat.slice(0, 1), ...sameCat.slice(2), ...otherCat.slice(1)].slice(0, 3);
 ---
 <BaseLayout
   title={seoTitle ?? (`${title} | ${SITE.name}`.length > 60 ? title : `${title} | ${SITE.name}`)}
@@ -89,7 +105,7 @@ const related = [...others.filter((p) => p.data.category === category), ...other
     )}
   </article></div>
 
-  <CaseStudyCallout />
+  <CaseStudyCallout slug={studySlug} />
 
   <ExploreLinks
     eyebrow="Put it into practice"
