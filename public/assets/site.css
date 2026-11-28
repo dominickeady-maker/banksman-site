@@ -972,3 +972,12 @@ html .wl-title{font-size:clamp(40px,5.2vw,68px); line-height:1.02;}
 .final h2{max-width:22ch; margin-left:auto; margin-right:auto;}
 @media (max-width:480px){ .fx-ctas .btn, .final .hero-ctas .btn{width:100%; justify-content:center; white-space:normal; text-align:center;} }
 .fx-hero h1 span{display:block;}
+
+/* hero: no floating chips, sits higher, screenshots tilted like the FAQ phones */
+.fx-hero .fx-shots{margin-top:-60px;}
+.fx-hero .fx-frame{top:20px; transform:rotate(-3deg); animation:fxTiltA 8s ease-in-out infinite;}
+.fx-hero .fx-phone{top:90px; transform:rotate(5deg); animation:fxTiltB 7s ease-in-out -2s infinite;}
+@keyframes fxTiltA{50%{transform:rotate(-3deg) translateY(-6px);}}
+@keyframes fxTiltB{50%{transform:rotate(5deg) translateY(-8px);}}
+@media (max-width:980px){ .fx-hero .fx-shots{margin-top:0;} }
+@media (prefers-reduced-motion:reduce){ .fx-hero .fx-frame, .fx-hero .fx-phone{animation:none;} }
