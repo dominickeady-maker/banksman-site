@@ -943,7 +943,7 @@ html[data-theme="dark"] .email-error{color:#ff9b8a;}
 @keyframes camPress{0%,62%,72%,100%{transform:scale(1);} 66%{transform:scale(.86);}}
 @keyframes camFlash{0%,64%,100%{opacity:0;} 66%{opacity:.75;} 74%{opacity:0;}}
 @media (prefers-reduced-motion:reduce){ .cam-focus, .cam-shutter, .cam-flash{animation:none;} }
-.fx-stage .fx-phone.fx-cam{width:205px; bottom:-44px;}
+/* (camera phone now uses the same size as every other slide phone) */
 .fx-mob .cam-say{display:none;} .fx-mob .cam-top{font-size:7px; padding:5px 6px;} .fx-mob .cam-top b{display:none;} .fx-mob .cam-shutter{width:26px; height:26px;} .fx-mob .cam-thumb, .fx-mob .cam-flip{width:16px; height:16px;}
 
 /* ---------- facelift: white label phones (real screenshots) and title ---------- */
@@ -998,3 +998,17 @@ html[data-theme="light"] .bl-tag{color:#fff !important;}
 @media (prefers-reduced-motion:reduce){ .dv2 .fx-frame.dv2-desk, .dv2 .fx-phone.dv2-phone{animation:none;} }
 .demo-layout > *{min-width:0;} .dv2{max-width:100%;} .dv2 .fx-frame.dv2-desk img{max-width:100%;}
 @media (max-width:960px){ .dv2 .cam-top{font-size:7px; padding:5px 6px;} .dv2 .cam-top b{display:none;} .dv2 .cam-shutter{width:28px; height:28px;} .dv2 .cam-thumb, .dv2 .cam-flip{width:16px; height:16px;} }
+
+/* ---------- trade pages hero: same tilted screenshots as the home page ---------- */
+.fx-trade{position:relative; min-height:460px;}
+.fx-trade .fx-frame{width:86%; left:0; top:30px; transform:rotate(-3deg); animation:fxTiltA 8s ease-in-out infinite;}
+.fx-trade .fx-phone{right:-2%; top:100px; transform:rotate(5deg); animation:fxTiltB 7s ease-in-out -2s infinite;}
+@media (max-width:980px){ .fx-trade{min-height:0; aspect-ratio:1.2/1; margin-top:20px;} .fx-trade .fx-phone{width:34%; max-width:180px; top:22%;} }
+@media (prefers-reduced-motion:reduce){ .fx-trade .fx-frame, .fx-trade .fx-phone{animation:none;} }
+
+/* ---------- feature slides: every phone the same size and shape ---------- */
+.fx-stage .fx-phone, .fx-stage .fx-phone.fx-cam{width:180px; right:-18px; bottom:-40px;}
+.fx-mob .fx-phone, .fx-mob .fx-phone.fx-cam{width:34%; max-width:150px;}
+.fx-stage .fx-phone > img, .fx-mob .fx-phone > img{width:100%; height:auto; aspect-ratio:575/1174; object-fit:cover; object-position:top;}
+/* sentence case labels, not small letter-spaced capitals */
+.fx-num{text-transform:none; letter-spacing:0; font-size:16px;}
