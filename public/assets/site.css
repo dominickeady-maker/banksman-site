@@ -1012,3 +1012,21 @@ html[data-theme="light"] .bl-tag{color:#fff !important;}
 .fx-stage .fx-phone > img, .fx-mob .fx-phone > img{width:100%; height:auto; aspect-ratio:575/1174; object-fit:cover; object-position:top;}
 /* sentence case labels, not small letter-spaced capitals */
 .fx-num{text-transform:none; letter-spacing:0; font-size:16px;}
+
+/* ---------- feature slides on phones: text scrolls above, the picture stays pinned below and swaps ---------- */
+@media (max-width:980px){
+  .fx-f-grid{display:flex; flex-direction:column;}
+  .fx-mob{display:none !important;}
+  .fx-step{min-height:62vh; justify-content:flex-start; padding:24px 0 30px; opacity:.3;}
+  .fx-step.active{opacity:1;}
+  .fx-sticky{display:block; position:sticky; bottom:0; top:auto; height:auto; max-height:none; z-index:5; margin:0 -18px; padding:14px 18px 22px;
+    background:linear-gradient(to bottom, transparent, var(--bg) 22%);}
+  .fx-stage{width:78%; margin:0 0 0 2%;}
+  .fx-dots{display:none;}
+  .fx-stage .fx-phone, .fx-stage .fx-phone.fx-cam{width:30%; max-width:150px; right:-24%; bottom:-14px;}
+  .fx-stage .fx-card.fx-card-left{width:62%; left:-2%; bottom:-14px;}
+  .fx-stage .cam-say{display:none;}
+  .fx-stage .cam-top{font-size:7px; padding:5px 6px;} .fx-stage .cam-top b{display:none;}
+  .fx-stage .cam-shutter{width:26px; height:26px;} .fx-stage .cam-thumb, .fx-stage .cam-flip{width:15px; height:15px;}
+}
+@media (max-width:980px){ .fx-sticky{padding-bottom:86px;} .fx-step{min-height:70vh;} }
