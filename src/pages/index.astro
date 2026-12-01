@@ -227,9 +227,22 @@ const schema = [{
       shots.forEach((s) => s.classList.toggle('show', s.dataset.i === i));
       dots.forEach((d, n) => d.classList.toggle('on', String(n) === i));
     };
-    show('0');
-    const io = new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting && show((e.target as HTMLElement).dataset.step!)), { rootMargin: matchMedia('(max-width: 980px)').matches ? '-12% 0px -62% 0px' : '-45% 0px -45% 0px' });
-    steps.forEach((s) => io.observe(s));
+    // Work out the current step from the scroll position on every scroll (both directions), rather than
+    // waiting for a step to cross a thin band, which fast scrolling can skip. The current step is the last
+    // one whose top has passed a line: halfway down on desktop, a third of the way down on phones.
+    const mobile = matchMedia('(max-width: 980px)');
+    let current = '';
+    let ticking = false;
+    const update = () => {
+      ticking = false;
+      const line = innerHeight * (mobile.matches ? 0.32 : 0.5);
+      let pick = steps[0]?.dataset.step ?? '0';
+      steps.forEach((s) => { if (s.getBoundingClientRect().top <= line) pick = s.dataset.step!; });
+      if (pick !== current) { current = pick; show(pick); }
+    };
+    addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+    addEventListener('resize', update);
+    update();
   </script>
 
 <!-- ================= FEATURES ================= -->

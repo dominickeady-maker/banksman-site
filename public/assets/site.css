@@ -1030,3 +1030,5 @@ html[data-theme="light"] .bl-tag{color:#fff !important;}
   .fx-stage .cam-shutter{width:26px; height:26px;} .fx-stage .cam-thumb, .fx-stage .cam-flip{width:15px; height:15px;}
 }
 @media (max-width:980px){ .fx-sticky{padding-bottom:86px;} .fx-step{min-height:70vh;} }
+/* phones: no gaps between features, the text just keeps scrolling */
+@media (max-width:980px){ .fx-step{min-height:0 !important; padding:22px 0 26px;} .fx-step{transition:opacity .25s;} .fx-features{padding-bottom:20px;} }
