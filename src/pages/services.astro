@@ -1,0 +1,49 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../site';
+import '../styles/pages.css';
+
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'WebPage', name: 'More from us', description: 'Banksman is part of DM.AI 4U. Speak to us about website development, web hosting, chatbots and automation for your building firm, from £349 a month.', url: `${SITE.url}/services/`, inLanguage: 'en-GB', isPartOf: { '@id': `${SITE.url}/#website` } },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE.url}/` },
+    { '@type': 'ListItem', position: 2, name: 'More from us', item: `${SITE.url}/services/` },
+  ] },
+];
+---
+<BaseLayout title={'Websites, hosting and automation | DM.AI 4U'} description={'Banksman is part of DM.AI 4U. Speak to us about website development, web hosting, chatbots and automation for your building firm, from £349 a month.'} schema={schema}>
+  <section class="dmai" id="more-from-us">
+    <div class="wrap">
+      <div class="dmai-card">
+        <div class="dmai-copy">
+          <h1 class="big">Impressed with Banksman? You should see what else we can do!</h1>
+          <p class="dmai-lede"><strong>Banksman is part of <a href="https://dm4u.ai/" target="_blank" rel="noopener">DM.AI 4U</a>.</strong> Speak to us about website development, web hosting, chatbots and automation. It's a bespoke service, from <b>£349/month</b>, mention it on your onboarding call.</p>
+          <div class="hero-ctas">
+            <a class="btn btn-primary" href="mailto:dom@dm4u.ai,matt@dm4u.ai?subject=DM.AI%204U%20services">Talk to us →</a>
+            <a class="btn btn-ghost" href="https://dm4u.ai/" target="_blank" rel="noopener">Visit dm4u.ai</a>
+          </div>
+        </div>
+        <ul class="dmai-services">
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 8h18M8 21h8"/></svg>
+            <b>Website development</b><span>Sites that win work, built and looked after for you.</span>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="4" y="3" width="16" height="7" rx="1.5"/><rect x="4" y="14" width="16" height="7" rx="1.5"/><path d="M8 6.5h.01M8 17.5h.01"/></svg>
+            <b>Web hosting</b><span>Fast, secure hosting without the hassle.</span>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 5h16v11H8l-4 4V5Z"/><path d="M9 10h.01M12 10h.01M15 10h.01"/></svg>
+            <b>Chatbots</b><span>Answer enquiries day and night.</span>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M13 3 5 14h6l-1 7 8-11h-6l1-7Z"/></svg>
+            <b>Automation</b><span>Take the repetitive admin off your plate.</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  
+</BaseLayout>

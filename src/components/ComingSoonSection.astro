@@ -14,12 +14,12 @@ const Heading = page ? 'h1' : 'h2';
 ---
 <section id="coming-soon" class={`cs-section${page ? ' cs-page' : ''}`}>
   <div class="wrap">
-    <div class="eyebrow">Coming soon</div>
+    {page && <div class="eyebrow">Coming soon</div>}
     <Heading class="big cs-title">What's coming to Banksman</Heading>
     <p class="cs-intro">{COMING_SOON_INTRO}</p>
 
-    <div class="cs-grid">
-      {COMING_SOON.map((g) => (
+    <div class:list={['cs-grid', { 'cs-compact': !page }]}>
+      {(page ? COMING_SOON : COMING_SOON.slice(0, 3)).map((g) => (
         <article class="cs-card" id={`soon-${g.id}`}>
           <div class="cs-card-head">
             <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={g.icon} />
@@ -27,12 +27,12 @@ const Heading = page ? 'h1' : 'h2';
             <span class="badge-soon">Coming soon</span>
           </div>
           <ul>
-            {g.points.map((p) => <li>{p}</li>)}
+            {(page ? g.points : g.points.slice(0, 3)).map((p) => <li>{p}</li>)}
           </ul>
         </article>
       ))}
     </div>
-    <p class="cs-note">{COMING_SOON_NOTE}</p>
+    {page && <p class="cs-note">{COMING_SOON_NOTE}</p>}
 
     {page && (
       <div class="cs-vote" id="vote">
@@ -44,10 +44,10 @@ const Heading = page ? 'h1' : 'h2';
       </div>
     )}
 
-    <div class="cs-ctas">
+    {page && <div class="cs-ctas">
       <a class="btn btn-primary" href={starter.checkout}>Start your 14-day free trial</a>
       <a class="btn btn-ghost" href={FEATURE_IDEA_MAILTO}>Got a feature idea? Tell us</a>
-    </div>
-    {!page && <p class="cs-more"><a href="/coming-soon/">See everything that's coming, and vote for what's next →</a></p>}
+    </div>}
+    {!page && <p class="cs-more"><a class="btn btn-ghost" href="/coming-soon/">See everything that's coming, and vote for what's next →</a></p>}
   </div>
 </section>

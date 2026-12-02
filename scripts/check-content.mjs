@@ -110,7 +110,8 @@ for (const file of walk(join(root, 'src/pages')).filter((p) => p.endsWith('.astr
 // The sales chat's plans (src/data/plans.ts) must match the home page pricing: same prices and checkout links.
 {
   const plans = readFileSync(join(root, 'src/data/plans.ts'), 'utf8');
-  const home = readFileSync(join(root, 'src/pages/index.astro'), 'utf8');
+  // Plans live on the home page; the £999 white label add-on has its own page (/white-label/).
+  const home = readFileSync(join(root, 'src/pages/index.astro'), 'utf8') + readFileSync(join(root, 'src/pages/white-label.astro'), 'utf8');
   for (const [, name, price, link] of plans.matchAll(/name: '([^']+)', price: (\d+),[^]*?checkout: '([^']+)'/g)) {
     if (!home.includes(`£${price}`)) errors.push(`src/data/plans.ts: ${name} is £${price}, but the home page doesn't show that price`);
     if (!home.includes(link)) errors.push(`src/data/plans.ts: ${name}'s checkout link isn't on the home page`);

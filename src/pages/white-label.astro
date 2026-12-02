@@ -1,0 +1,67 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../site';
+import '../styles/pages.css';
+
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'WebPage', name: 'White label app', description: 'Put Banksman in your own name: your logo, colours and app icon on every phone, plus features built around your firm. £999 one-off on top of any monthly plan.', url: `${SITE.url}/white-label/`, inLanguage: 'en-GB', isPartOf: { '@id': `${SITE.url}/#website` } },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE.url}/` },
+    { '@type': 'ListItem', position: 2, name: 'White label app', item: `${SITE.url}/white-label/` },
+  ] },
+];
+---
+<BaseLayout title={'White label construction app in your name | Banksman'} description={'Put Banksman in your own name: your logo, colours and app icon on every phone, plus features built around your firm. £999 one-off on top of any monthly plan.'} schema={schema}>
+  <section class="whitelabel" id="white-label">
+    <div class="wrap">
+      <div class="wl-hero">
+        <div class="wl-copy">
+          <div class="wl-pill">White label add-on</div>
+          <h1 class="wl-title">Your app.<br><span>Your name on it.</span></h1>
+          <p class="wl-lede">Put your own app in front of your clients and your workforce. We don't just swap the logo, we sit down with you, learn how you run your jobs, and build the app around your business.</p>
+          <div class="wl-price-row">
+            <div class="wl-price">£999<span>one-off</span></div>
+            <div class="wl-price-plus">+ your monthly plan<br><small>Starter £89 · Growth £149 · Enterprise £299</small></div>
+          </div>
+          <div class="hero-ctas">
+            <!-- Stripe Payment Link (£999 one-off). After payment it should redirect to /purchase-complete/?plan=white-label -->
+            <a class="btn btn-primary" href="https://buy.stripe.com/7sY7sE4sIbez4Rq2Dl5sA08">Get your own app →</a>
+            <a class="btn btn-ghost" href="/contact/">Request a call</a>
+          </div>
+        </div>
+
+        <!-- The real app wearing a made up customer's brand (Hargreaves Build Co): live demo screenshots with
+             their colours and logo applied. Decorative. Files: public/assets/app/wl-hargreaves-*.webp -->
+        <div class="wl-visual" aria-hidden="true">
+          <div class="wl-phone wl-shot wl-back"><div class="phone-island"></div><img src="/assets/app/wl-hargreaves-light.webp" alt="" width="575" height="1244" loading="lazy" decoding="async"></div>
+          <div class="wl-phone wl-shot"><div class="phone-island"></div><img src="/assets/app/wl-hargreaves-dark.webp" alt="" width="575" height="1244" loading="lazy" decoding="async"></div>
+          <div class="wl-float wl-float-a"><span class="wl-swatch"></span><span class="wl-swatch s2"></span><span class="wl-swatch s3"></span><em>Your colours</em></div>
+          <div class="wl-float wl-float-b"><b>yourcompany</b>.app</div>
+        </div>
+      </div>
+
+      <div class="wl-how">
+        <div class="wl-how-title mono">What you get</div>
+        <ol class="wl-steps">
+          <li>
+            <div class="wl-num">01</div>
+            <h3>Three 1-on-1 calls with Dom &amp; Matt</h3>
+            <p>Time with the people who build Banksman, to get under the skin of your business, your sites and the problems you want solved.</p>
+          </li>
+          <li>
+            <div class="wl-num">02</div>
+            <h3>Exclusive features, built for you</h3>
+            <p>We design and build features that fix your pain points. Yours alone, not a setting everyone else has.</p>
+          </li>
+          <li>
+            <div class="wl-num">03</div>
+            <h3>A fully customised app</h3>
+            <p>Your logo, your colours, your app icon, your name. Completely unique to you and your business.</p>
+          </li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  
+</BaseLayout>
