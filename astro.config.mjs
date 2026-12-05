@@ -93,6 +93,39 @@ const sizePostImages = {
   },
 };
 
+
+// Light mode blog images: every blog cover and picture in a post has a light version in a "light" folder
+// next to it (public/assets/blog/light/, public/images/blog/light/). After the build, each one becomes a pair:
+// the original (class "dk", shown in dark mode) and the light version (class "lt", shown in light mode).
+// site.css hides whichever doesn't match the theme. Both are lazy, so the hidden one is never downloaded.
+/** @type {import('astro').AstroIntegration} */
+const themeImages = {
+  name: 'theme-images',
+  hooks: {
+    'astro:build:done': ({ dir }) => {
+      const root = new URL('.', dir).pathname;
+      /** @param {string} d @returns {string[]} */
+      const walk = (d) => readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(`${d}/${e.name}`) : e.name.endsWith('.html') ? [`${d}/${e.name}`] : []));
+      /** @param {string} src */
+      const hasLight = (src) => { try { readFileSync(`${root}${src.replace(/\/([^/]+)$/, '/light/$1').slice(1)}`); return true; } catch { return false; } };
+      for (const file of walk(root.replace(/\/$/, ''))) {
+        const html = readFileSync(file, 'utf8');
+        const out = html.replace(/<img\b[^>]*\ssrc="(\/(?:assets|images)\/blog\/[^"/]+\.(?:webp|svg|png|jpg))"[^>]*>/g, (tag, src) => {
+          if (!hasLight(src) || /\sclass="[^"]*\b(?:lt|dk)\b/.test(tag)) return tag;
+          /** @param {string} t */
+          const lazy = (t) => t.replace(/\sloading="[^"]*"/, '').replace(/^<img/, '<img loading="lazy"');
+          /** @param {string} t @param {string} c */
+          const cls = (t, c) => (/\sclass="/.test(t) ? t.replace(/\sclass="/, ` class="${c} `) : t.replace(/^<img/, `<img class="${c}"`));
+          const dark = cls(lazy(tag), 'dk');
+          const light = cls(lazy(tag), 'lt').replace(`src="${src}"`, `src="${src.replace(/\/([^/]+)$/, '/light/$1')}"`);
+          return dark + light;
+        });
+        if (out !== html) writeFileSync(file, out);
+      }
+    },
+  },
+};
+
 export default defineConfig({
   site: 'https://banksman.app',
   trailingSlash: 'always',
@@ -100,6 +133,7 @@ export default defineConfig({
   integrations: [
     noDashesInPosts,
     sizePostImages,
+    themeImages,
     minifySiteCss,
     sitemap({
       // The CMS and share images are not pages; the purchase page is noindex.

@@ -1057,3 +1057,31 @@ html[data-theme="light"] .bl-tag{color:#fff !important;}
 .btn{line-height:1.3; white-space:normal;}
 /* phones: keep the floating chat button off the last bits of the page */
 @media (max-width:600px){ footer{padding-bottom:84px;} .demo-form .lead{margin-bottom:70px;} }
+
+/* ---------- phone frames: one true shape everywhere ----------
+   Every phone mockup is sized in em, so the frame, bezel, notch and corners always scale together
+   and the phone keeps real proportions at any size. To make a phone bigger or smaller, change its
+   font-size (11em wide: 16px font = 176px phone). Never set a % or px width on .fx-phone. */
+.fx-phone, .fx-phone.fx-cam, .fx-stage .fx-phone, .fx-mob .fx-phone, .dv2 .fx-phone.dv2-phone, .fx-hero .fx-phone, .fx-trade .fx-phone{
+  width:11em !important; max-width:none !important; padding:1.9em .56em .75em; border-radius:2.15em;
+  box-shadow:0 0 0 .09em #2c3452, 0 1.9em 4.4em rgba(18,23,38,.35);}
+.fx-phone::before{top:.56em; width:3.9em; height:1em; border-radius:.75em;}
+.fx-phone > img{border-radius:.4em .4em 1.4em 1.4em !important;}
+.fx-cam > .cam-top, .fx-cam > .cam-flash{top:1.9em !important;}
+.fx-cam > span{left:.56em; right:.56em;}
+.fx-cam > .cam-bar{bottom:.75em !important; border-radius:0 0 1.4em 1.4em;}
+.fx-cam > .cam-flash{bottom:.75em !important; border-radius:.4em .4em 1.4em 1.4em;}
+.fx-hero .fx-phone, .fx-trade .fx-phone{font-size:18.6px;}
+.fx-stage .fx-phone{font-size:16.4px;}
+.fx-mob .fx-phone{font-size:min(13.6px, 2.9vw);}
+.dv2 .fx-phone.dv2-phone{font-size:17.3px;}
+@media (max-width:980px){
+  .fx-hero .fx-phone, .fx-trade .fx-phone{font-size:min(16.4px, 3.1vw);}
+  .fx-stage .fx-phone{font-size:min(13px, 2.6vw); right:-6%;}
+}
+@media (max-width:960px){ .dv2 .fx-phone.dv2-phone{font-size:min(13.6px, 2.9vw);} }
+/* phones: the pinned picture keeps the phone no taller than the screen beside it, on a solid backing so text never shows through */
+@media (max-width:980px){
+  .fx-stage .fx-phone{font-size:min(13px, 2.2vw); bottom:-6px;}
+  .fx-sticky{background:linear-gradient(to bottom, transparent, var(--bg) 26px) !important; padding-top:30px !important;}
+}
