@@ -83,7 +83,6 @@ const related = [...sameCat.slice(0, 2), ...otherCat.slice(0, 1), ...sameCat.sli
     <slot />
     {faq.length > 0 && (
       <section class="post-faq faq-list" aria-labelledby="faq">
-        <div class="eyebrow">Questions</div>
         <h2 id="faq">FAQ</h2>
         {faq.map(({ question, answer }, i) => (
           <details open={i === 0}>
@@ -119,7 +118,6 @@ const related = [...sameCat.slice(0, 2), ...otherCat.slice(0, 1), ...sameCat.sli
   {related.length > 0 && (
     <section class="related">
       <div class="wrap">
-        <div class="eyebrow">Keep reading</div>
         <h2 class="big">More from the blog.</h2>
         <div class="related-grid">
           {related.map((p) => (

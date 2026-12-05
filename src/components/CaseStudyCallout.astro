@@ -16,7 +16,7 @@ const quote = study && (Object.values(study.quotes).find((q) => q.featured) ?? O
     <a class="csc-card" href={casePath(study)}>
       <img src={study.cover} alt={study.coverAlt} width="1000" height="750" loading="lazy" decoding="async">
       <div class="csc-body">
-        <span class="csc-eyebrow">Case study · {study.shortName}</span>
+        <span class="csc-label">Case study · {study.shortName}</span>
         <blockquote>“{quote.text}”</blockquote>
         <span class="csc-who">{study.person.name}, {study.place}</span>
         <span class="csc-go">See how they run every site on Banksman →</span>
@@ -31,7 +31,7 @@ const quote = study && (Object.values(study.quotes).find((q) => q.featured) ?? O
   .csc-card:hover{transform:translateY(-2px); border-color:var(--accent);}
   .csc-card img{display:block; width:100%; height:100%; object-fit:cover;}
   .csc-body{padding:22px 26px; display:grid; gap:8px; align-content:center;}
-  .csc-eyebrow{font:600 11px/1.4 'Inter',monospace; letter-spacing:.12em; text-transform:uppercase; color:var(--sky);}
+  .csc-label{font:600 14px/1.4 'Inter',monospace; color:var(--sky);}
   .csc-body blockquote{margin:0; font:700 clamp(21px,2.4vw,27px)/1.2 'Space Grotesk',sans-serif; color:var(--ink);}
   .csc-who{font-size:14px; color:var(--muted);}
   .csc-go{color:var(--accent-text); font-weight:600; font-size:15px;}

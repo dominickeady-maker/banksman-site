@@ -64,7 +64,6 @@ const schema = [{
   imageAlt="Meet the team behind Banksman"
 >
   <section class="tm-head page-head"><div class="wrap">
-    <div class="eyebrow">Meet the team</div>
     <h1>Small team, <span>Real experience.</span></h1>
     <p>Banksman isn't made by a big software company. It's made by a builder who needed it and a marketer who knows how to get it in front of the people it's for. When you talk to Banksman, you get Dom or Matt: real people, no call centres.</p>
   </div></section>
@@ -80,8 +79,8 @@ const schema = [{
           </div>
         </div>
         <div class="tm-text">
-          <div class="eyebrow">{person.role}</div>
           <h2>{person.name}</h2>
+          <p class="tm-role">{person.role}</p>
           {person.bio.map((para) => <p>{para}</p>)}
           <div class="tm-contact">
             <a class="btn btn-primary" href={SITE.contactUrl}>Request a call</a>
@@ -113,6 +112,7 @@ const schema = [{
   .tm-art{position:absolute; right:18px; top:18px; width:150px; height:150px; filter:drop-shadow(0 16px 30px rgba(0,0,0,.45)); animation:sttBob 6s ease-in-out infinite;}
   .tm-text h2{font-size:clamp(40px,5vw,60px); line-height:1; margin:8px 0 16px;}
   .tm-text p{color:var(--ink-soft); font-size:16.5px;}
+  .tm-text .tm-role{margin:-8px 0 16px; font-weight:600; color:var(--sky);}
   .tm-contact{display:flex; flex-wrap:wrap; gap:12px; margin-top:22px;}
   @keyframes tmFloat{0%,100%{translate:0 0;} 50%{translate:0 -8px;}}
   @media (max-width:900px){ .tm-grid{grid-template-columns:1fr; gap:24px;} .tm-row.flip .tm-visual{order:0;} .tm-visual{padding:10px 6px;} .tm-init span{font-size:90px;} .tm-art{width:110px; height:110px;} }

@@ -78,7 +78,6 @@ const schema = [
   <section class="hero trade-hero">
     <div class="wrap hero-grid">
       <div>
-        <div class="eyebrow">{trade.eyebrow}</div>
         <h1>{h1Lead} <span>{h1Accent}</span></h1>
         <p class="lede">{trade.lede}</p>
         <div class="hero-ctas">
@@ -97,7 +96,6 @@ const schema = [
 
   <section>
     <div class="wrap">
-      <div class="eyebrow">Sound familiar?</div>
       <h2 class="big">{trade.painsHeading}</h2>
       <ol class="pain-list">
         {trade.pains.map((pain) => (
@@ -124,7 +122,6 @@ const schema = [
     <div class="wrap">
       <div class="section-top">
         <div>
-          <div class="eyebrow">In the app today</div>
           <h2 class="big">What you get.</h2>
         </div>
         <SiteToasts />
@@ -137,7 +134,6 @@ const schema = [
   {soon.length > 0 && (
     <section>
       <div class="wrap">
-        <div class="eyebrow">On the way</div>
         <h2 class="big">Being built now.</h2>
         <p class="section-note">These aren't in the app yet. They're marked "Coming soon" until they are.</p>
         <FeatureList ids={soon} />
@@ -155,7 +151,6 @@ const schema = [
 
   <section class="other-trades">
     <div class="wrap">
-      <div class="eyebrow">Banksman for other trades</div>
       <ul class="trade-links">
         {TRADES.filter((t) => t.slug !== trade.slug).map((t) => <li><a href={`/for-${t.slug}/`}>{t.name} →</a></li>)}
         <li><a href="/compare/">vs spreadsheets &amp; WhatsApp →</a></li>
@@ -167,7 +162,6 @@ const schema = [
     <section class="home-faq trade-faq" id="faq">
       <div class="wrap faq-wrap">
         <div class="faq-side">
-          <div class="eyebrow">{trade.name}: questions</div>
           <h2 class="big">Straight answers.</h2>
           <FaqPhones />
         </div>

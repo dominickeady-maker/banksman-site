@@ -1109,3 +1109,4 @@ html[data-theme="light"] .bl-tag{color:#fff !important;}
 h1, h2, h3, .hr-h, .wl-title, .cq-title{--accent-text:var(--accent);}
 /* White label section: sentence case labels, no letter spacing */
 .wl-pill, .wl-how-title{text-transform:none !important; letter-spacing:0 !important; font-size:14px !important;}
+@media (max-width:600px){ html .wl-title{font-size:min(40px,8.2vw);} }

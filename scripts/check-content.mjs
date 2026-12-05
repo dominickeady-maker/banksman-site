@@ -101,6 +101,11 @@ for (const file of [...walk(join(root, 'src/pages')), ...walk(join(root, 'src/da
   }
 }
 
+// No eyebrow labels: the small capitals, letter spaced line above a heading reads as AI made. Use the heading on its own.
+for (const file of [...walk(join(root, 'src/pages')), ...walk(join(root, 'src/components')), ...walk(join(root, 'src/layouts'))].filter((p) => p.endsWith('.astro'))) {
+  if (/class="[^"]*\beyebrow\b/.test(readFileSync(file, 'utf8'))) errors.push(`${relative(root, file)}: has an "eyebrow" label above a heading; remove it, it reads as AI made`);
+}
+
 // The same drawing rule for site pages.
 for (const file of walk(join(root, 'src/pages')).filter((p) => p.endsWith('.astro'))) {
   const claim = readFileSync(file, 'utf8').match(DRAWING_CLAIM);

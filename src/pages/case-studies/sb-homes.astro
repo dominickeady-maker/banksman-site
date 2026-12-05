@@ -193,7 +193,6 @@ const schema = [
   <section class="cs-hero page-head"><div class="wrap cs-hero-grid">
     <div>
       <nav class="crumbs cs-crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/case-studies/">Case studies</a> / <span aria-current="page">{CS.shortName}</span></nav>
-      <div class="eyebrow">Case study</div>
       <h1>SB Homes: <span>a big team, lots of sites, money saved.</span></h1>
       <p>SB Homes has been building family homes in the Colne Valley since 1997, with a team of over 35 and more than one development on the go. We sat down with site manager Jamie to ask how Banksman keeps it all organised, and what it saves them.</p>
       <div class="cs-meta">
@@ -230,7 +229,6 @@ const schema = [
   </div></section>
 
   <section class="cs-wins"><div class="wrap">
-    <div class="eyebrow">At a glance</div>
     <h2>What changed for SB Homes</h2>
     <ul class="cs-win-grid">
       {WINS.map((w) => <li style={`--c:${w.c}`}><b>{w.k}</b><span>{w.v}</span></li>)}
@@ -238,7 +236,6 @@ const schema = [
   </div></section>
 
   <section class="cs-interview"><div class="wrap cs-narrow">
-    <div class="eyebrow">The interview</div>
     <h2>In Jamie’s words</h2>
     {QA.map((item) => (
       <div class="cs-qa">
@@ -262,7 +259,6 @@ const schema = [
   </div></section>
 
   <section class="cs-quickwrap"><div class="wrap cs-narrow">
-    <div class="eyebrow">Quick answers</div>
     <h2>SB Homes and Banksman: the facts</h2>
     <dl class="cs-quick">
       {CS.quickAnswers.map(({ q, a }) => <div><dt>{q}</dt><dd>{a}</dd></div>)}
@@ -270,7 +266,6 @@ const schema = [
   </div></section>
 
   <section class="cs-features"><div class="wrap">
-    <div class="eyebrow">What SB Homes uses</div>
     <h2>The Banksman features behind it</h2>
     <ul class="cs-feat-grid">
       {FEATURES.map((f) => <li><b>{f.t}</b><span>{f.d}</span></li>)}
@@ -324,7 +319,7 @@ const schema = [
   .cs-quick dd{margin:0; color:var(--ink-soft); font-size:15.5px;}
   .cs-client{padding:20px 0 10px;}
   .cs-card{display:grid; grid-template-columns:auto 1fr auto; gap:28px; align-items:center; background:var(--surface); border:1px solid var(--line-strong); border-top:2px solid var(--accent); border-radius:8px; padding:24px 28px; box-shadow:var(--shadow);}
-  .cs-label, .cs-a-name{font:600 11px/1.4 'Inter',monospace; letter-spacing:.12em; text-transform:uppercase; color:var(--sky);}
+  .cs-label, .cs-a-name{font:600 11px/1.4 'Inter',monospace; color:var(--sky);}
   .cs-name{font:800 28px/1.05 'Space Grotesk',sans-serif; margin:6px 0 4px;}
   .cs-place{font-size:14px; color:var(--muted);}
   .cs-work{margin:0; color:var(--ink-soft); font-size:15px; border-left:1px solid var(--line); padding-left:28px;}
