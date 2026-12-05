@@ -1142,3 +1142,4 @@ h1, h2, h3, .hr-h, .wl-title, .cq-title{--accent-text:var(--accent);}
 .ab-facts span{font-size:14.5px; color:var(--ink-soft);}
 @media (max-width:900px){ .ab-desk{display:none;} .ab-mob{display:block;} }
 @media (max-width:720px){ .fx-hero{padding-top:26px;} }
+.hr-rot{touch-action:pan-y;}

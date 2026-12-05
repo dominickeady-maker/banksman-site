@@ -103,7 +103,7 @@ const schema = [{
   <section class="fx-hero">
     <div class="wrap fx-hero-grid">
       <div>
-        <!-- Rotating headline: changes every 7 seconds, waits while the mouse is over it, stays still with
+        <!-- Rotating headline: changes every 7 seconds, waits while the mouse is over it, swipes on a phone, stays still with
              reduced motion. The first headline is the page's h1. Script at the bottom of this section. -->
         <div class="hr-rot" id="hr-rot">
           <div class="hr-slide on"><h1 class="hr-h">It's not just sign ins and timesheets. <span>It's your whole week sorted before Friday.</span></h1><p class="lede">Track who's on site, approve daywork and price work, and spot missing RAMS sign-offs in one view.</p></div>
@@ -112,7 +112,7 @@ const schema = [{
           <div class="hr-slide" aria-hidden="true"><p class="hr-h">It's not just health and safety. <span>It's proof on your phone when someone asks.</span></p><p class="lede">RAMS, COSHH, inductions and stamped site photos right there, without chasing paperwork or guessing who signed what.</p></div>
           <div class="hr-slide" aria-hidden="true"><p class="hr-h">It's not just material orders. <span>It's fewer “did anyone order the blocks?” calls.</span></p><p class="lede">Request, approve, track deliveries and check current drawings on every phone before your team stands around waiting.</p></div>
           <div class="hr-slide" aria-hidden="true"><p class="hr-h">It's not just pay runs. <span>It's approved hours turning straight into clear numbers.</span></p><p class="lede">Daywork and price work come together per person, per week, ready to export before payday hits.</p></div>
-          <div class="hr-slide" aria-hidden="true"><p class="hr-h">It's not just site sign in. <span>It's knowing who's on site, and hitting one button in a fire.</span></p><p class="lede">QR and tap sign ins, flagged off-site check-ins, and a clear roll call across every job.</p></div>
+          <div class="hr-slide" aria-hidden="true"><p class="hr-h">It's not just site sign in. <span>It's making sure everyone is covered if anything happens.</span></p><p class="lede">QR and tap sign ins, flagged off-site check-ins, and a clear roll call across every job.</p></div>
           <div class="hr-slide" aria-hidden="true"><p class="hr-h">It's not just photo evidence. <span>It's every shot stamped with the job and time.</span></p><p class="lede">Know when it was uploaded, which site and task it belongs to, and who took it, for inspectors, clients and the team.</p></div>
         </div>
         <div class="fx-ctas">
@@ -127,7 +127,7 @@ const schema = [{
       </div>
       <!-- Screenshots from the live demo (app.banksman.app/?demo=manager). Files in public/assets/app/demo-*.webp -->
       <div class="fx-shots">
-        <div class="fx-frame"><div class="fx-bar"><i></i><i></i><i></i><span>app.banksman.app</span></div><img class="lt" src="/assets/app/demo-today-light.webp" alt="Banksman Today screen: who's on site, timesheets to approve, deliveries and quotes" width="800" height="500" loading="lazy" decoding="async"><img class="dk" src="/assets/app/demo-today-dark.webp" alt="Banksman Today screen in dark mode" width="800" height="500" loading="lazy" decoding="async"></div>
+        <div class="fx-frame"><div class="fx-bar"><i></i><i></i><i></i><span>app.banksman.app</span></div><img class="lt" src="/assets/app/demo-today-light.webp" alt="Banksman Today screen: who's on site, timesheets to approve, deliveries and quotes" width="2232" height="1312" loading="lazy" decoding="async"><img class="dk" src="/assets/app/demo-today-dark.webp" alt="Banksman Today screen in dark mode" width="2232" height="1312" loading="lazy" decoding="async"></div>
         <div class="fx-phone"><img src="/assets/app/demo-m-today.webp" alt="Banksman on a phone: the Today screen with Approve and Review buttons" width="575" height="1174" decoding="async"></div>
       </div>
     </div>
@@ -147,7 +147,15 @@ const schema = [{
         rot.classList.add('ready');
         rot.addEventListener('mouseenter', () => (hover = true));
         rot.addEventListener('mouseleave', () => (hover = false));
-        if (!matchMedia('(prefers-reduced-motion: reduce)').matches) setInterval(() => { if (!hover && !document.hidden) show(cur + 1); }, 7000);
+        // Swipe left or right on a phone to move between headlines; the timer restarts after a swipe.
+        let timer = 0, sx = 0, sy = 0;
+        const auto = () => { clearInterval(timer); if (!matchMedia('(prefers-reduced-motion: reduce)').matches) timer = window.setInterval(() => { if (!hover && !document.hidden) show(cur + 1); }, 7000); };
+        rot.addEventListener('touchstart', (e) => { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
+        rot.addEventListener('touchend', (e) => {
+          const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
+          if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.5) { show(cur + (dx < 0 ? 1 : -1)); auto(); }
+        }, { passive: true });
+        auto();
         fit(); addEventListener('resize', fit); document.fonts?.ready.then(fit);
       }
     }
@@ -165,7 +173,7 @@ const schema = [{
           <p>Managers see who's on site, timesheets to approve, deliveries due and quotes waiting, with an Approve button right on each item. Your team gets one big Sign in button, their jobs and their hours.</p>
           <ul><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Live headcount across every site</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Approve hours without opening another screen</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>"Needs your attention" puts the urgent stuff first</span></li></ul>
           <a class="fx-link" href="#demo">See the Today view live →</a>
-          <div class="fx-mob" aria-hidden="true"><div class="fx-frame"><div class="fx-bar"><i></i><i></i><i></i><span>Today</span></div><img class="lt" src="/assets/app/demo-today-light.webp" alt="Banksman Today screen: who's on site, timesheets to approve, deliveries and quotes" width="800" height="500" loading="lazy" decoding="async"><img class="dk" src="/assets/app/demo-today-dark.webp" alt="Banksman Today screen in dark mode" width="800" height="500" loading="lazy" decoding="async"></div><div class="fx-phone"><img src="/assets/app/demo-m-today.webp" alt="The Today screen on a phone" width="575" height="1174" loading="lazy" decoding="async"></div></div>
+          <div class="fx-mob" aria-hidden="true"><div class="fx-frame"><div class="fx-bar"><i></i><i></i><i></i><span>Today</span></div><img class="lt" src="/assets/app/demo-today-light.webp" alt="Banksman Today screen: who's on site, timesheets to approve, deliveries and quotes" width="2232" height="1312" loading="lazy" decoding="async"><img class="dk" src="/assets/app/demo-today-dark.webp" alt="Banksman Today screen in dark mode" width="2232" height="1312" loading="lazy" decoding="async"></div><div class="fx-phone"><img src="/assets/app/demo-m-today.webp" alt="The Today screen on a phone" width="575" height="1174" loading="lazy" decoding="async"></div></div>
         </article>
         <article class="fx-step" id="f-qs" data-step="1">
           <span class="fx-num">Banksman QS Quick quote</span>
@@ -227,7 +235,7 @@ const schema = [{
       <div class="fx-sticky" aria-hidden="true">
         <div class="fx-stage">
           <div class="fx-dots"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
-          <div class="fx-frame" data-i="0"><div class="fx-bar"><i></i><i></i><i></i><span>Today</span></div><img class="lt" src="/assets/app/demo-today-light.webp" alt="Banksman Today screen: who's on site, timesheets to approve, deliveries and quotes" width="800" height="500" loading="lazy" decoding="async"><img class="dk" src="/assets/app/demo-today-dark.webp" alt="Banksman Today screen in dark mode" width="800" height="500" loading="lazy" decoding="async"></div>
+          <div class="fx-frame" data-i="0"><div class="fx-bar"><i></i><i></i><i></i><span>Today</span></div><img class="lt" src="/assets/app/demo-today-light.webp" alt="Banksman Today screen: who's on site, timesheets to approve, deliveries and quotes" width="2232" height="1312" loading="lazy" decoding="async"><img class="dk" src="/assets/app/demo-today-dark.webp" alt="Banksman Today screen in dark mode" width="2232" height="1312" loading="lazy" decoding="async"></div>
           <div data-i="0" class="fx-phone"><img src="/assets/app/demo-m-today.webp" alt="The Today screen on a phone" width="575" height="1174" loading="lazy" decoding="async"></div>
           <div class="fx-frame" data-i="1"><div class="fx-bar"><i></i><i></i><i></i><span>Quick quote</span></div><img src="/assets/app/demo-qq-reading.webp" alt="Quick quote reading the job: load bearing wall, 3 m opening, provisional sum for the steel, make good both sides, 1 skip" width="800" height="500" loading="lazy" decoding="async"></div>
           <div data-i="1" class="fx-phone fx-cam"><img src="/assets/app/qq-photo-knock-through.webp" alt="Taking a photo of a knock through job with props in, for a Banksman QS quick quote" width="575" height="1244" loading="lazy" decoding="async"><span class="cam-top"><b>Banksman QS</b> Photo 1 of 10</span><span class="cam-focus" aria-hidden="true"></span><span class="cam-say"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span>"Knock through, about 3 metres, steel in, skip"</span></span><span class="cam-bar"><i class="cam-thumb"></i><i class="cam-shutter"></i><i class="cam-flip"></i></span><span class="cam-flash" aria-hidden="true"></span></div><div data-i="1" class="fx-card fx-card-left"><img src="/assets/app/demo-qq-pricecard.webp" alt="Quick quote price: £5,521.64, subject to survey, valid 14 days" width="1112" height="340" loading="lazy" decoding="async"></div>

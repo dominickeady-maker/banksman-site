@@ -15,7 +15,7 @@ const { title, description, image = '/og/default.png', imageAlt, type = 'website
 const canonical = new URL(Astro.url.pathname, SITE.url).href;
 // The ?v= changes when the share card design changes, so WhatsApp, Facebook and LinkedIn fetch the new picture
 // instead of one they cached. Bump it after a redesign of src/lib/share-image.ts.
-const SHARE_VERSION = '2026-12';
+const SHARE_VERSION = '2026-12b';
 const imageUrl = `${new URL(image, SITE.url).href}${image.startsWith('/og/') ? `?v=${SHARE_VERSION}` : ''}`;
 ---
 <title>{title}</title>
