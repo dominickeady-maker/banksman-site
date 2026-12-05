@@ -460,20 +460,38 @@ const schema = [{
   <!-- ================= CUSTOMER QUOTES ================= -->
   <CustomerQuotes />
 
-  <!-- ================= ABOUT ================= -->
-  <section id="about">
-    <div class="wrap about">
-      <a class="about-card" href="/meet-the-team/">
-        <div class="biz">Built by Dom Keady</div>
-        <div class="loc">Slaithwaite, Huddersfield · West Yorkshire</div>
-        <div class="work">New builds · extensions · renovations · retaining walls · hard landscaping</div>
-        <div class="about-more">Meet the team →</div>
-      </a>
-      <div>
-        <h2>Built by a builder, not a startup.</h2>
-        <p class="lede">I'm Dom, a bricklayer running my own building firm in West Yorkshire. Banksman exists because I got sick of running my own sites on WhatsApp and a biro. No fake client logos, no made-up reviews here. Just a live demo you can log into right now and judge for yourself.</p>
-        <p class="about-cs"><a href="/case-studies/cornerstone-developments/">How I run my own firm, Cornerstone Developments, on Banksman →</a></p>
+  <!-- ================= ABOUT =================
+       Desktop: a real Cornerstone site photo with a real phone screen and two floating cards.
+       Mobile: the heading, then three real Cornerstone photos and three plain facts. -->
+  <section id="about" class="ab">
+    <div class="wrap ab-desk">
+      <div class="ab-art" aria-hidden="true">
+        <div class="ab-photo"><img src="/assets/case-studies/cornerstone/detached-new-build.webp" alt="" width="1200" height="900" loading="lazy" decoding="async"></div>
+        <div class="fx-phone"><img src="/assets/app/demo-m-today.webp" alt="" width="575" height="1174" loading="lazy" decoding="async"></div>
+        <div class="ab-float ab-f1"><span class="ab-av">DK</span><span><b>Dom Keady</b><small>Bricklayer, Slaithwaite</small></span></div>
+        <div class="ab-float ab-f2"><span class="ab-dot"></span><span><b>Cornerstone Developments</b><small>Runs his own sites on Banksman</small></span></div>
       </div>
+      <div>
+        <h2>Built by a builder <span>who understands what’s needed.</span></h2>
+        <p class="ab-lede">I'm Dom, a bricklayer running my own building firm in West Yorkshire. Banksman exists because I got sick of running my own sites on WhatsApp and a biro. No fake client logos, no made up reviews. Just a live demo you can log into right now and judge for yourself.</p>
+        <ul class="ab-chips"><li>New builds</li><li>Extensions</li><li>Renovations</li><li>Retaining walls</li><li>Hard landscaping</li></ul>
+        <div class="ab-ctas"><a class="btn btn-primary" href="/meet-the-team/">Meet the team →</a><a class="ab-link" href="/case-studies/cornerstone-developments/">How I run Cornerstone on it →</a></div>
+      </div>
+    </div>
+    <div class="wrap ab-mob">
+      <h2>Built by a builder <span>who understands what’s needed.</span></h2>
+      <p class="ab-lede">I'm Dom, a bricklayer running my own building firm in West Yorkshire. Banksman exists because I got sick of running my own sites on WhatsApp and a biro. <a class="ab-link" href="/case-studies/cornerstone-developments/">See how I run my firm on it →</a></p>
+      <div class="ab-strip">
+        <figure><img src="/assets/case-studies/cornerstone/multi-plot-development.webp" alt="A multi plot development by Cornerstone Developments" width="1200" height="900" loading="lazy" decoding="async"><figcaption>Multi plot development</figcaption></figure>
+        <figure><img src="/assets/case-studies/cornerstone/dry-stone-wall-new-build.webp" alt="Dry stone walling on a Cornerstone new build" width="1200" height="900" loading="lazy" decoding="async"><figcaption>Dry stone walling</figcaption></figure>
+        <figure><img src="/assets/case-studies/cornerstone/detached-new-build.webp" alt="A detached new build by Cornerstone Developments" width="1200" height="900" loading="lazy" decoding="async"><figcaption>Detached new build</figcaption></figure>
+      </div>
+      <div class="ab-facts">
+        <div><i></i><b>Bricklayer by trade</b><span>His firm has over 20 years in the trade.</span></div>
+        <div><i></i><b>Runs his own firm</b><span>Cornerstone Developments, Slaithwaite.</span></div>
+        <div><i></i><b>Uses it every day</b><span>Every Cornerstone job runs on Banksman.</span></div>
+      </div>
+      <a class="btn btn-primary ab-mob-btn" href="/meet-the-team/">Meet the team →</a>
     </div>
   </section>
 
