@@ -103,11 +103,21 @@ const schema = [{
   <section class="fx-hero">
     <div class="wrap fx-hero-grid">
       <div>
-        <h1>Built on West Yorkshire sites, not in a tech office. <span>One app for hours, tasks, quotes and sign ins.</span></h1>
-        <p class="lede">Construction site management software for UK building firms: built for the office, dead simple on site, with big buttons your whole team will <span class="hl-sky">actually use</span>.</p>
+        <!-- Rotating headline: changes every 7 seconds, waits while the mouse is over it, stays still with
+             reduced motion. The first headline is the page's h1. Script at the bottom of this section. -->
+        <div class="hr-rot" id="hr-rot">
+          <div class="hr-slide on"><h1 class="hr-h">It's not just sign ins and timesheets. <span>It's your whole week sorted before Friday.</span></h1><p class="lede">Track who's on site, approve daywork and price work, and spot missing RAMS sign-offs in one view.</p></div>
+          <div class="hr-slide" aria-hidden="true"><p class="hr-h">It's not just quick quotes. <span>It's hours, tasks, sign ins and pay runs in one place.</span></p><p class="lede">Snap the job, talk through it on site, and keep the rest of the build moving from the same app.</p></div>
+          <div class="hr-slide" aria-hidden="true"><p class="hr-h">Not just site chat. Not just timesheets. <span>Every job, straight.</span></p><p class="lede">Keep site talk off personal WhatsApp and tie hours, photos, drawings and deliveries to the plot that matters.</p></div>
+          <div class="hr-slide" aria-hidden="true"><p class="hr-h">It's not just health and safety. <span>It's proof on your phone when someone asks.</span></p><p class="lede">RAMS, COSHH, inductions and stamped site photos right there, without chasing paperwork or guessing who signed what.</p></div>
+          <div class="hr-slide" aria-hidden="true"><p class="hr-h">It's not just material orders. <span>It's fewer “did anyone order the blocks?” calls.</span></p><p class="lede">Request, approve, track deliveries and check current drawings on every phone before your team stands around waiting.</p></div>
+          <div class="hr-slide" aria-hidden="true"><p class="hr-h">It's not just pay runs. <span>It's approved hours turning straight into clear numbers.</span></p><p class="lede">Daywork and price work come together per person, per week, ready to export before payday hits.</p></div>
+          <div class="hr-slide" aria-hidden="true"><p class="hr-h">It's not just site sign in. <span>It's knowing who's on site, and hitting one button in a fire.</span></p><p class="lede">QR and tap sign ins, flagged off-site check-ins, and a clear roll call across every job.</p></div>
+          <div class="hr-slide" aria-hidden="true"><p class="hr-h">It's not just photo evidence. <span>It's every shot stamped with the job and time.</span></p><p class="lede">Know when it was uploaded, which site and task it belongs to, and who took it, for inspectors, clients and the team.</p></div>
+        </div>
         <div class="fx-ctas">
-          <a class="btn btn-primary" href="#demo">Test the live demo (no card)</a>
-          <a class="btn btn-ghost" href="#pricing">See pricing &amp; 14-day trial</a>
+          <a class="btn btn-primary" href="#demo">Test the live demo</a>
+          <a class="btn btn-ghost" href="#pricing">14-day free trial</a>
         </div>
         <ul class="fx-ticks">
           <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Four fields and you're straight into the real app, no card, ever</li>
@@ -122,6 +132,26 @@ const schema = [{
       </div>
     </div>
   </section>
+  <script>
+    {
+      const rot = document.getElementById('hr-rot');
+      const slides = rot ? [...rot.children] as HTMLElement[] : [];
+      let cur = 0, hover = false;
+      const fit = () => rot && rot.style.setProperty('--h', slides[cur].offsetHeight + 'px');
+      const show = (i: number) => {
+        cur = (i + slides.length) % slides.length;
+        slides.forEach((s, n) => { s.classList.toggle('on', n === cur); s.setAttribute('aria-hidden', String(n !== cur)); });
+        fit();
+      };
+      if (rot && slides.length > 1) {
+        rot.classList.add('ready');
+        rot.addEventListener('mouseenter', () => (hover = true));
+        rot.addEventListener('mouseleave', () => (hover = false));
+        if (!matchMedia('(prefers-reduced-motion: reduce)').matches) setInterval(() => { if (!hover && !document.hidden) show(cur + 1); }, 7000);
+        fit(); addEventListener('resize', fit); document.fonts?.ready.then(fit);
+      }
+    }
+  </script>
 
 <!-- ================= FEATURE SCROLL: text scrolls, the screenshot stays put and swaps ================= -->
   <!-- Screenshots: live demo (app.banksman.app/?demo=manager), public/assets/app/demo-*.webp.
