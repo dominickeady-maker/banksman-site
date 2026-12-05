@@ -23,7 +23,7 @@ export const knowledgeText = () => [
   ...ids.filter((id) => FEATURES[id].status === 'live').map(line),
   ``,
   `## Coming soon (not in the app yet, no dates)`,
-  `Everything in this section is coming soon: never say it's available, never give a date. Most new features come at no extra cost on the customer's plan. ${COMING_SOON_NOTE} Full list: ${SITE.url}/coming-soon/. Feature ideas or votes: email ${SITE.email}.`,
+  `Everything in this section is coming soon: never say it's available, never give a date. Most new features come at no extra cost on the customer's plan. ${COMING_SOON_NOTE} Full list: ${SITE.url}/coming-soon/. Customers vote in the app for the features they want next.`,
   ...COMING_SOON.map((g) => `- ${g.title}: ${g.points.join('; ')}.`),
   ...ids.filter((id) => FEATURES[id].status === 'coming-soon').map(line),
   ``,

@@ -71,8 +71,3 @@ export const COMING_SOON: SoonGroup[] = [
 
 /** Smaller things also on the way (features.ts 'coming-soon' items the groups above don't already cover). */
 export const ALSO_ON_THE_WAY: FeatureId[] = ['cisInvoices', 'siteLeads', 'materialUrgency'];
-
-export const FEATURE_IDEA_MAILTO = 'mailto:dom@dm4u.ai?subject=' + encodeURIComponent('Banksman feature idea');
-export const voteMailto = (title: string) =>
-  'mailto:dom@dm4u.ai?subject=' + encodeURIComponent(`Vote for what's next: ${title}`) +
-  '&body=' + encodeURIComponent(`I'd like "${title}" next, because:\n\n`);

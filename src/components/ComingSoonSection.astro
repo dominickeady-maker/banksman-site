@@ -1,7 +1,7 @@
 ---
 // "What's coming to Banksman": the four groups from src/data/coming-soon.ts, every card labelled
-// Coming soon. On the home page it links to /coming-soon/; on that page it adds the vote buttons.
-import { COMING_SOON, COMING_SOON_INTRO, COMING_SOON_NOTE, FEATURE_IDEA_MAILTO, voteMailto } from '../data/coming-soon';
+// Coming soon. On the home page it links to /coming-soon/; on that page it explains voting in the app.
+import { COMING_SOON, COMING_SOON_INTRO, COMING_SOON_NOTE } from '../data/coming-soon';
 import { PLANS } from '../data/plans';
 
 interface Props {
@@ -35,18 +35,32 @@ const Heading = page ? 'h1' : 'h2';
 
     {page && (
       <div class="cs-vote" id="vote">
-        <h2>Vote for what's next</h2>
-        <p>Tap the one you want most. It opens an email to Dom, so add a line on why if you like.</p>
-        <div class="cs-vote-btns">
-          {COMING_SOON.map((g) => <a class="btn btn-ghost btn-sm" href={voteMailto(g.title)}>{g.title}</a>)}
+        <div class="cs-vote-copy">
+          <h2>Vote in the app</h2>
+          <p>Every Banksman customer gets a say in what we build next. Open the app, see what's on the way and vote for the features you want most.</p>
+          <ul class="cs-vote-points">
+            <li>One tap, from your phone or computer</li>
+            <li>Every customer gets a vote</li>
+            <li>Dom and Matt see every vote</li>
+          </ul>
+          <div class="cs-ctas">
+            <a class="btn btn-primary" href={starter.checkout}>Start your 14-day free trial</a>
+            <a class="btn btn-ghost" href="/#demo">Test the live demo</a>
+          </div>
+        </div>
+        <div class="cs-vote-card" aria-hidden="true">
+          <div class="cs-vc-head"><b>What's next?</b><small>Vote for the features you want</small></div>
+          {COMING_SOON.map((g, i) => (
+            <div class:list={['cs-vc-row', { voted: i === 0 }]}>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" set:html={g.icon} />
+              <span>{g.title}</span>
+              <em>{i === 0 ? 'Voted' : 'Vote'}</em>
+            </div>
+          ))}
         </div>
       </div>
     )}
 
-    {page && <div class="cs-ctas">
-      <a class="btn btn-primary" href={starter.checkout}>Start your 14-day free trial</a>
-      <a class="btn btn-ghost" href={FEATURE_IDEA_MAILTO}>Got a feature idea? Tell us</a>
-    </div>}
     {!page && <p class="cs-more"><a class="btn btn-ghost" href="/coming-soon/">See everything that's coming, and vote for what's next →</a></p>}
   </div>
 </section>

@@ -538,9 +538,23 @@
 .cs-ctas .btn { max-width: 100%; white-space: normal; text-align: center; }
 .cs-more { margin: 18px 0 0; }
 .cs-more a { color:var(--accent-text); }
-.cs-vote { margin-top: 36px; background: var(--surface-2); border: 1px solid var(--line-strong); border-radius: 6px; padding: 20px 22px; }
-.cs-vote h2 { font-family: 'Inter', system-ui, sans-serif; font-size: 20px; font-weight: 700; margin: 0 0 6px; }
-.cs-vote p { color: var(--ink-soft); margin: 0 0 14px; font-size: 15px; }
-.cs-vote-btns { display: flex; flex-wrap: wrap; gap: 10px; }
+.cs-vote { margin-top: 44px; background: var(--surface); border: 1px solid var(--line); border-radius: 22px; box-shadow: var(--shadow); padding: 40px; display: grid; grid-template-columns: 1.1fr .9fr; gap: 44px; align-items: center; }
+.cs-vote h2 { font-size: clamp(28px, 3.2vw, 40px); line-height: 1.05; margin: 0 0 12px; }
+.cs-vote-copy > p { color: var(--ink-soft); margin: 0 0 18px; font-size: 17px; }
+.cs-vote-points { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.cs-vote-points li { position: relative; padding-left: 28px; color: var(--ink); font-size: 15.5px; }
+.cs-vote-points li::before { content: ""; position: absolute; left: 0; top: .15em; width: 18px; height: 18px; border-radius: 50%; background: #FF7A2E url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/12px no-repeat; }
+.cs-vote .cs-ctas { margin-top: 24px; }
+.cs-vote-card { background: var(--bg); border: 1px solid var(--line); border-radius: 18px; padding: 18px; box-shadow: 0 22px 48px rgba(18,23,38,.14); transform: rotate(1.5deg); }
+.cs-vc-head { margin: 2px 4px 14px; } .cs-vc-head b { display: block; font: 700 18px 'Space Grotesk', sans-serif; color: var(--ink); } .cs-vc-head small { color: var(--muted); font-size: 13px; }
+.cs-vc-row { display: flex; align-items: center; gap: 12px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; margin-top: 8px; color: var(--ink); font-size: 15px; font-weight: 600; }
+.cs-vc-row svg { color: var(--accent-text); flex: none; }
+.cs-vc-row span { flex: 1; }
+.cs-vc-row em { font-style: normal; font-size: 13px; font-weight: 700; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line-strong); color: var(--ink-soft); white-space: nowrap; }
+.cs-vc-row em::before { content: "\25B2  "; font-size: 10px; }
+.cs-vc-row.voted { border-color: #FF7A2E; box-shadow: 0 0 0 3px color-mix(in srgb, #FF7A2E 18%, transparent); }
+.cs-vc-row.voted em { background: #FF7A2E; border-color: #FF7A2E; color: #fff; }
+.cs-vc-row.voted em::before { content: "\2713  "; }
+@media (max-width: 860px) { .cs-vote { grid-template-columns: 1fr; padding: 26px 22px; gap: 28px; } .cs-vote-card { transform: none; } }
 .cs-also { margin-top: 36px; }
 .cs-also h2 { font-family: 'Inter', system-ui, sans-serif; font-size: 20px; font-weight: 700; margin: 0 0 12px; }
