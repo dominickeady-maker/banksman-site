@@ -1085,3 +1085,7 @@ html[data-theme="light"] .bl-tag{color:#fff !important;}
   .fx-stage .fx-phone{font-size:min(13px, 2.2vw); bottom:-6px;}
   .fx-sticky{background:linear-gradient(to bottom, transparent, var(--bg) 26px) !important; padding-top:30px !important;}
 }
+/* phones: every slide's picture is the same overall width, with the phone's right edge on the text's right edge */
+@media (max-width:980px){
+  .fx-stage .fx-phone, .fx-stage .fx-phone.fx-cam{right:-28% !important; bottom:-6px !important;}
+}
