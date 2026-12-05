@@ -2,7 +2,7 @@
 
 .badge-soon {
   display: inline-block; vertical-align: middle; white-space: nowrap;
-  font-family: 'Inter', monospace; font-size: 10.5px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase;
+  font-family: 'Inter', monospace; font-size: 12.5px; font-weight: 600; letter-spacing:0; text-transform:none;
   background: var(--accent-soft); color:var(--accent-text); border: 1px solid var(--accent);
   padding: 2px 7px; border-radius: 3px; line-height: 1.5;
 }
@@ -17,7 +17,7 @@
 .pain > div { padding: 22px 22px 24px; }
 .pain .old { border-right: 1px solid var(--line); }
 .pain .new { background: color-mix(in srgb, var(--accent-soft) 55%, var(--surface)); }
-.pain .label { font-family: 'Inter', monospace; font-size: 11px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.pain .label { font-family: 'Inter', monospace; font-size: 13px; font-weight: 600; letter-spacing:0; text-transform:none; color: var(--muted); }
 .pain .new .label { color:var(--accent-text); }
 .pain h3 { font-family: 'Inter', system-ui, sans-serif; font-size: 18px; font-weight: 700; margin: 8px 0 8px; line-height: 1.3; }
 .pain p { margin: 0; font-size: 15px; color: var(--ink-soft); }
@@ -93,7 +93,7 @@
 .compare-scroll { border: 1px solid var(--line-strong); border-radius: 4px; background: var(--surface); }
 .compare-table { width: 100%; border-collapse: collapse; font-size: 15px; }
 .compare-table th, .compare-table td { padding: 14px 16px; text-align: left; vertical-align: top; border-top: 1px solid var(--line); }
-.compare-table thead th { border-top: 0; font-family: 'Inter', monospace; font-size: 12px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; background: var(--surface-2); color: var(--muted); }
+.compare-table thead th { border-top: 0; font-family: 'Inter', monospace; font-size: 14px; font-weight: 600; letter-spacing:0; text-transform:none; background: var(--surface-2); color: var(--muted); }
 .compare-table thead th.us { background: var(--accent); color: var(--accent-ink); }
 .compare-table tbody th { font-weight: 700; color: var(--ink); width: 20%; }
 .compare-table td { color: var(--muted); }
@@ -106,7 +106,7 @@
   .compare-table tbody tr:first-child { border-top: 0; }
   .compare-table tbody th { width: 100%; background: var(--surface-2); border-top: 0; padding: 12px 16px; font-family: 'Space Grotesk',Inter,sans-serif; font-size: 22px; letter-spacing: .01em; }
   .compare-table td { padding: 10px 16px 12px; }
-  .compare-table td::before { content: attr(data-label); display: block; font-family: 'Inter', monospace; font-size: 11px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
+  .compare-table td::before { content: attr(data-label); display: block; font-family: 'Inter', monospace; font-size: 13px; font-weight: 600; letter-spacing:0; text-transform:none; color: var(--muted); margin-bottom: 4px; }
   .compare-table td.us::before { color:var(--accent-text); }
 }
 
@@ -116,7 +116,7 @@
 .feat-soon .chips { margin: 0; }
 
 /* Feature lists everywhere (home, trade pages, What's new): brand orange ticks, top rule and hover. */
-#features .feat-sub{display:flex; align-items:center; gap:12px; color:var(--accent-text); font-family:'Inter', monospace; font-size:13px; font-weight:600; letter-spacing:.12em; text-transform:uppercase;}
+#features .feat-sub{display:flex; align-items:center; gap:12px; color:var(--accent-text); font-family:'Inter', monospace; font-size:13px; font-weight:600; letter-spacing:0; text-transform:none;}
 #features .feat-sub::before{content:""; width:26px; height:2px; background:var(--accent);}
 .feature-list{border-color:rgba(255,122,46,.35); border-top:2px solid var(--accent);}
 .feature-item{position:relative; transition:background .2s;}
@@ -128,7 +128,7 @@
 .feature-item:hover::after{transform:scaleY(1);}
 #features .feature-cta{background:var(--accent); box-shadow:1px 0 0 var(--line), 0 1px 0 var(--line);}
 #features .feature-cta a{display:flex; flex-direction:column; justify-content:center; gap:6px; height:100%; min-height:120px; padding:22px 20px; text-decoration:none; color:var(--accent-ink);}
-#features .feature-cta span{font-family:'Inter', monospace; font-size:11.5px; font-weight:600; letter-spacing:.1em; text-transform:uppercase; opacity:.8;}
+#features .feature-cta span{font-family:'Inter', monospace; font-size:13.5px; font-weight:600; letter-spacing:0; text-transform:none; opacity:.8;}
 #features .feature-cta b{font-family:'Space Grotesk', sans-serif; font-size:30px; font-weight:800; line-height:1;}
 #features .feature-cta:hover{background:color-mix(in srgb, var(--accent) 88%, black);}
 /* Features that aren't live yet get a hollow orange marker instead of a tick. */
@@ -137,7 +137,7 @@
 
 /* ---------- homepage look on trade, compare and blog pages ---------- */
 /* Two-tone uppercase headlines like the home page. */
-.big-head h1, .trade-hero h1{font-family:'Space Grotesk', sans-serif; font-weight:800; text-transform:uppercase; line-height:.98; letter-spacing:.005em;}
+.big-head h1, .trade-hero h1{font-family:'Space Grotesk', sans-serif; font-weight:800; text-transform:none; line-height:.98; letter-spacing:0;}
 .big-head h1{font-size:clamp(42px,6.4vw,78px); max-width:18ch;}
 .big-head h1 span, .trade-hero h1 span{color:var(--accent-text);}
 .big-head{position:relative; overflow:hidden;}
@@ -167,7 +167,7 @@
 .compare-table tbody tr:hover{background:rgba(255,122,46,.05);}
 .compare-table tbody tr:hover th{color:var(--accent-text);}
 @media (max-width:720px){
-  .compare-table td:not(.us)::before, .compare-table td.us::before{content:attr(data-label); display:block; margin:0 0 4px; font-family:'Inter', monospace; font-size:11px; font-weight:600; letter-spacing:.1em; text-transform:uppercase;}
+  .compare-table td:not(.us)::before, .compare-table td.us::before{content:attr(data-label); display:block; margin:0 0 4px; font-family:'Inter', monospace; font-size:13px; font-weight:600; letter-spacing:0; text-transform:none;}
   .compare-table td:not(.us)::before{color:var(--muted);}
   .compare-table td.us::before{color:var(--accent-text);}
 }
@@ -186,7 +186,7 @@
 
 /* Homepage: demo tile at the end of "What's inside" */
 #features .feat-cta{display:flex; flex-direction:column; justify-content:center; gap:8px; background:var(--accent); color:var(--accent-ink); text-decoration:none; transition:background .2s;}
-#features .feat-cta span{font-family:'Inter', monospace; font-size:11.5px; font-weight:600; letter-spacing:.1em; text-transform:uppercase; opacity:.8;}
+#features .feat-cta span{font-family:'Inter', monospace; font-size:13.5px; font-weight:600; letter-spacing:0; text-transform:none; opacity:.8;}
 #features .feat-cta b{font-family:'Space Grotesk', sans-serif; font-size:34px; font-weight:800; line-height:1;}
 #features .feat-cta:hover{background:color-mix(in srgb, var(--accent) 88%, black);}
 
@@ -480,7 +480,7 @@
 .support-contacts{list-style:none; margin:0; padding:0; display:grid; gap:10px;}
 .support-help .support-contacts + .btn{margin-top:16px;}
 .support-contacts li{display:grid; gap:2px; font-size:14.5px;}
-.support-contacts b{font-family:'Inter', monospace; font-size:11.5px; letter-spacing:.1em; text-transform:uppercase; color:var(--muted);}
+.support-contacts b{font-family:'Inter', monospace; font-size:13.5px; letter-spacing:0; text-transform:none; color:var(--muted);}
 .support-contacts a{text-decoration:none; font-weight:600;}
 @media (prefers-reduced-motion: reduce){ .tk-phone, .tk-float{animation:none;} }
 .tk-float{bottom:-22px; left:-56px;}
@@ -499,7 +499,7 @@
 .ex-posts{list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(3,1fr); gap:18px;}
 .ex-posts a{display:flex; flex-direction:column; height:100%; background:var(--surface); border:1px solid var(--line-strong); border-top:3px solid var(--c); border-radius:10px; padding:18px 20px 20px; text-decoration:none; color:inherit; transition:transform .25s, border-color .25s;}
 .ex-posts a:hover{transform:translateY(-4px); border-color:var(--c);}
-.ex-cat{font:600 11px/1.3 'Inter',monospace; letter-spacing:.08em; text-transform:uppercase; color:var(--c);}
+.ex-cat{font:600 13px/1.3 'Inter',monospace; letter-spacing:0; text-transform:none; color:var(--c);}
 .ex-posts b{font-family:'Space Grotesk',sans-serif; font-size:24px; line-height:1.05; margin:10px 0 8px; color:var(--ink);}
 .ex-desc{font-size:14.5px; color:var(--ink-soft); flex:1;}
 .ex-go{margin-top:12px; font-weight:700; font-size:14px; color:var(--c);}

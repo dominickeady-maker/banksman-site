@@ -52,7 +52,7 @@
   .mono{font-family:'Inter', ui-monospace, monospace;}
   .eyebrow{
     font-family:'Inter', ui-monospace, monospace;
-    font-size:12px; font-weight:600; letter-spacing:0.14em; text-transform:uppercase;
+    font-size:14px; font-weight:600; letter-spacing:0; text-transform:none;
     color:var(--accent-text); display:flex; align-items:center; gap:10px;
   }
   .eyebrow::before{content:"";width:22px;height:2px;background:var(--accent);display:inline-block;}
@@ -162,7 +162,7 @@
   /* ---------- comparison ---------- */
   .compare{border:1px solid var(--line-strong); border-radius:4px; overflow:hidden; background:var(--surface);}
   .compare-head{display:grid; grid-template-columns:1fr 1fr;}
-  .compare-head div{padding:14px 18px; font-family:'Inter'; font-size:12px; font-weight:600; letter-spacing:.1em; text-transform:uppercase;}
+  .compare-head div{padding:14px 18px; font-family:'Inter'; font-size:14px; font-weight:600; letter-spacing:0; text-transform:none;}
   .compare-head .old{background:var(--surface-2); color:var(--muted);}
   .compare-head .new{background:var(--accent); color:var(--accent-ink);}
   .compare-row{display:grid; grid-template-columns:1fr 1fr; border-top:1px solid var(--line);}
@@ -201,7 +201,7 @@
   @media (max-width:760px){ .price-grid{grid-template-columns:1fr;} }
   .quote{border:1px solid var(--line-strong); border-radius:3px; background:var(--surface); overflow:hidden; display:flex; flex-direction:column;}
   .quote-head{padding:22px 24px; border-bottom:1px solid var(--line);}
-  .quote-head .mono{color:var(--muted); font-size:11px; letter-spacing:.1em; text-transform:uppercase;}
+  .quote-head .mono{color:var(--muted); font-size:13px; letter-spacing:0; text-transform:none;}
   .quote-head .price{font-family:'Space Grotesk'; font-size:44px; font-weight:800; margin-top:6px; line-height:1;}
   .quote-head .price span{font-family:'Inter'; font-size:15px; font-weight:500; color:var(--muted);}
   .quote-head .tier{font-size:15px; color:var(--ink-soft); margin-top:4px;}
@@ -253,7 +253,7 @@
   .about{display:grid; grid-template-columns:0.9fr 1.1fr; gap:46px; align-items:center;}
   @media (max-width:820px){ .about{grid-template-columns:1fr; gap:28px;} }
   .about-card{border:1px solid var(--line-strong); border-radius:3px; background:var(--surface); padding:26px;}
-  .about-card .mono{font-size:11px; color:var(--muted); letter-spacing:.08em; text-transform:uppercase;}
+  .about-card .mono{font-size:13px; color:var(--muted); letter-spacing:0; text-transform:none;}
   .about-card .biz{font-family:'Space Grotesk'; font-size:26px; font-weight:700; margin:8px 0 2px;}
   .about-card .loc{font-size:14px; color:var(--muted);}
   .about-card .work{margin-top:14px; font-size:14.5px; color:var(--ink-soft); border-top:1px solid var(--line); padding-top:14px;}
@@ -342,7 +342,7 @@
 .post-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:22px; padding-bottom:80px;}
 .post-card{display:flex; flex-direction:column; background:var(--surface); border:1px solid var(--line); border-radius:4px; padding:26px 24px; text-decoration:none; transition:border-color .15s;}
 .post-card:hover{border-color:var(--accent);}
-.post-card .tag{font-family:'Inter',monospace; font-size:11px; letter-spacing:.12em; text-transform:uppercase; color:var(--accent-text);}
+.post-card .tag{font-family:'Inter',monospace; font-size:13px; letter-spacing:0; text-transform:none; color:var(--accent-text);}
 .post-card h2{font-size:28px; line-height:1.05; margin:12px 0 10px; color:var(--ink);}
 .post-card p{color:var(--ink-soft); font-size:15px; margin:0 0 18px; flex:1;}
 .post-card .meta{margin:0;}
@@ -354,7 +354,7 @@
 
 /* footer (multi-column) */
 .foot-grid{display:grid; grid-template-columns:1.4fr 1fr 1fr 1fr; gap:30px; padding-bottom:26px; border-bottom:1px solid var(--line); margin-bottom:22px;}
-.foot-grid h4, .foot-grid .foot-h{font-family:'Inter',monospace; font-size:12px; letter-spacing:.14em; text-transform:uppercase; color:var(--ink); margin:0 0 12px;}
+.foot-grid h4, .foot-grid .foot-h{font-family:'Inter',monospace; font-size:14px; letter-spacing:0; text-transform:none; color:var(--ink); margin:0 0 12px;}
 .foot-grid a, .foot-grid button.linklike{display:block; color:var(--muted); text-decoration:none; font-size:14px; margin-bottom:8px;}
 .foot-grid a:hover, .foot-grid button.linklike:hover{color:var(--accent-text);}
 .foot-grid p{color:var(--muted); font-size:14px; margin:10px 0 0; max-width:34ch;}
@@ -428,7 +428,7 @@ button.linklike{background:none; border:0; padding:0; font:inherit; cursor:point
 /* ---------- contact panel: two people ---------- */
 .contact-panel{max-width:720px;}
 .contact-people{display:grid; grid-template-columns:1fr 1fr; gap:22px;}
-.contact-name{font-family:'Inter', monospace; font-size:12px; font-weight:600; letter-spacing:.1em; text-transform:uppercase; color:var(--ink-soft); margin-bottom:4px;}
+.contact-name{font-family:'Inter', monospace; font-size:14px; font-weight:600; letter-spacing:0; text-transform:none; color:var(--ink-soft); margin-bottom:4px;}
 .contact-panel a.contact-email{font-family:'Inter', system-ui, sans-serif; font-weight:600; font-size:16px; margin-top:6px;}
 @media (max-width:560px){ .contact-people{grid-template-columns:1fr;} }
 
@@ -436,9 +436,9 @@ button.linklike{background:none; border:0; padding:0; font:inherit; cursor:point
 .price-grid-3{grid-template-columns:repeat(3,1fr);}
 @media (max-width:900px){ .price-grid-3{grid-template-columns:1fr; max-width:520px; margin:0 auto;} }
 .quote-top{display:flex; align-items:center; justify-content:space-between; gap:10px;}
-.quote-badge{font-family:'Inter', monospace; font-size:10.5px; font-weight:600; letter-spacing:.1em; text-transform:uppercase; background:var(--accent); color:var(--accent-ink); padding:3px 8px; border-radius:3px;}
+.quote-badge{font-family:'Inter', monospace; font-size:12.5px; font-weight:600; letter-spacing:0; text-transform:none; background:var(--accent); color:var(--accent-ink); padding:3px 8px; border-radius:3px;}
 .plan-includes{margin-top:26px; border:1px solid var(--line); border-radius:4px; background:var(--surface); padding:22px 24px;}
-.plan-includes .mono{font-family:'Inter', monospace; font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:var(--muted);}
+.plan-includes .mono{font-family:'Inter', monospace; font-size:13px; letter-spacing:0; text-transform:none; color:var(--muted);}
 .plan-includes .chips{list-style:none; margin:12px 0 0; padding:0; display:flex; flex-wrap:wrap; gap:8px;}
 .plan-includes .chips li{font-size:13.5px; color:var(--ink); border:1px solid var(--line-strong); border-radius:999px; padding:5px 12px;}
 .plan-includes p{margin:16px 0 0; font-size:14.5px; color:var(--ink-soft);}
@@ -452,13 +452,13 @@ button.linklike{background:none; border:0; padding:0; font:inherit; cursor:point
   border-top:3px solid var(--accent); border-bottom:1px solid var(--line); padding:88px 0;}
 .wl-hero{display:grid; grid-template-columns:1.1fr .9fr; gap:56px; align-items:center;}
 @media (max-width:900px){ .wl-hero{grid-template-columns:1fr; gap:40px;} }
-.wl-pill{display:inline-block; font-family:'Inter', monospace; font-size:12px; font-weight:600; letter-spacing:.12em; text-transform:uppercase; color:var(--accent-ink); background:var(--accent); padding:5px 11px; border-radius:999px;}
-.wl-title{font-size:clamp(44px,7vw,84px); line-height:.95; font-weight:800; margin:18px 0 18px; text-transform:uppercase;}
+.wl-pill{display:inline-block; font-family:'Inter', monospace; font-size:14px; font-weight:600; letter-spacing:0; text-transform:none; color:var(--accent-ink); background:var(--accent); padding:5px 11px; border-radius:999px;}
+.wl-title{font-size:clamp(44px,7vw,84px); line-height:.95; font-weight:800; margin:18px 0 18px; text-transform:none;}
 .wl-title span{color:var(--accent-text);}
 .wl-lede{color:var(--ink-soft); font-size:18px; max-width:52ch; margin:0 0 26px;}
 .wl-price-row{display:flex; align-items:center; gap:22px; flex-wrap:wrap; margin-bottom:26px; padding:18px 22px; border:1px solid var(--accent); background:var(--accent-soft); border-radius:6px; max-width:560px;}
 .wl-price{font-family:'Space Grotesk', sans-serif; font-weight:800; font-size:58px; line-height:1;}
-.wl-price span{display:block; font-family:'Inter', monospace; font-size:11.5px; font-weight:600; letter-spacing:.08em; text-transform:uppercase; color:var(--ink-soft); margin-top:4px;}
+.wl-price span{display:block; font-family:'Inter', monospace; font-size:13.5px; font-weight:600; letter-spacing:0; text-transform:none; color:var(--ink-soft); margin-top:4px;}
 .wl-price-plus{font-weight:600; font-size:16px; color:var(--ink); line-height:1.35;}
 .wl-price-plus small{font-weight:400; font-size:13.5px; color:var(--ink-soft);}
 
@@ -500,7 +500,7 @@ button.linklike{background:none; border:0; padding:0; font:inherit; cursor:point
 @media (max-width:520px){ .wl-float-a{left:0; top:50%;} .wl-float-b{right:0; bottom:6%;} .wl-phone{width:220px;} }
 
 .wl-how{margin-top:64px;}
-.wl-how-title{font-family:'Inter', monospace; font-size:12px; font-weight:600; letter-spacing:.12em; text-transform:uppercase; color:var(--accent-text); margin-bottom:16px;}
+.wl-how-title{font-family:'Inter', monospace; font-size:14px; font-weight:600; letter-spacing:0; text-transform:none; color:var(--accent-text); margin-bottom:16px;}
 .wl-steps{list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(3,1fr); gap:18px;}
 @media (max-width:900px){ .wl-steps{grid-template-columns:1fr;} }
 .wl-steps li{background:var(--surface); border:1px solid var(--line-strong); border-radius:8px; padding:24px 22px 26px; position:relative; transition:border-color .15s, transform .15s;}
@@ -607,7 +607,7 @@ button.linklike{background:none; border:0; padding:0; font:inherit; cursor:point
 
 /* ---------- footer social icons ---------- */
 .social{text-align:center; padding:8px 0 30px; margin-bottom:30px; border-bottom:1px solid var(--line);}
-.social-title{font-family:'Inter', monospace; font-size:12px; font-weight:600; letter-spacing:.14em; text-transform:uppercase; color:var(--ink); margin:0 0 16px;}
+.social-title{font-family:'Inter', monospace; font-size:14px; font-weight:600; letter-spacing:0; text-transform:none; color:var(--ink); margin:0 0 16px;}
 .social-list{list-style:none; margin:0; padding:0; display:flex; justify-content:center; gap:22px; flex-wrap:wrap;}
 .social-list a{display:grid; place-items:center; width:46px; height:46px; color:var(--accent-text); transition:transform .2s, color .2s;}
 .social-list svg{width:34px; height:34px; fill:currentColor;}
@@ -650,7 +650,7 @@ button.linklike{background:none; border:0; padding:0; font:inherit; cursor:point
 .foot-grid a.fg-call{display:inline-flex; color:var(--accent-ink); margin:4px 0 0; font-size:14px;} .foot-grid a.fg-call:hover{color:var(--accent-ink);}
 .contact-panel a.btn{display:inline-flex; width:auto; margin:18px auto 0; font:600 15px/1 'Inter', system-ui, sans-serif; color:var(--accent-ink); padding:13px 22px;} .contact-panel a.btn:hover{text-decoration:none;}
 .lead-grid .field-wide{grid-column:1 / -1;}
-.fg-name{display:block; font-family:'Inter',monospace; font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:var(--ink-soft); margin-bottom:4px;}
+.fg-name{display:block; font-family:'Inter',monospace; font-size:13px; letter-spacing:0; text-transform:none; color:var(--ink-soft); margin-bottom:4px;}
 .fg-person a{margin-bottom:4px;}
 @media (max-width:999px) and (min-width:761px){
   .foot-grid{grid-template-columns:repeat(4,1fr);}
@@ -872,7 +872,7 @@ footer{background:var(--surface); border-top:1px solid var(--line);}
 .fx-f-grid{display:grid; grid-template-columns:.85fr 1.15fr; gap:64px;}
 .fx-step{min-height:78vh; display:flex; flex-direction:column; justify-content:center; padding:40px 0; opacity:.35; transition:opacity .4s;}
 .fx-step.active{opacity:1;}
-.fx-num{font-weight:700; color:var(--accent-text); font-size:14px; letter-spacing:.06em; text-transform:uppercase;}
+.fx-num{font-weight:700; color:var(--accent-text); font-size:14px; letter-spacing:0; text-transform:none;}
 .fx-step h3{font-size:clamp(28px,3.2vw,42px); line-height:1.06; margin:10px 0 16px;}
 .fx-step > p{color:var(--ink-soft); font-size:17.5px; margin:0;}
 .fx-step ul{list-style:none; margin:20px 0 24px; padding:0; display:grid; gap:10px;}

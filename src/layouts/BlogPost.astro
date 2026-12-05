@@ -68,7 +68,6 @@ const related = [...sameCat.slice(0, 2), ...otherCat.slice(0, 1), ...sameCat.sli
   current="blog"
 >
   <section class="page-head big-head post-head"><div class="wrap">
-    <div class="crumbs"><a href="/blog/">Blog</a> <span>/</span> <span class="post-cat">{category}</span></div>
     {draft && <div class="draft-flag">Draft · not on the live site</div>}
     <h1>{titleLead}{titleAccent && <> <span>{titleAccent}</span></>}</h1>
     <div class="post-byline">
