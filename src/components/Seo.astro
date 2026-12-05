@@ -13,7 +13,10 @@ interface Props {
 
 const { title, description, image = '/og/default.png', imageAlt, type = 'website', noindex = false, schema = [] } = Astro.props;
 const canonical = new URL(Astro.url.pathname, SITE.url).href;
-const imageUrl = new URL(image, SITE.url).href;
+// The ?v= changes when the share card design changes, so WhatsApp, Facebook and LinkedIn fetch the new picture
+// instead of one they cached. Bump it after a redesign of src/lib/share-image.ts.
+const SHARE_VERSION = '2026-12';
+const imageUrl = `${new URL(image, SITE.url).href}${image.startsWith('/og/') ? `?v=${SHARE_VERSION}` : ''}`;
 ---
 <title>{title}</title>
 <meta name="description" content={description} />

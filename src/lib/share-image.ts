@@ -2,55 +2,97 @@ import { readFile } from 'node:fs/promises';
 import { createRequire } from 'node:module';
 import satori from 'satori';
 import { Resvg } from '@resvg/resvg-js';
+import sharp from 'sharp';
+
+// Share cards (the picture WhatsApp, Facebook, LinkedIn and X show when someone shares a link).
+// Same look as the site: light canvas, honeycomb in the corner, Inter and Space Grotesk, and real
+// screenshots from the live demo (a tilted desktop and phone), never a mock screen.
 
 const require = createRequire(import.meta.url);
 // satori reads woff/ttf, not woff2, so share images use the npm copies of the site fonts.
 const font = (pkg: string, file: string) => readFile(require.resolve(`@fontsource/${pkg}/files/${file}`));
+// satori can't read webp, so the screenshots are turned into PNG data URIs once per build.
+const png = async (path: string, width: number) => `data:image/png;base64,${(await sharp(path).resize({ width }).png().toBuffer()).toString('base64')}`;
 
-type Font = { name: string; data: Buffer; weight: 400 | 500 | 800; style: 'normal' };
-let assets: Promise<{ fonts: Font[]; logo: string }> | undefined;
+type Font = { name: string; data: Buffer; weight: 400 | 500 | 600 | 700; style: 'normal' };
+let assets: Promise<{ fonts: Font[]; logo: string; desk: string; phone: string }> | undefined;
 function loadAssets() {
   assets ??= (async () => ({
     fonts: [
-      { name: 'Big Shoulders Display', data: await font('big-shoulders-display', 'big-shoulders-display-latin-800-normal.woff'), weight: 800, style: 'normal' },
-      { name: 'IBM Plex Sans', data: await font('ibm-plex-sans', 'ibm-plex-sans-latin-400-normal.woff'), weight: 400, style: 'normal' },
-      { name: 'IBM Plex Sans', data: await font('ibm-plex-sans', 'ibm-plex-sans-latin-500-normal.woff'), weight: 500, style: 'normal' },
+      { name: 'Space Grotesk', data: await font('space-grotesk', 'space-grotesk-latin-700-normal.woff'), weight: 700, style: 'normal' },
+      { name: 'Inter', data: await font('inter', 'inter-latin-400-normal.woff'), weight: 400, style: 'normal' },
+      { name: 'Inter', data: await font('inter', 'inter-latin-600-normal.woff'), weight: 600, style: 'normal' },
     ],
-    logo: `data:image/png;base64,${(await readFile('public/assets/banksman-logo.png')).toString('base64')}`,
+    logo: `data:image/png;base64,${(await readFile('public/assets/banksman-logo-light.png')).toString('base64')}`,
+    desk: await png('public/assets/app/demo-today-light.webp', 800),
+    phone: await png('public/assets/app/demo-m-today.webp', 360),
   }))();
   return assets;
 }
 
-// Brand colours from /assets/site.css.
-const BRAND = { bg: '#0d1120', ink: '#f5f3ec', muted: '#8890a8', accent: '#ff7a2e', line: 'rgba(245,243,236,0.10)' };
+const BRAND = { bg: '#EEF0F4', ink: '#121726', soft: '#3A4256', muted: '#5F6679', accent: '#FF7A2E', accentText: '#A8440A', line: '#DFE3EA' };
+const HEX = `data:image/svg+xml;base64,${Buffer.from(
+  `<svg xmlns="http://www.w3.org/2000/svg" width="560" height="630" viewBox="0 0 560 630"><defs><pattern id="h" width="56" height="100" patternUnits="userSpaceOnUse"><path d="M28 66L0 50L0 16L28 0L56 16L56 50L28 66L28 100" fill="none" stroke="rgba(18,23,38,0.07)"/></pattern></defs><rect width="560" height="630" fill="url(#h)"/></svg>`,
+).toString('base64')}`;
 
 type Node = { type: string; props: Record<string, unknown> };
 const h = (type: string, props: Record<string, unknown>, children?: unknown): Node => ({ type, props: { ...props, children } });
 
-/** Renders a 1200×630 PNG share card. */
+/** Renders a 1200×630 PNG share card. `title` can mark one phrase in orange with *asterisks*. */
 export async function renderShareImage({ title, eyebrow }: { title: string; eyebrow: string }): Promise<Uint8Array> {
-  const { fonts, logo } = await loadAssets();
-  const size = title.length > 70 ? 66 : title.length > 45 ? 78 : 92;
+  const { fonts, logo, desk, phone } = await loadAssets();
+  const plain = title.replace(/\*/g, '');
+  const size = plain.length > 70 ? 40 : plain.length > 48 ? 46 : plain.length > 30 ? 58 : 66;
+  // Split "Lead *orange part*" into coloured runs.
+  const runs = title.split(/(\*[^*]+\*)/).filter(Boolean).map((part) =>
+    part.startsWith('*') ? h('span', { style: { color: BRAND.accentText } }, part.slice(1, -1)) : h('span', {}, part),
+  );
   const tree = h(
     'div',
     {
       style: {
-        width: '100%', height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'space-between',
-        padding: '64px 76px', color: BRAND.ink, fontFamily: 'IBM Plex Sans',
-        backgroundColor: BRAND.bg,
-        backgroundImage: 'radial-gradient(circle at 88% 0%, rgba(255,122,46,0.30), rgba(255,122,46,0) 55%)',
-        borderBottom: `10px solid ${BRAND.accent}`,
+        width: '100%', height: '100%', display: 'flex', position: 'relative', overflow: 'hidden',
+        backgroundColor: BRAND.bg, fontFamily: 'Inter', color: BRAND.ink,
+        backgroundImage: 'radial-gradient(circle at 100% 0%, rgba(255,122,46,0.22), rgba(255,122,46,0) 45%)',
       },
     },
     [
-      h('img', { src: logo, width: 324, height: 52.5 }),
-      h('div', { style: { display: 'flex', flexDirection: 'column' } }, [
-        h('div', { style: { display: 'flex', fontSize: 24, fontWeight: 500, letterSpacing: '0.14em', textTransform: 'uppercase', color: BRAND.accent, marginBottom: 18 } }, eyebrow),
-        h('div', { style: { display: 'flex', fontFamily: 'Big Shoulders Display', fontWeight: 800, fontSize: size, lineHeight: 1.0, textTransform: 'uppercase' } }, title),
+      h('img', { src: HEX, width: 560, height: 630, style: { position: 'absolute', right: 0, top: 0 } }),
+      h('div', { style: { position: 'absolute', right: 0, top: 0, width: 560, height: 630, backgroundImage: 'radial-gradient(circle at 100% 0%, rgba(238,240,244,0) 0%, rgba(238,240,244,1) 70%)' } }),
+      // Left: logo, label, headline, address
+      h('div', { style: { display: 'flex', flexDirection: 'column', justifyContent: 'space-between', width: 610, padding: '58px 40px 54px 70px' } }, [
+        h('img', { src: logo, width: 260, height: 42 }),
+        h('div', { style: { display: 'flex', flexDirection: 'column' } }, [
+          h('div', { style: { display: 'flex', fontSize: 26, fontWeight: 600, color: '#086A9E', marginBottom: 16 } }, eyebrow),
+          h('div', { style: { display: 'flex', flexWrap: 'wrap', fontFamily: 'Space Grotesk', fontWeight: 700, fontSize: size, lineHeight: 1.06, letterSpacing: '-0.02em' } }, runs),
+        ]),
+        h('div', { style: { display: 'flex', alignItems: 'center', fontSize: 24, color: BRAND.muted } }, [
+          h('div', { style: { display: 'flex', backgroundColor: BRAND.accent, color: '#1A0D04', fontWeight: 600, padding: '12px 22px', borderRadius: 10, marginRight: 18 } }, 'banksman.app'),
+          'Built by a builder',
+        ]),
       ]),
-      h('div', { style: { display: 'flex', justifyContent: 'space-between', fontSize: 26, color: BRAND.muted, borderTop: `1px solid ${BRAND.line}`, paddingTop: 22 } }, [
-        h('div', { style: { display: 'flex' } }, 'Site management software built by a working builder'),
-        h('div', { style: { display: 'flex', color: BRAND.ink, fontWeight: 500 } }, 'banksman.app'),
+      // Soft shadows: rotated translucent blocks behind the screenshots (the renderer can't blur a rotated element).
+      h('div', { style: { position: 'absolute', left: 652, top: 172, width: 560, height: 382, borderRadius: 16, backgroundColor: 'rgba(18,23,38,0.07)', transform: 'rotate(-3deg)' } }),
+      h('div', { style: { position: 'absolute', left: 646, top: 162, width: 560, height: 382, borderRadius: 15, backgroundColor: 'rgba(18,23,38,0.06)', transform: 'rotate(-3deg)' } }),
+      // Right: tilted desktop and phone, real demo screenshots
+      h('div', {
+        style: { position: 'absolute', left: 640, top: 150, width: 560, display: 'flex', flexDirection: 'column', backgroundColor: '#fff', borderRadius: 14, border: `1px solid ${BRAND.line}`, transform: 'rotate(-3deg)', overflow: 'hidden' },
+      }, [
+        h('div', { style: { display: 'flex', alignItems: 'center', height: 30, padding: '0 14px', backgroundColor: '#F4F6F9', borderBottom: `1px solid ${BRAND.line}`, fontSize: 14, color: BRAND.muted } }, [
+          h('div', { style: { width: 9, height: 9, borderRadius: 9, backgroundColor: '#CFD5DF', marginRight: 6 } }),
+          h('div', { style: { width: 9, height: 9, borderRadius: 9, backgroundColor: '#CFD5DF', marginRight: 6 } }),
+          h('div', { style: { width: 9, height: 9, borderRadius: 9, backgroundColor: '#CFD5DF', marginRight: 14 } }),
+          'app.banksman.app',
+        ]),
+        h('img', { src: desk, width: 560, height: 350 }),
+      ]),
+      h('div', { style: { position: 'absolute', left: 1012, top: 206, width: 176, height: 368, borderRadius: 36, backgroundColor: 'rgba(18,23,38,0.12)', transform: 'rotate(5deg)' } }),
+      // Phone: frame proportions match the site (11em wide; padding 1.9em .56em .75em; corners 2.15em)
+      h('div', {
+        style: { position: 'absolute', left: 1000, top: 190, width: 176, display: 'flex', flexDirection: 'column', alignItems: 'center', backgroundColor: '#0D1120', padding: '30px 9px 12px', borderRadius: 34, border: '1.5px solid #2C3452', transform: 'rotate(5deg)' },
+      }, [
+        h('div', { style: { position: 'absolute', top: 9, left: 57, width: 62, height: 16, borderRadius: 12, backgroundColor: '#1C2236' } }),
+        h('img', { src: phone, width: 158, height: 323, style: { borderRadius: '6px 6px 22px 22px' } }),
       ]),
     ],
   );

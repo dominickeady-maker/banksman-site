@@ -4,13 +4,13 @@ import { renderShareImage } from '../../lib/share-image';
 import { TRADES } from '../../data/trades';
 
 const pages = [
-  { slug: 'default', title: 'Kill the paperwork. And the WhatsApp.', eyebrow: 'Site management software' },
-  { slug: 'blog', title: 'From the site, not the sales team.', eyebrow: 'The Banksman blog' },
+  { slug: 'default', title: 'Built on West Yorkshire sites, *not in a tech office.*', eyebrow: 'Site management software' },
+  { slug: 'blog', title: 'From the site, *not the sales team.*', eyebrow: 'The Banksman blog' },
   { slug: 'tools', title: 'Quick sums for the van.', eyebrow: 'Free tools' },
   { slug: 'tools-cis-calculator', title: 'CIS deduction calculator', eyebrow: 'Free tool' },
   { slug: 'tools-day-rate-calculator', title: 'Day rate calculator', eyebrow: 'Free tool' },
   { slug: 'compare', title: 'Banksman vs spreadsheets & WhatsApp', eyebrow: 'Compare' },
-  { slug: 'case-studies', title: 'Proof from the site, not the brochure.', eyebrow: 'Case studies' },
+  { slug: 'case-studies', title: 'Proof from the site, *not the brochure.*', eyebrow: 'Case studies' },
   { slug: 'case-studies-cornerstone-developments', title: 'Money saved. Every site tracked.', eyebrow: 'Case study: Cornerstone Developments' },
   { slug: 'case-studies-sb-homes', title: 'A big team, lots of sites, money saved.', eyebrow: 'Case study: SB Homes' },
   { slug: 'meet-the-team', title: 'Small team. Real site experience.', eyebrow: 'Meet the team' },
