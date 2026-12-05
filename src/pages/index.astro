@@ -406,13 +406,54 @@ const schema = [{
     </div>
   </section>
 
-  <!-- ================= WHITE LABEL (compact; the full offer is on /white-label/) ================= -->
-  <section class="wl-banner-wrap">
+  <!-- ================= WHITE LABEL ================= -->
+  <section class="whitelabel" id="white-label">
     <div class="wrap">
-      <a class="wl-banner" href="/white-label/">
-        <span class="wl-banner-copy"><b>Want it in your own name?</b> Your logo, colours and app icon on every phone, plus features built for your firm. £999 one-off on top of any plan.</span>
-        <span class="wl-banner-go">See the white label app →</span>
-      </a>
+      <div class="wl-hero">
+        <div class="wl-copy">
+          <h2 class="wl-title">Make it yours.<br><span>Exclusive Features &amp; Customisation</span></h2>
+          <p class="wl-lede">Put your own app in front of your clients and your workforce. We don't just swap the logo, we sit down with you, learn how you run your jobs, and build the app around your business.</p>
+          <div class="wl-price-row">
+            <div class="wl-price">£999<span>one-off</span></div>
+            <div class="wl-price-plus">+ your monthly plan<br><small>Starter £89 · Growth £149 · Enterprise £299</small></div>
+          </div>
+          <div class="hero-ctas">
+            <!-- Stripe Payment Link (£999 one-off). After payment it should redirect to /purchase-complete/?plan=white-label -->
+            <a class="btn btn-primary" href="https://buy.stripe.com/7sY7sE4sIbez4Rq2Dl5sA08">Get your own app →</a>
+            <a class="btn btn-ghost" href="/contact/">Request a call</a>
+          </div>
+        </div>
+
+        <!-- The real app wearing a made up customer's brand (Hargreaves Build Co): live demo screenshots with
+             their colours and logo applied. Decorative. Files: public/assets/app/wl-hargreaves-*.webp -->
+        <div class="wl-visual" aria-hidden="true">
+          <div class="wl-phone wl-shot wl-back"><div class="phone-island"></div><img src="/assets/app/wl-hargreaves-light.webp" alt="" width="575" height="1244" loading="lazy" decoding="async"></div>
+          <div class="wl-phone wl-shot"><div class="phone-island"></div><img src="/assets/app/wl-hargreaves-dark.webp" alt="" width="575" height="1244" loading="lazy" decoding="async"></div>
+          <div class="wl-float wl-float-a"><span class="wl-swatch"></span><span class="wl-swatch s2"></span><span class="wl-swatch s3"></span><em>Your colours</em></div>
+          <div class="wl-float wl-float-b"><b>yourcompany</b>.app</div>
+        </div>
+      </div>
+
+      <div class="wl-how">
+        <div class="wl-how-title mono">What you get</div>
+        <ol class="wl-steps">
+          <li>
+            <div class="wl-num">01</div>
+            <h3>Three 1-on-1 calls with Dom &amp; Matt</h3>
+            <p>Time with the people who build Banksman, to get under the skin of your business, your sites and the problems you want solved.</p>
+          </li>
+          <li>
+            <div class="wl-num">02</div>
+            <h3>Exclusive features, built for you</h3>
+            <p>We design and build features that fix your pain points. Yours alone, not a setting everyone else has.</p>
+          </li>
+          <li>
+            <div class="wl-num">03</div>
+            <h3>A fully customised app</h3>
+            <p>Your logo, your colours, your app icon, your name. Completely unique to you and your business.</p>
+          </li>
+        </ol>
+      </div>
     </div>
   </section>
 
@@ -445,23 +486,12 @@ const schema = [{
         <FaqPhones />
       </div>
       <div class="faq-list">
-        {FAQ.slice(0, 6).map(({ q, a }, i) => (
+        {FAQ.map(({ q, a }, i) => (
           <details open={i === 0}>
             <summary><h3>{q}</h3></summary>
             <p>{a}</p>
           </details>
         ))}
-        {FAQ.length > 6 && (
-          <details class="faq-more">
-            <summary class="faq-more-btn">Show all {FAQ.length} questions</summary>
-            {FAQ.slice(6).map(({ q, a }) => (
-              <details>
-                <summary><h3>{q}</h3></summary>
-                <p>{a}</p>
-              </details>
-            ))}
-          </details>
-        )}
       </div>
     </div>
   </section>

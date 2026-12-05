@@ -49,7 +49,7 @@ const schema = [
 <BaseLayout title="Blog: site management tips for UK builders | Banksman" description={description} image="/og/blog.png" schema={schema} current="blog">
   <section class="bl-head"><div class="wrap bl-head-grid">
     <div>
-      <div class="eyebrow">The Banksman blog</div>
+      <div class="eyebrow bl-eb">The Banksman blog</div>
       <h1>From the site, <span>not the sales team.</span></h1>
       <p>Straight-talking guides on running building sites, teams, timesheets and paperwork, written by a builder who's been there.</p>
       {categories.length > 1 && (
@@ -60,11 +60,15 @@ const schema = [
       )}
     </div>
     {featured && (
-      <div class="bl-art" aria-hidden="true">
-        <img class="bl-person" src="/assets/illustrations/manager-tablet.svg" alt="" width="400" height="400">
-        <div class="bl-chip c1"><i style="background:#ff7a2e"></i><b>Latest post</b><small>{featured.data.title}</small></div>
-        <div class="bl-chip c2"><i style="background:#4cc3ff"></i><b>{readingMinutes(featured.body)} min read</b><small>Read it on your break</small></div>
-        <div class="bl-chip c3"><i style="background:#3ccf6e"></i><b>Written by builders</b><small>Not the sales team</small></div>
+      <div class="bl-art bl-stack">
+        {/* The next three posts after the featured one below, as a fanned stack of their real cover images, newest on top. Updates itself when a post is published. */}
+        {posts.slice(1, 4).reverse().map((p, i, arr) => (
+          <a class={`bl-sc bl-sc${arr.length - i}`} href={postUrl(p)} tabindex={i === arr.length - 1 ? undefined : -1} aria-hidden={i === arr.length - 1 ? undefined : 'true'}>
+            <img src={coverUrl(p)} alt="" width="1200" height="675" loading="eager" decoding="async">
+            <span class="bl-sc-cap"><small>{p.data.category} · {readingMinutes(p.body)} min read</small><b>{p.data.title}</b></span>
+          </a>
+        ))}
+        <div class="bl-chip c3" aria-hidden="true"><i style="background:var(--green)"></i><b>Written by builders</b><small>Not the sales team</small></div>
       </div>
     )}
   </div></section>
@@ -171,4 +175,22 @@ const schema = [
     .bl-chip.c2{top:200px;}
   }
   @media (prefers-reduced-motion: reduce){ .bl-person, .bl-chip{animation:none;} }
+  .bl-hero .eyebrow.bl-eb, .eyebrow.bl-eb{text-transform:none !important; letter-spacing:0 !important; font-size:15px !important; font-weight:600;}
+  /* fanned stack of recent covers */
+  .bl-stack{height:430px;}
+  .bl-sc{position:absolute; width:340px; display:block; background:var(--surface); border:1px solid var(--line); border-radius:14px; overflow:hidden; box-shadow:0 18px 44px rgba(18,23,38,.16); color:inherit; text-decoration:none; transition:transform .35s ease;}
+  .bl-sc img{display:block; width:100%; height:auto; aspect-ratio:16/9; object-fit:cover;}
+  .bl-sc-cap{display:block; padding:11px 15px 13px;}
+  .bl-sc-cap small{display:block; font-size:12px; color:var(--muted); margin-bottom:3px;}
+  .bl-sc-cap b{display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; font:700 15.5px/1.25 'Space Grotesk',sans-serif; color:var(--ink);}
+  .bl-sc3{left:0; top:20px; z-index:1; transform:rotate(-8deg);}
+  .bl-sc2{right:0; top:0; z-index:2; transform:rotate(6deg);}
+  .bl-sc1{left:50%; margin-left:-170px; top:120px; z-index:3; transform:rotate(-2deg); animation:blFloat 8s ease-in-out infinite;}
+  .bl-sc1:hover{animation:none; transform:rotate(0) translateY(-6px);}
+  @keyframes blFloat{50%{transform:rotate(-2deg) translateY(-6px);}}
+  .bl-stack .bl-chip.c3{left:auto; right:0; bottom:0; top:auto; z-index:4; background:var(--chip) !important;}
+  @media (max-width:960px){ .bl-stack{height:400px; max-width:520px;} }
+  @media (max-width:600px){ .bl-stack{height:330px;} .bl-sc{width:230px;} .bl-sc1{margin-left:-115px; top:90px;} .bl-stack .bl-chip.c3{display:none;} }
+  @media (prefers-reduced-motion: reduce){ .bl-sc1{animation:none;} }
+
 </style>
