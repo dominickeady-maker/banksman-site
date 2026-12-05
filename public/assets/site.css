@@ -1141,3 +1141,4 @@ h1, h2, h3, .hr-h, .wl-title, .cq-title{--accent-text:var(--accent);}
 .ab-facts b{display:block; font:700 18px 'Space Grotesk',sans-serif; color:var(--ink); margin-bottom:2px;}
 .ab-facts span{font-size:14.5px; color:var(--ink-soft);}
 @media (max-width:900px){ .ab-desk{display:none;} .ab-mob{display:block;} }
+@media (max-width:720px){ .fx-hero{padding-top:26px;} }
