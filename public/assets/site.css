@@ -1151,3 +1151,4 @@ h1, .hr-h, h2.big, .wl-title{line-height:1.03 !important;}
 h3{font-family:'Space Grotesk', Inter, sans-serif !important; letter-spacing:-0.015em !important;}
 /* White label numbers: brand orange, a little smaller */
 .wl-num{color:#FF7A2E !important; font-size:34px !important;}
+h2 .accent{color:#FF7A2E;}
