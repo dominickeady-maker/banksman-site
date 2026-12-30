@@ -8,6 +8,17 @@ import ComingSoon from '../components/ComingSoon.astro';
 import ComingSoonSection from '../components/ComingSoonSection.astro';
 import { SITE } from '../site';
 import { FAQ } from '../data/faq';
+import { TRADES } from '../data/trades';
+
+// "Pick your trade" under the hero: five trades with a line each, the rest as links underneath.
+const PICK_TRADES = [
+  { slug: 'bricklayers', name: 'Bricklayers', line: 'Plot photos, daywork and price work, and who is on which plot.', icon: '<rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="M3 9.7h18M3 14.3h18M9 5v4.7M15 9.7v4.6M9 14.3V19"/>' },
+  { slug: 'groundworkers', name: 'Groundworkers', line: 'Material requests, photo proof of every trench and RAMS sign offs.', icon: '<path d="M3 20h18"/><path d="M6 20V9l6-5 6 5v11"/><path d="M10 20v-5h4v5"/>' },
+  { slug: 'roofers', name: 'Roofers', line: 'Progress photos, RAMS sign offs and every delivery tracked.', icon: '<path d="M2 12 12 4l10 8"/><path d="M5 10v10h14V10"/>' },
+  { slug: 'electricians', name: 'Electricians', line: 'Current drawings on every phone, first and second fix tasks with photos.', icon: '<path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z"/>' },
+  { slug: 'plumbers', name: 'Plumbers', line: 'Photo proof of pipework, material requests and timesheets.', icon: '<path d="M4 4h6v6H4zM14 14h6v6h-6z"/><path d="M10 7h4a3 3 0 0 1 3 3v4"/>' },
+];
+const OTHER_TRADES = TRADES.filter((t) => !PICK_TRADES.map((p) => p.slug).includes(t.slug));
 import '../styles/pages.css';
 
 // Features section: names and descriptions come from src/data/features.ts, so edit them there.
@@ -99,67 +110,71 @@ const schema = [{
   description={"Built on West Yorkshire sites, not in a tech office. Hours, tasks, quotes, drawings and site sign in, in one app your whole team will use. Try the live demo, no card."}
   schema={schema}
 >
-<!-- ================= HERO ================= -->
-  <section class="fx-hero">
-    <div class="wrap fx-hero-grid">
-      <div>
-        <!-- Rotating headline: changes every 7 seconds, waits while the mouse is over it, swipes on a phone, stays still with
-             reduced motion. The first headline is the page's h1. Script at the bottom of this section. -->
-        <div class="hr-rot" id="hr-rot">
-          <div class="hr-slide on"><h1 class="hr-h">It's not just sign ins and timesheets. <span>It's your whole week sorted before Friday.</span></h1><p class="lede">Track who's on site, approve daywork and price work, and spot missing RAMS sign-offs in one view.</p></div>
-          <div class="hr-slide" aria-hidden="true"><p class="hr-h">It's not just quick quotes. <span>It's hours, tasks, sign ins and pay runs in one place.</span></p><p class="lede">Snap the job, talk through it on site, and keep the rest of the build moving from the same app.</p></div>
-          <div class="hr-slide" aria-hidden="true"><p class="hr-h">Not just site chat. Not just timesheets. <span>Every job, straight.</span></p><p class="lede">Keep site talk off personal WhatsApp and tie hours, photos, drawings and deliveries to the plot that matters.</p></div>
-          <div class="hr-slide" aria-hidden="true"><p class="hr-h">It's not just health and safety. <span>It's proof on your phone when someone asks.</span></p><p class="lede">RAMS, COSHH, inductions and stamped site photos right there, without chasing paperwork or guessing who signed what.</p></div>
-          <div class="hr-slide" aria-hidden="true"><p class="hr-h">It's not just material orders. <span>It's fewer “did anyone order the blocks?” calls.</span></p><p class="lede">Request, approve, track deliveries and check current drawings on every phone before your team stands around waiting.</p></div>
-          <div class="hr-slide" aria-hidden="true"><p class="hr-h">It's not just pay runs. <span>It's approved hours turning straight into clear numbers.</span></p><p class="lede">Daywork and price work come together per person, per week, ready to export before payday hits.</p></div>
-          <div class="hr-slide" aria-hidden="true"><p class="hr-h">It's not just site sign in. <span>It's making sure everyone is covered if anything happens.</span></p><p class="lede">QR and tap sign ins, flagged off-site check-ins, and a clear roll call across every job.</p></div>
-          <div class="hr-slide" aria-hidden="true"><p class="hr-h">It's not just photo evidence. <span>It's every shot stamped with the job and time.</span></p><p class="lede">Know when it was uploaded, which site and task it belongs to, and who took it, for inspectors, clients and the team.</p></div>
+<!-- ================= HERO =================
+     One plain headline, a real Cornerstone site photo with the live demo phone, then a trade picker with Dom underneath and two photo and app blocks. -->
+  <section class="fx-hero hm-hero">
+    <div class="wrap">
+      <div class="hm-grid">
+        <div>
+          <h1>Site control for UK builders. <span>Quotes, sign ins and pay runs in one app.</span></h1>
+          <p class="hm-sub">Built by a working bricklayer to replace WhatsApp chaos, clipboards and Friday spreadsheet guesswork.</p>
+          <div class="hm-ctas">
+            <a class="btn btn-primary" href="#demo">Test the live demo</a>
+            <div class="hm-trial"><a class="btn btn-ghost" href="#pricing">14-day free trial</a><small>Card at sign up, nothing taken for 14 days</small></div>
+          </div>
+          <ul class="hm-proof"><li><i></i>Runs every Cornerstone job</li><li><i></i>14-day free trial</li><li><i></i>Demo needs no card</li></ul>
         </div>
-        <div class="fx-ctas">
-          <a class="btn btn-primary" href="#demo">Test the live demo</a>
-          <a class="btn btn-ghost" href="#pricing">14-day free trial</a>
+        <div class="hm-art">
+          <div class="hm-photo"><img src="/assets/case-studies/cornerstone/multi-plot-development.webp" alt="A multi plot development by Cornerstone Developments, run on Banksman" width="1200" height="900" decoding="async" fetchpriority="high"></div>
+          <div class="fx-phone"><img src="/assets/app/demo-m-today.webp" alt="Banksman on a phone: the Today screen with Approve and Review buttons" width="575" height="1174" decoding="async"></div>
+          <div class="hm-chip hm-c1" aria-hidden="true"><span class="hm-dot" style="background:#22c55e"></span><span><b>5 of 6 on site</b><small>Signed in this morning</small></span></div>
+          <div class="hm-chip hm-c2" aria-hidden="true"><span class="hm-dot" style="background:#FF7A2E"></span><span><b>35 timesheets to approve</b><small>205 hrs from 6 people</small></span></div>
         </div>
-        <ul class="fx-ticks">
-          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Four fields and you're straight into the real app, no card, ever</li>
-          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Light and dark mode, on any phone or computer</li>
-          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Speak to Dom or Matt: real people, no bots or call centres</li>
-        </ul>
-      </div>
-      <!-- Screenshots from the live demo (app.banksman.app/?demo=manager). Files in public/assets/app/demo-*.webp -->
-      <div class="fx-shots">
-        <div class="fx-frame"><div class="fx-bar"><i></i><i></i><i></i><span>app.banksman.app</span></div><img class="lt" src="/assets/app/demo-today-light.webp" alt="Banksman Today screen: who's on site, timesheets to approve, deliveries and quotes" width="2232" height="1312" loading="lazy" decoding="async"><img class="dk" src="/assets/app/demo-today-dark.webp" alt="Banksman Today screen in dark mode" width="2232" height="1312" loading="lazy" decoding="async"></div>
-        <div class="fx-phone"><img src="/assets/app/demo-m-today.webp" alt="Banksman on a phone: the Today screen with Approve and Review buttons" width="575" height="1174" decoding="async"></div>
       </div>
     </div>
   </section>
-  <script>
-    {
-      const rot = document.getElementById('hr-rot');
-      const slides = rot ? [...rot.children] as HTMLElement[] : [];
-      let cur = 0, hover = false;
-      const fit = () => rot && rot.style.setProperty('--h', slides[cur].offsetHeight + 'px');
-      const show = (i: number) => {
-        cur = (i + slides.length) % slides.length;
-        slides.forEach((s, n) => { s.classList.toggle('on', n === cur); s.setAttribute('aria-hidden', String(n !== cur)); });
-        fit();
-      };
-      if (rot && slides.length > 1) {
-        rot.classList.add('ready');
-        rot.addEventListener('mouseenter', () => (hover = true));
-        rot.addEventListener('mouseleave', () => (hover = false));
-        // Swipe left or right on a phone to move between headlines; the timer restarts after a swipe.
-        let timer = 0, sx = 0, sy = 0;
-        const auto = () => { clearInterval(timer); if (!matchMedia('(prefers-reduced-motion: reduce)').matches) timer = window.setInterval(() => { if (!hover && !document.hidden) show(cur + 1); }, 7000); };
-        rot.addEventListener('touchstart', (e) => { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
-        rot.addEventListener('touchend', (e) => {
-          const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
-          if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.5) { show(cur + (dx < 0 ? 1 : -1)); auto(); }
-        }, { passive: true });
-        auto();
-        fit(); addEventListener('resize', fit); document.fonts?.ready.then(fit);
-      }
-    }
-  </script>
+
+  <!-- ================= PICK YOUR TRADE ================= -->
+  <section class="hm-trades" id="trades">
+    <div class="wrap">
+      <h2>Pick your trade</h2>
+      <p class="hm-tlead">See how Banksman fits the way your team already works.</p>
+      <div class="hm-tgrid">
+        {PICK_TRADES.map((t) => (
+          <a class="hm-t" href={`/for-${t.slug}/`}>
+            <span class="hm-ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={t.icon} /></span>
+            <b>{t.name}</b><span class="hm-tl">{t.line}</span><em>See how →</em>
+          </a>
+        ))}
+      </div>
+      <p class="hm-more">Also for {OTHER_TRADES.map((t, i) => (<>{i > 0 && (i === OTHER_TRADES.length - 1 ? ' and ' : ', ')}<a href={`/for-${t.slug}/`}>{t.name.toLowerCase()}</a></>))}.</p>
+      <div class="hm-founder">
+        <span class="hm-av" aria-hidden="true">DK</span>
+        <p><b>Dom Keady, bricklayer, West Yorkshire.</b> “I got sick of running my own sites on WhatsApp and a biro.”</p>
+        <a href="/meet-the-team/">Meet the team →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PHOTO AND APP BLOCKS ================= -->
+  <section class="hm-blocks">
+    <div class="wrap">
+      <div class="hm-b">
+        <div class="hm-fs">
+          <div class="hm-fp"><img src="/assets/app/qq-photo-knock-through.webp" alt="A knock through job with props in" width="575" height="1244" loading="lazy" decoding="async" style="object-position:center 40%"></div>
+          <div class="hm-card"><img src="/assets/app/demo-qq-pricecard.webp" alt="Quick quote price: £5,521.64, subject to survey" width="1112" height="340" loading="lazy" decoding="async"></div>
+        </div>
+        <div><h3>Photo and a voice note in. A priced quote out.</h3><p>Snap the knock through, say the job, and Banksman QS drafts the quote in under five minutes. Every price is subject to survey.</p></div>
+      </div>
+      <div class="hm-b">
+        <div class="hm-fs">
+          <div class="hm-fp"><img src="/assets/case-studies/cornerstone/commercial-site-telehandler.webp" alt="A Cornerstone commercial site with a telehandler" width="1200" height="900" loading="lazy" decoding="async"></div>
+          <div class="fx-phone"><img src="/assets/app/demo-m-signin-light.webp" alt="Who's on site in Banksman, with the fire roll call button" width="575" height="1244" loading="lazy" decoding="async"></div>
+        </div>
+        <div><h3>Scan in at the gate. One clear roll call if the alarm goes.</h3><p>QR and tap sign ins on every site, so you always know who is on site and can account for everyone in a fire.</p></div>
+      </div>
+    </div>
+  </section>
 
 <!-- ================= FEATURE SCROLL: text scrolls, the screenshot stays put and swaps ================= -->
   <!-- Screenshots: live demo (app.banksman.app/?demo=manager), public/assets/app/demo-*.webp.
