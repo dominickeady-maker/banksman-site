@@ -1279,3 +1279,11 @@ body::before, html body::before{
     var(--hexbg2, none) !important;
   background-size:auto, auto, auto, 56px 100px !important;
 }
+
+/* Feature explorer: Your branding tab */
+.fe-brandvis{position:relative;aspect-ratio:16/11;}
+.fe-brandvis .fx-phone{position:absolute;font-size:14px !important;animation:none;}
+.fe-bp1{left:14%;top:6%;transform:rotate(-7deg);z-index:1;}
+.fe-bp2{right:14%;top:2%;transform:rotate(4deg);z-index:2;}
+.fe-bf1{left:4%;top:62%;} .fe-bf2{right:4%;bottom:6%;}
+@media (max-width:900px){ .fe-brandvis{aspect-ratio:auto;height:300px;} .fe-brandvis .fx-phone{font-size:9.5px !important;} .fe-bp1{left:6%;} .fe-bp2{right:6%;} .fe-bf1{left:0;top:72%;} .fe-bf2{right:0;bottom:-4px;} }
