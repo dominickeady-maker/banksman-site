@@ -28,6 +28,19 @@
 # Search Console and other tools often ask for /sitemap.xml. Serve the sitemap index there
 # directly (a 200 rewrite, not a redirect): Google often reports a redirected sitemap as
 # "Couldn't fetch".
+# The white label add-on was retired: branding is included on every plan.
+[[redirects]]
+  from = "/white-label/*"
+  to = "/#pricing"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/white-label"
+  to = "/#pricing"
+  status = 301
+  force = true
+
 [[redirects]]
   from = "/sitemap.xml"
   to = "/sitemap-index.xml"

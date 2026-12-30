@@ -61,7 +61,7 @@ const included: { icon: string; name: string }[] = [
 ];
 
 
-const featureList = ['Banksman QS Quick quote: priced starting quotes from photos and a voice note, subject to survey', 'Pay runs from approved daywork and price work', 'Tasks with photo proof', 'Daywork and price work timesheets', 'Material requests and delivery tracking', 'Drawings labelled by version', 'Site photo library', 'Site group chats and direct messages', 'Health and safety documents with sign-off', 'QR site sign-in and fire roll call', 'Accident and near-miss reports', 'Manager dashboard', 'Push notifications', 'Your logo and colours'];
+const featureList = ['Banksman QS Quick quote: priced starting quotes from photos and a voice note, subject to survey', 'Pay runs from approved daywork and price work', 'Tasks with photo proof', 'Daywork and price work timesheets', 'Material requests and delivery tracking', 'Drawings labelled by version', 'Site photo library', 'Site group chats and direct messages', 'Health and safety documents with sign-off', 'QR site sign-in and fire roll call', 'Accident and near-miss reports', 'Manager dashboard', 'Push notifications', 'Your logo, app icon and colours on every plan'];
 const priceSpec = (price: string, unit?: string) => ({ '@type': unit ? 'UnitPriceSpecification' : 'PriceSpecification', price, priceCurrency: 'GBP', ...(unit ? { unitText: unit } : {}) });
 const offer = (name: string, price: string, desc: string, unit?: string) => ({ '@type': 'Offer', name, description: desc, price, priceCurrency: 'GBP', url: 'https://banksman.app/#pricing', availability: 'https://schema.org/InStock', priceSpecification: priceSpec(price, unit) });
 
@@ -93,7 +93,6 @@ const schema = [{
         offer('Starter', '89', 'Up to 10 users. Every feature.', 'MONTH'),
         offer('Growth', '149', 'Up to 20 users. Every feature, priority support.', 'MONTH'),
         offer('Enterprise', '299', 'Up to 75 users. Every feature, priority support.', 'MONTH'),
-        offer('White label add-on', '999', 'One-off. Three 1-on-1 calls, exclusive features and a fully customised app, on top of any plan.'),
       ],
     },
     { '@type': 'WebSite', '@id': 'https://banksman.app/#website', name: 'Banksman', url: 'https://banksman.app/', inLanguage: 'en-GB', publisher: { '@id': 'https://banksman.app/#organization' } },
@@ -115,8 +114,8 @@ const schema = [{
     <div class="wrap">
       <div class="hm-grid">
         <div>
-          <h1>Site control for UK builders. <span>Quotes, sign ins and pay runs in one app.</span></h1>
-          <p class="hm-sub">Built by a working bricklayer to replace WhatsApp chaos, clipboards and Friday spreadsheet guesswork.</p>
+          <h1>Site control for UK builders. <span>From the workers to the manager, to the office.</span></h1>
+          <p class="hm-sub">Cut out the missed calls, cut out the WhatsApp messages, cut out the headache.</p>
           <div class="hm-ctas">
             <a class="btn btn-primary" href="#demo">Free demo</a>
             <a class="btn btn-ghost" href="#pricing">14-day free trial</a>
@@ -282,6 +281,7 @@ const schema = [{
   <section id="pricing">
     <div class="wrap">
       <h2 class="big">Test it properly for 14 days free.<br> <span class="accent">Keep it if it earns its keep.</span></h2>
+      <p class="pr-strap">Fully developed app without a corporation price tag.</p>
       <div class="price-grid price-grid-3">
         <div class="quote">
           <div class="quote-head">
@@ -334,6 +334,12 @@ const schema = [{
         </div>
       </div>
 
+      <div class="pr-brand">
+        <img src="/assets/app/wl-hargreaves-light.webp" alt="Banksman in a builder's own logo and colours on a phone" width="575" height="1244" loading="lazy" decoding="async">
+        <div><p class="pr-brand-h">Your logo, your colours.</p><p>Completely personalised, completely yours. Included in the standard price.</p></div>
+        <span class="pr-sw" aria-hidden="true"><i style="background:#1D4ED8"></i><i style="background:#0F172A"></i><i style="background:#FF7A2E"></i></span>
+      </div>
+
       <div class="plan-includes" id="features">
         <div class="mono">Every plan includes</div>
         <ul class="inc-grid">
@@ -361,57 +367,6 @@ const schema = [{
 
   <!-- ================= COMING SOON ================= -->
   <ComingSoonSection />
-
-  <!-- ================= WHITE LABEL ================= -->
-  <section class="whitelabel" id="white-label">
-    <div class="wrap">
-      <div class="wl-hero">
-        <div class="wl-copy">
-          <h2 class="wl-title">Make it yours.<br><span>Exclusive Features &amp;<br>Customisation</span></h2>
-          <p class="wl-lede">Put your own app in front of your clients and your workforce. We don't just swap the logo, we sit down with you, learn how you run your jobs, and build the app around your business.</p>
-          <div class="wl-price-row">
-            <div class="wl-price">£999<span>one-off</span></div>
-            <div class="wl-price-plus">+ your monthly plan<br><small>Starter £89 · Growth £149 · Enterprise £299</small></div>
-          </div>
-          <div class="hero-ctas">
-            <!-- Stripe Payment Link (£999 one-off). After payment it should redirect to /purchase-complete/?plan=white-label -->
-            <a class="btn btn-primary" href="https://buy.stripe.com/7sY7sE4sIbez4Rq2Dl5sA08">Get your own app →</a>
-            <a class="btn btn-ghost" href="/contact/">Request a call</a>
-          </div>
-        </div>
-
-        <!-- The real app wearing a made up customer's brand (Hargreaves Build Co): live demo screenshots with
-             their colours and logo applied. Decorative. Files: public/assets/app/wl-hargreaves-*.webp -->
-        <div class="wl-visual" aria-hidden="true">
-          <div class="wl-phone wl-shot wl-back"><div class="phone-island"></div><img src="/assets/app/wl-hargreaves-light.webp" alt="" width="575" height="1244" loading="lazy" decoding="async"></div>
-          <div class="wl-phone wl-shot"><div class="phone-island"></div><img src="/assets/app/wl-hargreaves-dark.webp" alt="" width="575" height="1244" loading="lazy" decoding="async"></div>
-          <div class="wl-float wl-float-a"><span class="wl-swatch"></span><span class="wl-swatch s2"></span><span class="wl-swatch s3"></span><em>Your colours</em></div>
-          <div class="wl-float wl-float-b"><b>yourcompany</b>.app</div>
-        </div>
-      </div>
-
-      <div class="wl-how">
-        <div class="wl-how-title mono">What you get</div>
-        <ol class="wl-steps">
-          <li>
-            <div class="wl-num">01</div>
-            <h3>Three 1-on-1 calls with Dom &amp; Matt</h3>
-            <p>Time with the people who build Banksman, to get under the skin of your business, your sites and the problems you want solved.</p>
-          </li>
-          <li>
-            <div class="wl-num">02</div>
-            <h3>Exclusive features, built for you</h3>
-            <p>We design and build features that fix your pain points. Yours alone, not a setting everyone else has.</p>
-          </li>
-          <li>
-            <div class="wl-num">03</div>
-            <h3>A fully customised app</h3>
-            <p>Your logo, your colours, your app icon, your name. Completely unique to you and your business.</p>
-          </li>
-        </ol>
-      </div>
-    </div>
-  </section>
 
   <!-- ================= FAQ ================= -->
   <section id="faq" class="home-faq">

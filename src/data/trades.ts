@@ -347,7 +347,7 @@ export const TRADES: Trade[] = [
       { q: 'How can subcontractors back up an application for payment?', a: 'Keep dated photos of completed work against each site and task, plus approved hours per site. Banksman stamps every photo with the upload time from our server, the site, the task and who took it, so the evidence for each application is in one place.' },
       { q: 'Can I track hours across several main contractors?', a: 'Yes. Hours or price work are logged per site and grouped by week ending, so you can see and export each job separately, then archive them once paid.' },
       { q: 'Does Banksman do CIS invoices?', a: 'Not yet. CIS worker invoices built from approved timesheets are being built and are marked "Coming soon". In the meantime, the free CIS calculator on this site works out the deduction.' },
-      { q: 'Can my company’s branding go on the app?', a: 'Yes. Upload your logo and app icon and pick your colours in the settings, so your team and the main contractor see your name. For a fully bespoke version, there is the white label add-on.' },
+      { q: 'Can my company’s branding go on the app?', a: 'Yes. Upload your logo and app icon and pick your colours in the settings, so your team and the main contractor see your name. It is included on every plan, at no extra cost.' },
       { q: 'Can my operatives sign in and out of each site?', a: 'Yes. Put a QR poster at the entrance and the team scans in and out with their phone. You can set a radius for each site so sign-ins from further away get flagged, and the dashboard shows a live roll call of who is on site, including for a fire evacuation. Location is checked at sign-in only, never tracked.' },
       { q: 'Can I keep RAMS signed for every site?', a: 'Yes. Upload RAMS, inductions and method statements; each operative reads and signs on the phone, and you can see who has signed which revision for each site. Check your own legal duties with your H&S adviser.' },
       { q: 'How do I show a main contractor that work was done on time?', a: 'Set the work as tasks and have the team tick each one off with a photo. Every photo is stamped with the upload time from our server, the site, the task and who took it, so the dates are not just your word.' },
@@ -398,7 +398,7 @@ export const TRADES: Trade[] = [
       { q: 'Can fitters log their hours per job?', a: 'Yes. Fitters log hours per job on the day; the manager approves or queries them, and the week exports to CSV for wages.' },
       { q: 'Can the workshop and the fitters message about a job?', a: 'Yes. Every job gets its own group chat, plus direct messages, so questions about a cut-out or a delivery stay with the job instead of in personal phone chats.' },
       { q: 'Do fitters need to download an app?', a: 'No. Banksman runs in the phone’s web browser and can be added to the home screen, so it opens like any other app without an app store. You invite the team by email and they log in on their own phone.' },
-      { q: 'Can I put my company logo on the app?', a: 'Yes. Upload your logo and app icon and pick your colours in the settings, with a readability check as you go, so your fitters see your name. For a fully bespoke app there is the white label add-on, a one-off £999.' },
+      { q: 'Can I put my company logo on the app?', a: 'Yes. Upload your logo and app icon and pick your colours in the settings, with a readability check as you go, so your fitters see your name. It is included on every plan, at no extra cost.' },
     ],
   },
   {
