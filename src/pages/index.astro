@@ -110,7 +110,7 @@ const schema = [{
   schema={schema}
 >
 <!-- ================= HERO =================
-     One plain headline, a real Cornerstone site photo with the live demo phone, then a trade picker with Dom underneath, the Quick quote and sign in pair, and the feature explorer. -->
+     One plain headline, looping site footage with the live demo phone, then a trade picker with Dom underneath, the Quick quote and sign in pair, and the feature explorer. -->
   <section class="fx-hero hm-hero">
     <div class="wrap">
       <div class="hm-grid">
@@ -125,7 +125,11 @@ const schema = [{
           <ul class="hm-proof"><li><i></i>Runs every Cornerstone job</li><li><i></i>Demo needs no card</li><li><i></i>No app store download needed</li></ul>
         </div>
         <div class="hm-art">
-          <div class="hm-photo"><img src="/assets/case-studies/cornerstone/multi-plot-development.webp" alt="A multi plot development by Cornerstone Developments, run on Banksman" width="1200" height="900" decoding="async" fetchpriority="high"></div>
+          <div class="hm-photo">
+            <!-- Royalty free site footage, muted and looping; the poster shows while it loads and for reduced motion. -->
+            <video id="hm-vid" autoplay muted loop playsinline preload="metadata" poster="/assets/video/hero-site-poster.webp" aria-label="A UK housing site seen from the scaffold"><source src="/assets/video/hero-site.mp4" type="video/mp4"></video>
+            <button class="hm-vbtn" id="hm-vbtn" type="button" aria-label="Pause the video"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-pause" d="M8 5v14M16 5v14"/><path class="i-play" d="M7 5l12 7-12 7z"/></svg></button>
+          </div>
           <div class="fx-phone"><img src="/assets/app/demo-m-today.webp" alt="Banksman on a phone: the Today screen with Approve and Review buttons" width="575" height="1174" decoding="async"></div>
           <div class="hm-chip hm-c1" aria-hidden="true"><span class="hm-dot" style="background:#22c55e"></span><span><b>5 of 6 on site</b><small>Signed in this morning</small></span></div>
           <div class="hm-chip hm-c2" aria-hidden="true"><span class="hm-dot" style="background:#FF7A2E"></span><span><b>35 timesheets to approve</b><small>205 hrs from 6 people</small></span></div>
@@ -133,6 +137,18 @@ const schema = [{
       </div>
     </div>
   </section>
+
+  <script>
+    {
+      const v = document.getElementById('hm-vid') as HTMLVideoElement | null, b = document.getElementById('hm-vbtn');
+      if (v && b) {
+        const set = (paused: boolean) => { b.classList.toggle('paused', paused); b.setAttribute('aria-label', paused ? 'Play the video' : 'Pause the video'); };
+        // Reduced motion: keep the still poster.
+        if (matchMedia('(prefers-reduced-motion: reduce)').matches) { v.removeAttribute('autoplay'); v.pause(); set(true); }
+        b.addEventListener('click', () => { if (v.paused) { v.play(); set(false); } else { v.pause(); set(true); } });
+      }
+    }
+  </script>
 
   <!-- ================= PICK YOUR TRADE ================= -->
   <section class="hm-trades" id="trades">
