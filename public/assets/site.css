@@ -1256,3 +1256,4 @@ h2 .accent{color:#FF7A2E;}
 .hm-vbtn:focus-visible{outline:3px solid #FF7A2E;outline-offset:2px;}
 .hm-proof{display:grid;grid-template-columns:repeat(2,max-content);gap:10px 26px;}
 @media (max-width:600px){ .hm-proof{grid-template-columns:1fr;} }
+.fe-name{margin:0 0 10px;font:700 clamp(24px,2.4vw,32px)/1.05 'Space Grotesk',Inter,sans-serif;letter-spacing:-.025em;color:#FF7A2E;}

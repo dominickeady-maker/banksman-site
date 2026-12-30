@@ -6,6 +6,7 @@ Banksman keeps a building firm's tasks, timesheets, material requests, drawings,
 
 ## Features
 
+- Banksman QS Quick quote: take up to 10 photos on site and talk through the job; Quick quote picks out each part, shows where it got it from and prices it from your own rates. A starting price in under 5 minutes, subject to survey.
 - Tasks with photo proof: the manager sets tasks per site; workers tick them off and add a photo.
 - Timesheets: daywork or price work per site or plot, approved or queried by the manager, CSV export.
 - Material requests: requested, approved, ordered, dispatched and delivered, with supplier, order reference and a delivery photo.
