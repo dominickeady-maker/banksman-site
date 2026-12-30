@@ -1254,3 +1254,5 @@ h2 .accent{color:#FF7A2E;}
 .hm-vbtn svg{width:16px;height:16px;fill:none;stroke:#fff;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;}
 .hm-vbtn .i-play{display:none;fill:#fff;stroke-width:1.5;} .hm-vbtn.paused .i-play{display:block;} .hm-vbtn.paused .i-pause{display:none;}
 .hm-vbtn:focus-visible{outline:3px solid #FF7A2E;outline-offset:2px;}
+.hm-proof{display:grid;grid-template-columns:repeat(2,max-content);gap:10px 26px;}
+@media (max-width:600px){ .hm-proof{grid-template-columns:1fr;} }
