@@ -1,5 +1,4 @@
 ---
-import CustomerQuotes from '../components/CustomerQuotes.astro';
 import EmailCheck from '../components/EmailCheck.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import SpamGuard from '../components/SpamGuard.astro';
@@ -111,7 +110,7 @@ const schema = [{
   schema={schema}
 >
 <!-- ================= HERO =================
-     One plain headline, a real Cornerstone site photo with the live demo phone, then a trade picker with Dom underneath and two photo and app blocks. -->
+     One plain headline, a real Cornerstone site photo with the live demo phone, then a trade picker with Dom underneath, the Quick quote and sign in pair, and the feature explorer. -->
   <section class="fx-hero hm-hero">
     <div class="wrap">
       <div class="hm-grid">
@@ -119,10 +118,11 @@ const schema = [{
           <h1>Site control for UK builders. <span>Quotes, sign ins and pay runs in one app.</span></h1>
           <p class="hm-sub">Built by a working bricklayer to replace WhatsApp chaos, clipboards and Friday spreadsheet guesswork.</p>
           <div class="hm-ctas">
-            <a class="btn btn-primary" href="#demo">Test the live demo</a>
-            <div class="hm-trial"><a class="btn btn-ghost" href="#pricing">14-day free trial</a><small>Card at sign up, nothing taken for 14 days</small></div>
+            <a class="btn btn-primary" href="#demo">Try the live demo (no card)</a>
+            <a class="btn btn-ghost" href="#pricing">Start 14-day free trial</a>
           </div>
-          <ul class="hm-proof"><li><i></i>Runs every Cornerstone job</li><li><i></i>14-day free trial</li><li><i></i>Demo needs no card</li></ul>
+          <p class="v2-reassure">Nothing charged for 14 days. Stripe emails you a reminder before the trial ends, and you can cancel any time before then.</p>
+          <ul class="hm-proof"><li><i></i>Runs every Cornerstone job</li><li><i></i>Demo needs no card</li><li><i></i>No app store download needed</li></ul>
         </div>
         <div class="hm-art">
           <div class="hm-photo"><img src="/assets/case-studies/cornerstone/multi-plot-development.webp" alt="A multi plot development by Cornerstone Developments, run on Banksman" width="1200" height="900" decoding="async" fetchpriority="high"></div>
@@ -156,151 +156,53 @@ const schema = [{
     </div>
   </section>
 
-  <!-- ================= PHOTO AND APP BLOCKS ================= -->
-  <section class="hm-blocks">
-    <div class="wrap">
-      <div class="hm-b">
-        <div class="hm-fs">
-          <div class="hm-fp"><img src="/assets/app/qq-photo-knock-through.webp" alt="A knock through job with props in" width="575" height="1244" loading="lazy" decoding="async" style="object-position:center 40%"></div>
-          <div class="hm-card"><img src="/assets/app/demo-qq-pricecard.webp" alt="Quick quote price: £5,521.64, subject to survey" width="1112" height="340" loading="lazy" decoding="async"></div>
+  <!-- ================= CORE VALUE: Quick quote and site sign in ================= -->
+  <section class="v2-core">
+    <div class="wrap v2-pair">
+      <article class="v2-c">
+        <div class="v2-vis">
+          <div class="v2-ph"><img src="/assets/app/qq-photo-knock-through.webp" alt="" style="object-position:center 40%"></div>
+          <div class="v2-card"><img src="/assets/app/demo-qq-pricecard.webp" alt="Quick quote price: £5,521.64, subject to survey"></div>
         </div>
-        <div><h3>Photo and a voice note in. A priced quote out.</h3><p>Snap the knock through, say the job, and Banksman QS drafts the quote in under five minutes. Every price is subject to survey.</p></div>
-      </div>
-      <div class="hm-b">
-        <div class="hm-fs">
-          <div class="hm-fp"><img src="/assets/case-studies/cornerstone/commercial-site-telehandler.webp" alt="A Cornerstone commercial site with a telehandler" width="1200" height="900" loading="lazy" decoding="async"></div>
-          <div class="fx-phone"><img src="/assets/app/demo-m-signin-light.webp" alt="Who's on site in Banksman, with the fire roll call button" width="575" height="1244" loading="lazy" decoding="async"></div>
+        <h3>Quote from the van before you leave the drive.</h3>
+        <p>Snap the knock through, talk through the job like you would to a mate, and get a priced draft from your own rates in minutes. Subject to survey.</p>
+        <div class="v2-vs"><div><b>Old way</b>Sunday night in Word or Excel.</div><div class="new"><b>Banksman QS</b>A 30 second voice note on site, then a £5,521.64 draft ready to check.</div></div>
+        <a class="v2-link" href="#demo">Try Quick Quote in the live demo →</a>
+      </article>
+      <article class="v2-c">
+        <div class="v2-vis">
+          <div class="v2-ph"><img src="/assets/case-studies/cornerstone/commercial-site-telehandler.webp" alt=""></div>
+          <div class="fx-phone"><img src="/assets/app/demo-m-signin-light.webp" alt="Who's on site, with sign in times and the fire roll call button"></div>
+          <div class="v2-chip" style="left:14px;top:14px"><span style="background:#22c55e"></span><b>5 signed in</b></div>
+          <div class="v2-chip" style="left:14px;bottom:14px"><span style="background:#FF7A2E"></span><b>1 sign in flagged off site</b></div>
         </div>
-        <div><h3>Scan in at the gate. One clear roll call if the alarm goes.</h3><p>QR and tap sign ins on every site, so you always know who is on site and can account for everyone in a fire.</p></div>
-      </div>
+        <h3>Know who actually turned up, and when.</h3>
+        <p>QR sign in at the gate or one tap on their phone, with location checked at sign in and off site clock ins flagged. Includes a one tap fire roll call if the alarm goes.</p>
+        <a class="v2-link" href="#demo">See who's on site in the live demo →</a>
+      </article>
     </div>
   </section>
 
-<!-- ================= FEATURE SCROLL: text scrolls, the screenshot stays put and swaps ================= -->
-  <!-- Screenshots: live demo (app.banksman.app/?demo=manager), public/assets/app/demo-*.webp.
-       Quick quote photo: Unsplash (free Unsplash licence), public/assets/app/qq-photo-knock-through.webp -->
-  <section class="fx-features" id="how-it-works">
-    <div class="wrap fx-f-grid">
-      <div>
-        <article class="fx-step" id="f-today" data-step="0">
-          <span class="fx-num">Today</span>
-          <h3>Open the app and see who's on site, what needs signing off, and what's due next.</h3>
-          <p>Managers see who's on site, timesheets to approve, deliveries due and quotes waiting, with an Approve button right on each item. Your team gets one big Sign in button, their jobs and their hours.</p>
-          <ul><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Live headcount across every site</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Approve hours without opening another screen</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>"Needs your attention" puts the urgent stuff first</span></li></ul>
-          <a class="fx-link" href="#demo">See the Today view live →</a>
-          <div class="fx-mob" aria-hidden="true"><div class="fx-frame"><div class="fx-bar"><i></i><i></i><i></i><span>Today</span></div><img class="lt" src="/assets/app/demo-today-light.webp" alt="Banksman Today screen: who's on site, timesheets to approve, deliveries and quotes" width="2232" height="1312" loading="lazy" decoding="async"><img class="dk" src="/assets/app/demo-today-dark.webp" alt="Banksman Today screen in dark mode" width="2232" height="1312" loading="lazy" decoding="async"></div><div class="fx-phone"><img src="/assets/app/demo-m-today.webp" alt="The Today screen on a phone" width="575" height="1174" loading="lazy" decoding="async"></div></div>
-        </article>
-        <article class="fx-step" id="f-qs" data-step="1">
-          <span class="fx-num">Banksman QS Quick quote</span>
-          <h3>Talk through the job like you would on site. Get a priced starting quote in minutes.</h3>
-          <p>Take a photo on site and say it like you would to a mate: "knock through, about 3 metres, steel in, skip". Quick quote picks out each part, shows you where it got it from, asks one question if it needs to, and prices it from your own rates.</p>
-          <ul><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Up to 10 photos for context, straight from your phone camera</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>"From what you said" on every line, so you can check it</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>A starting price in under 5 minutes, subject to survey</span></li></ul>
-          <a class="fx-link" href="#demo">Try Quick Quote in the demo →</a>
-          <div class="fx-mob" aria-hidden="true"><div class="fx-frame"><div class="fx-bar"><i></i><i></i><i></i><span>Quick quote</span></div><img src="/assets/app/demo-qq-reading.webp" alt="Quick quote reading the job: load bearing wall, 3 m opening, provisional sum for the steel, make good both sides, 1 skip" width="800" height="500" loading="lazy" decoding="async"></div><div class="fx-phone fx-cam"><img src="/assets/app/qq-photo-knock-through.webp" alt="Taking a photo of a knock through job with props in, for a Banksman QS quick quote" width="575" height="1244" loading="lazy" decoding="async"><span class="cam-top"><b>Banksman QS</b> Photo 1 of 10</span><span class="cam-focus" aria-hidden="true"></span><span class="cam-say"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span>"Knock through, about 3 metres, steel in, skip"</span></span><span class="cam-bar"><i class="cam-thumb"></i><i class="cam-shutter"></i><i class="cam-flip"></i></span><span class="cam-flash" aria-hidden="true"></span></div><div class="fx-card fx-card-left"><img src="/assets/app/demo-qq-pricecard.webp" alt="Quick quote price: £5,521.64, subject to survey, valid 14 days" width="1112" height="340" loading="lazy" decoding="async"></div></div>
-        </article>
-        <article class="fx-step" id="f-signin" data-step="2">
-          <span class="fx-num">Site sign in</span>
-          <h3>Know who's on every site, and run a one tap fire roll call without a clipboard.</h3>
-          <p>Your team signs in with a QR poster at the gate or a tap on their phone, with the location checked only at that moment. You see who's on every site, and the fire roll call is one red button.</p>
-          <ul><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Sign in times for everyone, subbies included</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Sign ins from away from site get flagged for you</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Roll call per site or across all of them</span></li></ul>
-          <a class="fx-link" href="#demo">Test site sign in →</a>
-          <div class="fx-mob" aria-hidden="true"><div class="fx-frame"><div class="fx-bar"><i></i><i></i><i></i><span>Who's on site</span></div><img src="/assets/app/demo-signin-light.webp" alt="Who's on site, with the Fire roll call button and sign in times per site" width="800" height="500" loading="lazy" decoding="async"></div><div class="fx-phone"><img src="/assets/app/demo-m-signin-light.webp" alt="Who's on site and Fire roll call on a phone" width="575" height="1244" loading="lazy" decoding="async"></div></div>
-        </article>
-        <article class="fx-step" id="f-materials" data-step="3">
-          <span class="fx-num">Material orders</span>
-          <h3>Cut out "did anyone order the blocks?" with tracked requests and delivery photos.</h3>
-          <p>Your team requests what they need from site. You approve it and order it, and everyone can follow it from requested to approved, ordered, dispatched and delivered.</p>
-          <ul><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Request, Approve, Track</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Needed by dates, quantities and notes on every request</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Filter by site, export to CSV</span></li></ul>
-          <a class="fx-link" href="#demo">See material tracking live →</a>
-          <div class="fx-mob" aria-hidden="true"><div class="fx-frame"><div class="fx-bar"><i></i><i></i><i></i><span>Materials and orders</span></div><img src="/assets/app/demo-materials-light.webp" alt="Materials and orders: 2 requested, 6 approved, 3 ordered, 2 dispatched" width="800" height="500" loading="lazy" decoding="async"></div><div class="fx-phone"><img src="/assets/app/demo-m-materials.webp" alt="Materials and orders on a phone" width="575" height="1174" loading="lazy" decoding="async"></div></div>
-        </article>
-        <article class="fx-step" id="f-hs" data-step="4">
-          <span class="fx-num">Health and safety</span>
-          <h3>RAMS signed on the phone, with proof of who signed what.</h3>
-          <p>Put your RAMS, COSHH sheets and inductions on each site. Your team reads and signs them on their phone, and you see who's signed, who hasn't and who's on an out of date revision.</p>
-          <ul><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>A sign off grid for every document and every person</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Remind everyone outstanding in one tap</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Accidents and near misses logged with photos</span></li></ul>
-          <a class="fx-link" href="#demo">See health and safety in the demo →</a>
-          <div class="fx-mob" aria-hidden="true"><div class="fx-frame"><div class="fx-bar"><i></i><i></i><i></i><span>Health and safety</span></div><img src="/assets/app/demo-hs-signoffs.webp" alt="Health and safety sign offs: a grid of workers and documents showing who has signed and when" width="800" height="500" loading="lazy" decoding="async"></div><div class="fx-phone"><img src="/assets/app/demo-m-hs.webp" alt="Health and safety sign offs on a phone" width="575" height="1244" loading="lazy" decoding="async"></div></div>
-        </article>
-        <article class="fx-step" id="f-drawings" data-step="5">
-          <span class="fx-num">Drawings</span>
-          <h3>The right drawing on every phone, every time.</h3>
-          <p>Upload a drawing once and it's on every phone on that site, labelled by revision. When a new revision goes up, the old one drops out of the way, so nobody sets out from Rev A when you're on Rev C.</p>
-          <ul><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Always the current revision, sorted by site</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Open it on site or download it</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Architectural, structural and services in one place</span></li></ul>
-          <a class="fx-link" href="#demo">See drawings in the demo →</a>
-          <div class="fx-mob" aria-hidden="true"><div class="fx-frame"><div class="fx-bar"><i></i><i></i><i></i><span>Ground floor plan, Rev C</span></div><img src="/assets/app/demo-drawing-plan.webp" alt="A ground floor plan drawing open in Banksman, revision C" width="800" height="500" loading="lazy" decoding="async"></div><div class="fx-phone"><img src="/assets/app/demo-m-drawings.webp" alt="The drawings list on a phone, with revision letters" width="575" height="1244" loading="lazy" decoding="async"></div></div>
-        </article>
-        <article class="fx-step" id="f-messages" data-step="6">
-          <span class="fx-num">Messaging</span>
-          <h3>Site chat that stays about the site.</h3>
-          <p>Every site gets its own group chat, plus direct messages, so the job talk comes off personal WhatsApp. New starters see the history, and nobody is scrolling past family photos to find the delivery time.</p>
-          <ul><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>A group chat for every site, set up for you</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Direct messages to anyone in your team</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Send photos straight from site</span></li></ul>
-          <a class="fx-link" href="#demo">See messaging in the demo →</a>
-          <div class="fx-mob" aria-hidden="true"><div class="fx-frame"><div class="fx-bar"><i></i><i></i><i></i><span>Messages</span></div><img src="/assets/app/demo-messages.webp" alt="A site group chat in Banksman Messages" width="800" height="500" loading="lazy" decoding="async"></div><div class="fx-phone"><img src="/assets/app/demo-m-messages.webp" alt="A site group chat on a phone" width="575" height="1244" loading="lazy" decoding="async"></div></div>
-        </article>
-        <article class="fx-step" id="f-payments" data-step="7">
-          <span class="fx-num">Payments</span>
-          <h3>Pay runs that add themselves up.</h3>
-          <p>Approved day work and price work come together per person, per week. You see what you owe everyone before Friday, with day rates applied, and export it for payroll or your accountant.</p>
-          <ul><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Day work and price work added up per person</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Ready to pay status for every week</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Export to CSV in one click</span></li></ul>
-          <a class="fx-link" href="#demo">See pay runs in the demo →</a>
-          <div class="fx-mob" aria-hidden="true"><div class="fx-frame"><div class="fx-bar"><i></i><i></i><i></i><span>Pay runs</span></div><img src="/assets/app/demo-payruns.webp" alt="Pay runs: gross this week, day work, price work and a ready to pay line for each person" width="800" height="500" loading="lazy" decoding="async"></div><div class="fx-phone"><img src="/assets/app/demo-m-payruns.webp" alt="Pay runs on a phone" width="575" height="1244" loading="lazy" decoding="async"></div></div>
-        </article>
-      </div>
-      <div class="fx-sticky" aria-hidden="true">
-        <div class="fx-stage">
-          <div class="fx-dots"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
-          <div class="fx-frame" data-i="0"><div class="fx-bar"><i></i><i></i><i></i><span>Today</span></div><img class="lt" src="/assets/app/demo-today-light.webp" alt="Banksman Today screen: who's on site, timesheets to approve, deliveries and quotes" width="2232" height="1312" loading="lazy" decoding="async"><img class="dk" src="/assets/app/demo-today-dark.webp" alt="Banksman Today screen in dark mode" width="2232" height="1312" loading="lazy" decoding="async"></div>
-          <div data-i="0" class="fx-phone"><img src="/assets/app/demo-m-today.webp" alt="The Today screen on a phone" width="575" height="1174" loading="lazy" decoding="async"></div>
-          <div class="fx-frame" data-i="1"><div class="fx-bar"><i></i><i></i><i></i><span>Quick quote</span></div><img src="/assets/app/demo-qq-reading.webp" alt="Quick quote reading the job: load bearing wall, 3 m opening, provisional sum for the steel, make good both sides, 1 skip" width="800" height="500" loading="lazy" decoding="async"></div>
-          <div data-i="1" class="fx-phone fx-cam"><img src="/assets/app/qq-photo-knock-through.webp" alt="Taking a photo of a knock through job with props in, for a Banksman QS quick quote" width="575" height="1244" loading="lazy" decoding="async"><span class="cam-top"><b>Banksman QS</b> Photo 1 of 10</span><span class="cam-focus" aria-hidden="true"></span><span class="cam-say"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span>"Knock through, about 3 metres, steel in, skip"</span></span><span class="cam-bar"><i class="cam-thumb"></i><i class="cam-shutter"></i><i class="cam-flip"></i></span><span class="cam-flash" aria-hidden="true"></span></div><div data-i="1" class="fx-card fx-card-left"><img src="/assets/app/demo-qq-pricecard.webp" alt="Quick quote price: £5,521.64, subject to survey, valid 14 days" width="1112" height="340" loading="lazy" decoding="async"></div>
-          <div class="fx-frame" data-i="2"><div class="fx-bar"><i></i><i></i><i></i><span>Who's on site</span></div><img src="/assets/app/demo-signin-light.webp" alt="Who's on site, with the Fire roll call button and sign in times per site" width="800" height="500" loading="lazy" decoding="async"></div>
-          <div data-i="2" class="fx-phone"><img src="/assets/app/demo-m-signin-light.webp" alt="Who's on site and Fire roll call on a phone" width="575" height="1244" loading="lazy" decoding="async"></div>
-          <div class="fx-frame" data-i="3"><div class="fx-bar"><i></i><i></i><i></i><span>Materials and orders</span></div><img src="/assets/app/demo-materials-light.webp" alt="Materials and orders: 2 requested, 6 approved, 3 ordered, 2 dispatched" width="800" height="500" loading="lazy" decoding="async"></div>
-          <div data-i="3" class="fx-phone"><img src="/assets/app/demo-m-materials.webp" alt="Materials and orders on a phone" width="575" height="1174" loading="lazy" decoding="async"></div>
-          <div class="fx-frame" data-i="4"><div class="fx-bar"><i></i><i></i><i></i><span>Health and safety</span></div><img src="/assets/app/demo-hs-signoffs.webp" alt="Health and safety sign offs: a grid of workers and documents showing who has signed and when" width="800" height="500" loading="lazy" decoding="async"></div>
-          <div data-i="4" class="fx-phone"><img src="/assets/app/demo-m-hs.webp" alt="Health and safety sign offs on a phone" width="575" height="1244" loading="lazy" decoding="async"></div>
-          <div class="fx-frame" data-i="5"><div class="fx-bar"><i></i><i></i><i></i><span>Ground floor plan, Rev C</span></div><img src="/assets/app/demo-drawing-plan.webp" alt="A ground floor plan drawing open in Banksman, revision C" width="800" height="500" loading="lazy" decoding="async"></div>
-          <div data-i="5" class="fx-phone"><img src="/assets/app/demo-m-drawings.webp" alt="The drawings list on a phone, with revision letters" width="575" height="1244" loading="lazy" decoding="async"></div>
-          <div class="fx-frame" data-i="6"><div class="fx-bar"><i></i><i></i><i></i><span>Messages</span></div><img src="/assets/app/demo-messages.webp" alt="A site group chat in Banksman Messages" width="800" height="500" loading="lazy" decoding="async"></div>
-          <div data-i="6" class="fx-phone"><img src="/assets/app/demo-m-messages.webp" alt="A site group chat on a phone" width="575" height="1244" loading="lazy" decoding="async"></div>
-          <div class="fx-frame" data-i="7"><div class="fx-bar"><i></i><i></i><i></i><span>Pay runs</span></div><img src="/assets/app/demo-payruns.webp" alt="Pay runs: gross this week, day work, price work and a ready to pay line for each person" width="800" height="500" loading="lazy" decoding="async"></div>
-          <div data-i="7" class="fx-phone"><img src="/assets/app/demo-m-payruns.webp" alt="Pay runs on a phone" width="575" height="1244" loading="lazy" decoding="async"></div>
-        </div>
-      </div>
+<!-- ================= FEATURE EXPLORER: one screenshot at a time, picked from pills ================= -->
+  <section class="fe" id="how-it-works">
+    <div class="wrap">
+      <h2>Everything your sites need, <span class="accent">in one app.</span></h2>
+      <div class="fe-pills" role="tablist"><button class="fe-pill on" role="tab" aria-selected="true" data-i="0">Today</button><button class="fe-pill" role="tab" aria-selected="false" data-i="1">Quick quote</button><button class="fe-pill" role="tab" aria-selected="false" data-i="2">Site sign in</button><button class="fe-pill" role="tab" aria-selected="false" data-i="3">Material orders</button><button class="fe-pill" role="tab" aria-selected="false" data-i="4">Health and safety</button><button class="fe-pill" role="tab" aria-selected="false" data-i="5">Drawings</button><button class="fe-pill" role="tab" aria-selected="false" data-i="6">Messaging</button><button class="fe-pill" role="tab" aria-selected="false" data-i="7">Payments</button></div>
+      <div class="fe-panel on" role="tabpanel" data-i="0" id="f-today"><div class="fe-copy"><h3>Open the app and see who's on site, what needs signing off, and what's due next.</h3><ul><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Live headcount across every site</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Approve hours without opening another screen</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>"Needs your attention" puts the urgent stuff first</span></li></ul><a class="fx-link" href="#demo">See the Today view live →</a></div><div class="fe-vis"><div class="fx-mob"><div class="fx-frame"><div class="fx-bar"><i></i><i></i><i></i><span>Today</span></div><img class="lt" src="/assets/app/demo-today-light.webp" alt="Banksman Today screen: who's on site, timesheets to approve, deliveries and quotes" width="2232" height="1312" loading="lazy" decoding="async"><img class="dk" src="/assets/app/demo-today-dark.webp" alt="Banksman Today screen in dark mode" width="2232" height="1312" loading="lazy" decoding="async"></div><div class="fx-phone"><img src="/assets/app/demo-m-today.webp" alt="The Today screen on a phone" width="575" height="1174" loading="lazy" decoding="async"></div></div></div></div><div class="fe-panel" role="tabpanel" data-i="1" id="f-qs"><div class="fe-copy"><h3>Talk through the job like you would on site. Get a priced starting quote in minutes.</h3><ul><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Up to 10 photos for context, straight from your phone camera</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>"From what you said" on every line, so you can check it</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>A starting price in under 5 minutes, subject to survey</span></li></ul><a class="fx-link" href="#demo">Try Quick Quote in the demo →</a></div><div class="fe-vis"><div class="fx-mob"><div class="fx-frame"><div class="fx-bar"><i></i><i></i><i></i><span>Quick quote</span></div><img src="/assets/app/demo-qq-reading.webp" alt="Quick quote reading the job: load bearing wall, 3 m opening, provisional sum for the steel, make good both sides, 1 skip" width="800" height="500" loading="lazy" decoding="async"></div><div class="fx-phone fx-cam"><img src="/assets/app/qq-photo-knock-through.webp" alt="Taking a photo of a knock through job with props in, for a Banksman QS quick quote" width="575" height="1244" loading="lazy" decoding="async"><span class="cam-top"><b>Banksman QS</b> Photo 1 of 10</span><span class="cam-focus" aria-hidden="true"></span><span class="cam-say"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span>"Knock through, about 3 metres, steel in, skip"</span></span><span class="cam-bar"><i class="cam-thumb"></i><i class="cam-shutter"></i><i class="cam-flip"></i></span><span class="cam-flash" aria-hidden="true"></span></div><div class="fx-card fx-card-left"><img src="/assets/app/demo-qq-pricecard.webp" alt="Quick quote price: £5,521.64, subject to survey, valid 14 days" width="1112" height="340" loading="lazy" decoding="async"></div></div></div></div><div class="fe-panel" role="tabpanel" data-i="2" id="f-signin"><div class="fe-copy"><h3>Know who's on every site, and run a one tap fire roll call without a clipboard.</h3><ul><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Sign in times for everyone, subbies included</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Sign ins from away from site get flagged for you</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Roll call per site or across all of them</span></li></ul><a class="fx-link" href="#demo">Test site sign in →</a></div><div class="fe-vis"><div class="fx-mob"><div class="fx-frame"><div class="fx-bar"><i></i><i></i><i></i><span>Who's on site</span></div><img src="/assets/app/demo-signin-light.webp" alt="Who's on site, with the Fire roll call button and sign in times per site" width="800" height="500" loading="lazy" decoding="async"></div><div class="fx-phone"><img src="/assets/app/demo-m-signin-light.webp" alt="Who's on site and Fire roll call on a phone" width="575" height="1244" loading="lazy" decoding="async"></div></div></div></div><div class="fe-panel" role="tabpanel" data-i="3" id="f-materials"><div class="fe-copy"><h3>Cut out "did anyone order the blocks?" with tracked requests and delivery photos.</h3><ul><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Request, Approve, Track</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Needed by dates, quantities and notes on every request</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Filter by site, export to CSV</span></li></ul><a class="fx-link" href="#demo">See material tracking live →</a></div><div class="fe-vis"><div class="fx-mob"><div class="fx-frame"><div class="fx-bar"><i></i><i></i><i></i><span>Materials and orders</span></div><img src="/assets/app/demo-materials-light.webp" alt="Materials and orders: 2 requested, 6 approved, 3 ordered, 2 dispatched" width="800" height="500" loading="lazy" decoding="async"></div><div class="fx-phone"><img src="/assets/app/demo-m-materials.webp" alt="Materials and orders on a phone" width="575" height="1174" loading="lazy" decoding="async"></div></div></div></div><div class="fe-panel" role="tabpanel" data-i="4" id="f-hs"><div class="fe-copy"><h3>RAMS signed on the phone, with proof of who signed what.</h3><ul><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>A sign off grid for every document and every person</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Remind everyone outstanding in one tap</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Accidents and near misses logged with photos</span></li></ul><a class="fx-link" href="#demo">See health and safety in the demo →</a></div><div class="fe-vis"><div class="fx-mob"><div class="fx-frame"><div class="fx-bar"><i></i><i></i><i></i><span>Health and safety</span></div><img src="/assets/app/demo-hs-signoffs.webp" alt="Health and safety sign offs: a grid of workers and documents showing who has signed and when" width="800" height="500" loading="lazy" decoding="async"></div><div class="fx-phone"><img src="/assets/app/demo-m-hs.webp" alt="Health and safety sign offs on a phone" width="575" height="1244" loading="lazy" decoding="async"></div></div></div></div><div class="fe-panel" role="tabpanel" data-i="5" id="f-drawings"><div class="fe-copy"><h3>The right drawing on every phone, every time.</h3><ul><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Always the current revision, sorted by site</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Open it on site or download it</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Architectural, structural and services in one place</span></li></ul><a class="fx-link" href="#demo">See drawings in the demo →</a></div><div class="fe-vis"><div class="fx-mob"><div class="fx-frame"><div class="fx-bar"><i></i><i></i><i></i><span>Ground floor plan, Rev C</span></div><img src="/assets/app/demo-drawing-plan.webp" alt="A ground floor plan drawing open in Banksman, revision C" width="800" height="500" loading="lazy" decoding="async"></div><div class="fx-phone"><img src="/assets/app/demo-m-drawings.webp" alt="The drawings list on a phone, with revision letters" width="575" height="1244" loading="lazy" decoding="async"></div></div></div></div><div class="fe-panel" role="tabpanel" data-i="6" id="f-messages"><div class="fe-copy"><h3>Site chat that stays about the site.</h3><ul><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>A group chat for every site, set up for you</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Direct messages to anyone in your team</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Send photos straight from site</span></li></ul><a class="fx-link" href="#demo">See messaging in the demo →</a></div><div class="fe-vis"><div class="fx-mob"><div class="fx-frame"><div class="fx-bar"><i></i><i></i><i></i><span>Messages</span></div><img src="/assets/app/demo-messages.webp" alt="A site group chat in Banksman Messages" width="800" height="500" loading="lazy" decoding="async"></div><div class="fx-phone"><img src="/assets/app/demo-m-messages.webp" alt="A site group chat on a phone" width="575" height="1244" loading="lazy" decoding="async"></div></div></div></div><div class="fe-panel" role="tabpanel" data-i="7" id="f-payments"><div class="fe-copy"><h3>Pay runs that add themselves up.</h3><ul><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Day work and price work added up per person</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Ready to pay status for every week</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Export to CSV in one click</span></li></ul><a class="fx-link" href="#demo">See pay runs in the demo →</a></div><div class="fe-vis"><div class="fx-mob"><div class="fx-frame"><div class="fx-bar"><i></i><i></i><i></i><span>Pay runs</span></div><img src="/assets/app/demo-payruns.webp" alt="Pay runs: gross this week, day work, price work and a ready to pay line for each person" width="800" height="500" loading="lazy" decoding="async"></div><div class="fx-phone"><img src="/assets/app/demo-m-payruns.webp" alt="Pay runs on a phone" width="575" height="1244" loading="lazy" decoding="async"></div></div></div></div>
     </div>
   </section>
   <script>
-    const steps = document.querySelectorAll<HTMLElement>('.fx-step');
-    const shots = document.querySelectorAll<HTMLElement>('.fx-stage [data-i]');
-    const dots = document.querySelectorAll('.fx-dots span');
-    const show = (i: string) => {
-      steps.forEach((s) => s.classList.toggle('active', s.dataset.step === i));
-      shots.forEach((s) => s.classList.toggle('show', s.dataset.i === i));
-      dots.forEach((d, n) => d.classList.toggle('on', String(n) === i));
-    };
-    // Work out the current step from the scroll position on every scroll (both directions), rather than
-    // waiting for a step to cross a thin band, which fast scrolling can skip. The current step is the last
-    // one whose top has passed a line: halfway down on desktop, a third of the way down on phones.
-    const mobile = matchMedia('(max-width: 980px)');
-    let current = '';
-    let ticking = false;
-    const update = () => {
-      ticking = false;
-      const line = innerHeight * (mobile.matches ? 0.32 : 0.5);
-      let pick = steps[0]?.dataset.step ?? '0';
-      steps.forEach((s) => { if (s.getBoundingClientRect().top <= line) pick = s.dataset.step!; });
-      if (pick !== current) { current = pick; show(pick); }
-    };
-    addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
-    addEventListener('resize', update);
-    update();
+    {
+      const pills=[...document.querySelectorAll<HTMLElement>('.fe-pill')], panels=[...document.querySelectorAll<HTMLElement>('.fe-panel')];
+      const pick=(i: number)=>{pills.forEach((x,n)=>{x.classList.toggle('on',n===i);x.setAttribute('aria-selected',String(n===i))});panels.forEach((x,n)=>x.classList.toggle('on',n===i));};
+      pills.forEach((p,i)=>p.addEventListener('click',()=>{pick(i);const bar=p.parentElement;bar?.scrollTo({left:p.offsetLeft-bar.offsetLeft-16,behavior:'smooth'});}));
+      // Menu links such as /#f-qs open that feature's tab.
+      const fromHash=()=>{const i=panels.findIndex((x)=>'#'+x.id===location.hash);if(i>=0){pick(i);document.getElementById('how-it-works')?.scrollIntoView();}};
+      fromHash();addEventListener('hashchange',fromHash);
+    }
   </script>
 
 <!-- ================= FEATURES ================= -->
-  <!-- ================= COMING SOON ================= -->
-  <ComingSoonSection />
-
   <!-- ================= LIVE DEMO ================= -->
   <section id="demo" class="demo-band">
     <span id="demo-access" class="anchor" aria-hidden="true"></span>
@@ -429,6 +331,22 @@ const schema = [{
     </div>
   </section>
 
+  <!-- ================= CUSTOMER QUOTES: one quote per person, two fact cards from the case studies ================= -->
+  <section class="cq v2-q">
+    <div class="wrap">
+      <h2 class="big" style="margin:0 0 22px">Don't just take our word for it, <span class="accent">see what our customers think.</span></h2>
+      <div class="v2-qgrid">
+        <a class="v2-qc" href="/case-studies/sb-homes/"><blockquote>“When you’ve got a big team across a few sites, small mistakes get expensive fast. Banksman catches them before they cost us.”</blockquote><span><b>Jamie</b>Site manager, SB Homes</span></a>
+        <a class="v2-qc" href="/case-studies/cornerstone-developments/"><blockquote>“It’s not one big thing. It’s lots of little leaks plugged, and over a year that adds up to a lot of money.”</blockquote><span><b>Dom Keady</b>Founder of Banksman, runs Cornerstone Developments</span></a>
+        <div class="v2-fc"><b>500+</b><span>homes built by SB Homes since 1997. Its team of over 35 now runs every development on Banksman.</span></div>
+        <div class="v2-fc"><b>Every job</b><span>at Cornerstone Developments runs on Banksman, after more than 20 years in the trade.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= COMING SOON ================= -->
+  <ComingSoonSection />
+
   <!-- ================= WHITE LABEL ================= -->
   <section class="whitelabel" id="white-label">
     <div class="wrap">
@@ -479,45 +397,6 @@ const schema = [{
       </div>
     </div>
   </section>
-
-  <!-- ================= CUSTOMER QUOTES ================= -->
-  <CustomerQuotes />
-
-  <!-- ================= ABOUT =================
-       Desktop: a real Cornerstone site photo with a real phone screen and two floating cards.
-       Mobile: the heading, then three real Cornerstone photos and three plain facts. -->
-  <section id="about" class="ab">
-    <div class="wrap ab-desk">
-      <div class="ab-art" aria-hidden="true">
-        <div class="ab-photo"><img src="/assets/case-studies/cornerstone/detached-new-build.webp" alt="" width="1200" height="900" loading="lazy" decoding="async"></div>
-        <div class="fx-phone"><img src="/assets/app/demo-m-today.webp" alt="" width="575" height="1174" loading="lazy" decoding="async"></div>
-        <div class="ab-float ab-f1"><span class="ab-av">DK</span><span><b>Dom Keady</b><small>Bricklayer, Slaithwaite</small></span></div>
-        <div class="ab-float ab-f2"><span class="ab-dot"></span><span><b>Cornerstone Developments</b><small>Runs his own sites on Banksman</small></span></div>
-      </div>
-      <div>
-        <h2>Built by a builder <span>who understands what’s needed.</span></h2>
-        <p class="ab-lede">I'm Dom, a bricklayer running my own building firm in West Yorkshire. Banksman exists because I got sick of running my own sites on WhatsApp and a biro. No fake client logos, no made up reviews. Just a live demo you can log into right now and judge for yourself.</p>
-        <ul class="ab-chips"><li>New builds</li><li>Extensions</li><li>Renovations</li><li>Retaining walls</li><li>Hard landscaping</li></ul>
-        <div class="ab-ctas"><a class="btn btn-primary" href="/meet-the-team/">Meet the team →</a><a class="ab-link" href="/case-studies/cornerstone-developments/">How I run Cornerstone on it →</a></div>
-      </div>
-    </div>
-    <div class="wrap ab-mob">
-      <h2>Built by a builder <span>who understands what’s needed.</span></h2>
-      <p class="ab-lede">I'm Dom, a bricklayer running my own building firm in West Yorkshire. Banksman exists because I got sick of running my own sites on WhatsApp and a biro. <a class="ab-link" href="/case-studies/cornerstone-developments/">See how I run my firm on it →</a></p>
-      <div class="ab-strip">
-        <figure><img src="/assets/case-studies/cornerstone/multi-plot-development.webp" alt="A multi plot development by Cornerstone Developments" width="1200" height="900" loading="lazy" decoding="async"><figcaption>Multi plot development</figcaption></figure>
-        <figure><img src="/assets/case-studies/cornerstone/dry-stone-wall-new-build.webp" alt="Dry stone walling on a Cornerstone new build" width="1200" height="900" loading="lazy" decoding="async"><figcaption>Dry stone walling</figcaption></figure>
-        <figure><img src="/assets/case-studies/cornerstone/detached-new-build.webp" alt="A detached new build by Cornerstone Developments" width="1200" height="900" loading="lazy" decoding="async"><figcaption>Detached new build</figcaption></figure>
-      </div>
-      <div class="ab-facts">
-        <div><i></i><b>Bricklayer by trade</b><span>His firm has over 20 years in the trade.</span></div>
-        <div><i></i><b>Runs his own firm</b><span>Cornerstone Developments, Slaithwaite.</span></div>
-        <div><i></i><b>Uses it every day</b><span>Every Cornerstone job runs on Banksman.</span></div>
-      </div>
-      <a class="btn btn-primary ab-mob-btn" href="/meet-the-team/">Meet the team →</a>
-    </div>
-  </section>
-
 
   <!-- ================= FAQ ================= -->
   <section id="faq" class="home-faq">
